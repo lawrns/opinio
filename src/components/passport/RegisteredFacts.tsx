@@ -24,7 +24,7 @@ export function RegisteredFacts({ brandName, category, facts, rfcLabel, verifica
     ['Categoría', category],
     ['Nivel de verificación', verificationLabel],
   ];
-  const missing = rows.filter(([, value]) => !value).map(([label]) => label.toLowerCase());
+  const missing = rows.filter(([, value]) => !value).map(([label]) => (label === 'RFC' ? label : label.toLowerCase()));
 
   return (
     <section className="mb-14 scroll-mt-28" id="datos-registrados">
