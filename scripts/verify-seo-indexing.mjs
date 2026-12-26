@@ -56,7 +56,7 @@ const requireFromRoot = createRequire(join(ROOT, 'package.json'));
 const { Client } = requireFromRoot('pg');
 
 /**
- * Smoke merchant plus the complete non-empty slug inventory from the database —
+ * Smoke merchant plus the complete indexable slug inventory from the database —
  * the sitemap must declare exactly these passports (independent source of truth).
  */
 async function loadCatalogue() {
@@ -64,9 +64,18 @@ async function loadCatalogue() {
   await client.connect();
   try {
     const { rows } = await client.query(
-      `SELECT slug, brand_name FROM businesses
-       WHERE slug IS NOT NULL AND BTRIM(slug) <> ''
-       ORDER BY slug ASC`,
+      // The rule of src/lib/passport-facts.ts, restated in SQL: a passport is
+      // declared when it has an identifying fact or a published review.
+      `SELECT b.slug, b.brand_name FROM businesses b
+       WHERE b.slug IS NOT NULL AND BTRIM(b.slug) <> '' AND b.slug <> 'locomotion'
+         AND (
+           (BTRIM(COALESCE(b.legal_name, '')) <> '' AND b.legal_name !~* '^\\s*(no proporciona|sin datos|no disponible|datos por sucursal|consultar)')
+           OR (BTRIM(COALESCE(b.rfc, '')) <> '' AND b.rfc !~* '^\\s*(no proporciona|sin datos|no disponible|datos por sucursal|consultar)')
+           OR LENGTH(REGEXP_REPLACE(COALESCE(b.phone, ''), '[^0-9]', '', 'g')) >= 8
+           OR (BTRIM(COALESCE(b.operating_area, '')) <> '' AND b.operating_area !~* '^\\s*(no proporciona|sin datos|no disponible|datos por sucursal|consultar|nacional( \\(m[eé]xico\\))?\\s*$|m[eé]xico\\s*$)')
+           OR EXISTS (SELECT 1 FROM reviews r WHERE r.business_id = b.id AND r.status = 'published')
+         )
+       ORDER BY b.slug ASC`,
     );
     if (rows.length === 0) {
       console.error('No business slug found in the database; cannot smoke-test merchant metadata.');
@@ -253,7 +262,7 @@ try {
   const missingProfiles = [...expectedProfiles].filter((loc) => !actualProfiles.has(loc));
   const extraProfiles = [...actualProfiles].filter((loc) => !expectedProfiles.has(loc));
   record(
-    'sitemap declares exactly the catalogue business passports',
+    'sitemap declares exactly the passports with something to show',
     sitemap.status === 200 && missingProfiles.length === 0 && extraProfiles.length === 0,
     `${actualProfiles.size}/${expectedProfiles.size} passport URLs match the database slug inventory` +
       (missingProfiles.length ? `, missing: ${missingProfiles.slice(0, 3).join(', ')}` : '') +

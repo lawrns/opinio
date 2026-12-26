@@ -195,8 +195,8 @@ export async function POST(request: NextRequest) {
         `INSERT INTO reviews (
           business_id, order_id, rating, title, body, author_name,
           author_masked_contact, verification_level, score_weight,
-          integrity_factor, product_name, status
-        ) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, 'published')
+          integrity_factor, product_name, status, content_origin
+        ) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, 'published', 'customer_submitted')
         RETURNING *`,
         [
           body.business_id,

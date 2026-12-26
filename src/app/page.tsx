@@ -13,9 +13,9 @@ import { sharePreview } from '@/lib/share-preview';
 // fetchable URLs without changing the structured-data identity.
 const baseUrl = 'https://opinio.mx';
 
-const HOME_TITLE = 'Opinio México — Pasaporte de Confianza Comercial';
+const HOME_TITLE = '¿Es confiable esa tienda? Directorio de México | Opinio';
 const HOME_DESCRIPTION =
-  'Antes de comprar, conoce a quién le compras. Verifica identidad, cumplimiento y resolución de comercios en México.';
+  'Busca una tienda en línea de México antes de pagar: razón social, teléfono, domicilio y datos registrados de cada comercio.';
 
 export const metadata: Metadata = {
   title: HOME_TITLE,

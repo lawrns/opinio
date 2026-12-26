@@ -66,13 +66,11 @@ export function Footer() {
             </h2>
             <ul className="mt-3 space-y-1 text-sm text-white/85">
               {[
-                ['/merchant', 'Panel para comercios'],
-                ['/resenas-y-reputacion', 'Estándar de cobertura'],
+                ['/resenas-y-reputacion', 'Reseñas para tu negocio'],
                 ['/verificar', 'Consultar pasaporte'],
               ].map(([href, label]) => (
                 <li key={label}>
                   <Link
-                    prefetch={href === '/merchant' ? false : undefined}
                     className="inline-flex min-h-10 items-center transition-colors hover:text-[#00b67a] hover:underline"
                     href={href}
                   >
