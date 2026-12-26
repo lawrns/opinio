@@ -14,7 +14,10 @@ import { BrandLogo } from '@/components/BrandLogo';
 import { PassportReviewsList, ReviewItem } from '@/components/passport/PassportReviewsList';
 import { StarRating, ratingSentimentLabel } from '@/components/StarRating';
 import { PassportActionButtons } from '@/components/passport/PassportActionButtons';
+import { RegisteredFacts } from '@/components/passport/RegisteredFacts';
 import { query } from '@/lib/db';
+import { getRelatedShops } from '@/lib/featured-shops';
+import { isIndexablePassport } from '@/lib/passport-facts';
 import { passportMetadata } from '@/lib/passport-metadata';
 import { buildBuyerFaq } from '@/lib/passport-buyer-faq';
 import { factStatus, verificationLevelLabel, type IdentityEvidenceRow } from '@/lib/passport-evidence';
@@ -79,8 +82,9 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const baseUrl = envUrl && !envUrl.includes('fertilitylistings') ? envUrl : 'https://opinio.mx';
 
   try {
-    const res = await query<BusinessDbRow>(
-      `SELECT * FROM businesses WHERE slug = $1 LIMIT 1`,
+    const res = await query<BusinessDbRow & { published_reviews_count: number }>(
+      `SELECT b.*, (SELECT COUNT(*)::int FROM reviews r WHERE r.business_id = b.id AND r.status = 'published') AS published_reviews_count
+       FROM businesses b WHERE b.slug = $1 LIMIT 1`,
       [slug]
     );
 
@@ -99,6 +103,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     return {
       title,
       description,
+      // An empty record answers no search: it stays public, out of the index.
+      ...(isIndexablePassport(b, b.published_reviews_count) ? {} : { robots: { index: false, follow: true } }),
       keywords: [
         `${b.brand_name} es confiable`,
         `es confiable ${b.brand_name}`,
@@ -211,6 +217,8 @@ export default async function BusinessPassportPage({ params }: PageProps) {
   const averageRating = customerReviews.length
     ? customerReviews.reduce((sum, review) => sum + Number(review.rating), 0) / customerReviews.length
     : null;
+  // Profiles with reviews keep their page as it is.
+  const relatedShops = reviews.length === 0 ? await getRelatedShops(business) : [];
   const rfcEvidence = factStatus({ type: 'rfc', value: business.rfc }, idRes.rows);
 
   // Customer rating uses published non-automated reviews. Null origin stays historical.
@@ -508,6 +516,16 @@ export default async function BusinessPassportPage({ params }: PageProps) {
         {/* 2. PUBLISHED REVIEWS                                                      */}
         {/* ========================================================================= */}
         <div className="mx-auto max-w-7xl px-4 pt-12 sm:px-6 lg:px-8">
+          {reviews.length === 0 && (
+            <RegisteredFacts
+              brandName={business.brand_name}
+              category={business.category}
+              facts={business}
+              rfcLabel={rfcEvidence.label}
+              verificationLabel={verificationLevelLabel(business.verified_level)}
+              relatedShops={relatedShops}
+            />
+          )}
           <section className="scroll-mt-28 space-y-6" id="opiniones">
             <div className="flex flex-col items-start justify-between gap-3 border-b border-op-border pb-4 sm:flex-row sm:items-center">
               <div className="flex items-center gap-3">

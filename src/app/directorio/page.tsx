@@ -7,10 +7,12 @@ import { Navbar } from '@/components/Navbar';
 import { Footer } from '@/components/Footer';
 import { BrandLogo } from '@/components/BrandLogo';
 import {
+  getCategorySummaries,
   getDirectoryBusinesses,
   getDirectoryIndex,
   type DirectoryBusiness,
 } from '@/lib/directory-catalogue';
+import { categoryPageHref } from '@/lib/directory-categories';
 import {
   DIRECTORY_PAGE_SIZE,
   categorySectionId,
@@ -87,7 +89,8 @@ export default async function DirectorioPage({ searchParams }: PageProps) {
   if (selection.page > index.totalPages) notFound();
 
   const page = selection.page;
-  const businesses = await getDirectoryBusinesses(page);
+  const [businesses, categoryPages] = await Promise.all([getDirectoryBusinesses(page), getCategorySummaries()]);
+  const categoryPageSlugs = new Map(categoryPages.map((category) => [category.name, category.slug]));
   const pageUrl = directoryCanonicalUrl(params.page);
 
   // Group the bounded page slice by category, keeping the catalogue's category
@@ -241,7 +244,13 @@ export default async function DirectorioPage({ searchParams }: PageProps) {
                       <Store className="size-5" aria-hidden="true" />
                     </span>
                     <h2 className="text-2xl font-bold tracking-tight text-op-ink">
-                      {category.name}
+                      {categoryPageSlugs.has(category.name) ? (
+                        <Link href={categoryPageHref(categoryPageSlugs.get(category.name)!)} className="hover:text-op-green-dark hover:underline">
+                          {category.name}
+                        </Link>
+                      ) : (
+                        category.name
+                      )}
                     </h2>
                   </div>
                   <span className="rounded-full border border-op-border bg-white px-3 py-1 font-mono text-xs font-semibold text-op-secondary">

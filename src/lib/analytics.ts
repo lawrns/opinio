@@ -31,6 +31,7 @@ export function analyticsReferrer(referrer: string): string {
 export const FUNCTIONAL_QUERY_KEYS: Record<string, readonly string[]> = {
   '/verificar': ['q', 'accion', 'categoria', 'cat', 'rating', 'connected', 'sort'],
   '/directorio': ['page'],
+  '/directorio/category': ['page'],
   '/caso/nuevo': ['b'],
 };
 
@@ -53,7 +54,8 @@ export function stripLandingTracking(win: Pick<Window, 'location' | 'history'> =
   if (!search || !isPublicAnalyticsPath(pathname)) return false;
   const params = new URLSearchParams(search);
   const kept = new URLSearchParams();
-  for (const key of FUNCTIONAL_QUERY_KEYS[pathname] ?? []) for (const value of params.getAll(key)) kept.append(key, value);
+  const functional = FUNCTIONAL_QUERY_KEYS[pathname] ?? FUNCTIONAL_QUERY_KEYS[pageForPath(pathname)?.templatePath ?? ''] ?? [];
+  for (const key of functional) for (const value of params.getAll(key)) kept.append(key, value);
   const clean = kept.toString() ? `?${kept.toString()}` : '';
   if (clean === search) return false;
   win.history.replaceState(null, '', `${pathname}${clean}${hash}`);

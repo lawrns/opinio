@@ -1,6 +1,8 @@
 import { unstable_cache } from 'next/cache';
 import { query } from '@/lib/db';
 import { VERIFIED_REVIEW_SQL } from '@/lib/evidence-threshold';
+import { buildCategorySummaries, type CategoryCountRow as CategoryPageRow, type CategorySummary } from '@/lib/directory-categories';
+import { FEATURED_SHOP_COLUMNS, FEATURED_SHOP_SQL, type FeaturedShop } from '@/lib/featured-shops';
 import { DIRECTORY_PAGE_SIZE, normalizeCategory, type DirectoryCategory } from '@/lib/directory-pagination';
 
 /**
@@ -116,4 +118,44 @@ export async function getDirectoryIndex(): Promise<DirectoryIndex> {
 export async function getDirectoryBusinesses(page: number): Promise<DirectoryBusiness[]> {
   const offset = (page - 1) * DIRECTORY_PAGE_SIZE;
   return getCachedBusinessSlice(offset, DIRECTORY_PAGE_SIZE);
+}
+
+const getCachedCategorySummaries = unstable_cache(
+  async (): Promise<CategorySummary[]> => {
+    const result = await query<CategoryPageRow>(
+      `SELECT ${CATEGORY_SQL} AS category, COUNT(*)::int AS count,
+              COUNT(*) FILTER (WHERE NULLIF(BTRIM(b.legal_name), '') IS NOT NULL)::int AS with_legal_name,
+              COUNT(*) FILTER (WHERE b.phone ~ '[0-9]{2}')::int AS with_phone
+       FROM businesses b
+       WHERE ${FEATURED_SHOP_SQL}
+       GROUP BY 1`
+    );
+    return buildCategorySummaries(result.rows);
+  },
+  ['directory-category-pages'],
+  { revalidate: CATALOGUE_CACHE_SECONDS, tags: [CATALOGUE_CACHE_TAG] }
+);
+
+/** Categories that have a public page of their own, largest first. */
+export function getCategorySummaries(): Promise<CategorySummary[]> {
+  return getCachedCategorySummaries();
+}
+
+const getCachedCategoryShops = unstable_cache(
+  async (category: string, offset: number, limit: number): Promise<FeaturedShop[]> => {
+    const result = await query<FeaturedShop>(
+      `SELECT ${FEATURED_SHOP_COLUMNS} FROM businesses b
+       WHERE ${CATEGORY_SQL} = $1 AND ${FEATURED_SHOP_SQL}
+       ORDER BY b.brand_name ASC, b.id ASC
+       LIMIT $2 OFFSET $3`,
+      [category, limit, offset]
+    );
+    return result.rows;
+  },
+  ['directory-category-shops'],
+  { revalidate: CATALOGUE_CACHE_SECONDS, tags: [CATALOGUE_CACHE_TAG] }
+);
+
+export function getCategoryShops(category: string, page: number): Promise<FeaturedShop[]> {
+  return getCachedCategoryShops(category, (page - 1) * DIRECTORY_PAGE_SIZE, DIRECTORY_PAGE_SIZE);
 }

@@ -127,20 +127,12 @@ export default function ResenasYReputacionPage() {
             </p>
             <div className="mt-7 flex flex-wrap items-center gap-3">
               <Link
-                href="/merchant"
-                prefetch={false}
-                data-cta="reputation_merchant_panel"
-                className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[#1b1a1b] px-6 py-3 text-sm font-bold text-white shadow-flat transition-all hover:bg-op-green-dark"
-              >
-                Panel para comercios
-                <ArrowUpRight className="size-4" aria-hidden="true" />
-              </Link>
-              <Link
                 href="/directorio"
                 data-cta="reputation_directory"
-                className="inline-flex min-h-11 items-center rounded-full border border-op-strong bg-white px-6 py-3 text-sm font-bold text-op-ink shadow-2xs transition-all hover:border-[#1b1a1b] hover:bg-op-shaded"
+                className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[#1b1a1b] px-6 py-3 text-sm font-bold text-white shadow-flat transition-all hover:bg-op-green-dark"
               >
-                Ver el directorio
+                Buscar tu negocio en el directorio
+                <ArrowUpRight className="size-4" aria-hidden="true" />
               </Link>
             </div>
           </div>
