@@ -38,10 +38,12 @@ function siteBaseUrl(): string {
   return baseUrl.replace(/\/+$/, '');
 }
 
-// The opinion-entry page stays indexable (approved indexing policy): each
-// merchant slug gets its own self-canonical, so incidental parameters on the
-// form URL normalize to the merchant path and are never cross-canonicalized
-// to the /b/<slug> passport.
+// The opinion-entry page is a utility form, one near-identical copy per
+// merchant, so it follows the same policy as /verificar and /caso/nuevo:
+// noindex, still crawlable (never blocked in robots.txt, or the directive could
+// not be read) and still passing discovery to the /b/<slug> passport, which is
+// the page meant for search. The self-canonical keeps incidental parameters on
+// the form URL normalized to the merchant path.
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
 
@@ -65,6 +67,10 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   return {
     title,
     description,
+    robots: {
+      index: false,
+      follow: true,
+    },
     alternates: {
       canonical,
     },
