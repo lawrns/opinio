@@ -7,7 +7,7 @@
  *   - /verificar and its ?q= / ?categoria= / ?accion= variants: crawler-visible
  *     noindex, still crawlable (no robots.txt blocking)
  *   - /caso/nuevo and its ?b=<merchant> variants: same noindex policy
- *   - /escribir-opinion/<merchant>: stays indexable, self-canonical on the
+ *   - /escribir-opinion/<merchant>: noindex, follow; self-canonical on the
  *     merchant path, incidental parameters normalized (never canonicalized to
  *     the /b/<merchant> passport)
  *   - /b/<merchant> and /directorio: still indexable with their canonical
@@ -208,8 +208,8 @@ try {
   const opinion = await request(opinionPath);
   const opinionRobots = metaContent(opinion.body, 'robots');
   record(
-    'opinion entry stays indexable',
-    opinion.status === 200 && !isNoindex(opinion.body),
+    'opinion entry emits crawlable noindex',
+    opinion.status === 200 && isNoindex(opinion.body) && !/nofollow/i.test(opinionRobots ?? ''),
     `GET ${opinionPath} → ${opinion.status}, robots="${opinionRobots}"`,
   );
   record(
