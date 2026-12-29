@@ -14,7 +14,9 @@ beforeEach(() => {
   queryMock.mockReset();
   queryMock.mockImplementation(async (sql: string, params: unknown[]) => {
     const exact = params[8] as string | null;
+    const exactSlug = params[11] as string | null;
     if (exact) return { rows: ahal.rfc === exact && sql.includes('UPPER(b.rfc) = $9') ? [ahal] : [] };
+    if (exactSlug) return { rows: ahal.slug === exactSlug && sql.includes('lower(b.slug) = $12') ? [ahal] : [] };
     return { rows: [ahal] };
   });
 });
@@ -71,17 +73,29 @@ describe('GET /api/v1/search pagination and category groups', () => {
     expect(queryMock.mock.calls[1][1][10]).toBe(15);
   });
 
-  it('expands canonical category group names to accent-insensitive patterns', async () => {
-    await GET(new NextRequest('http://localhost/api/v1/search?category=Hogar%20y%20muebles'));
-    const sql = queryMock.mock.calls[0][0] as string;
-    const categoryParam = queryMock.mock.calls[0][1][5] as string;
-    expect(sql).toContain("translate(lower(b.category), 'áéíóúüñàèìòù', 'aeiouunaeiou') LIKE ANY(string_to_array($6, '|'))");
-    expect(categoryParam).toContain('%hogar%');
-    expect(categoryParam).toContain('%mueble%');
+  it('finds a business by exact slug regardless of review-stat ordering', async () => {
+    const response = await GET(new NextRequest('http://localhost/api/v1/search?q=ahal-cosmetica&slug=ahal-cosmetica&limit=1'));
+    const body = await response.json();
+    expect(body.results.map((result: { slug: string }) => result.slug)).toEqual(['ahal-cosmetica']);
+    expect(queryMock.mock.calls[0][0]).toContain('lower(b.slug) = $12');
+    expect(queryMock.mock.calls[0][1][11]).toBe('ahal-cosmetica');
   });
 
-  it('normalizes accents and case for non-group category filters', async () => {
-    await GET(new NextRequest('http://localhost/api/v1/search?category=Categor%C3%ADa%20Puntual'));
-    expect(queryMock.mock.calls[0][1][5]).toBe('%categoria puntual%');
+  it('does not return a similarly ranked business for a different exact slug', async () => {
+    const response = await GET(new NextRequest('http://localhost/api/v1/search?q=ahal-cosmetica&slug=other-shop&limit=1'));
+    const body = await response.json();
+    expect(body.results).toEqual([]);
+  });
+
+  it('uses canonical group identity for group filters', async () => {
+    await GET(new NextRequest('http://localhost/api/v1/search?category=Hogar%20y%20muebles'));
+    expect(queryMock.mock.calls[0][1][5]).toBe('hogar-y-muebles');
+    expect(queryMock.mock.calls[0][1][12]).toBe(true);
+  });
+
+  it('normalizes accents and treats non-group filters as literal text', async () => {
+    await GET(new NextRequest('http://localhost/api/v1/search?category=Categor%C3%ADa%20Puntual%25'));
+    expect(queryMock.mock.calls[0][1][5]).toBe('categoria puntual%');
+    expect(queryMock.mock.calls[0][1][12]).toBe(false);
   });
 });

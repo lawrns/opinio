@@ -6,6 +6,7 @@ import { ConnectedPipeline } from '@/components/home/ConnectedPipeline';
 import { ShopRow } from '@/components/ShopRow';
 import { Footer } from '@/components/Footer';
 import { Navbar } from '@/components/Navbar';
+import { FeaturedReviews, type FeaturedReview } from '@/components/home/FeaturedReviews';
 import { query } from '@/lib/db';
 import { sharePreview } from '@/lib/share-preview';
 
@@ -18,6 +19,10 @@ const baseUrl = 'https://opinio.mx';
 const HOME_TITLE = '¿Es confiable esa tienda? Directorio de México | Opinio';
 const HOME_DESCRIPTION =
   'Busca una tienda en línea de México antes de pagar: razón social, teléfono, domicilio y datos registrados de cada comercio.';
+
+// Both featured lists come from live database state and must not be cached from
+// a build that may run without a configured database.
+export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
   title: HOME_TITLE,
@@ -67,6 +72,30 @@ interface FeaturedShopRow {
   average_rating: string | number | null;
 }
 
+async function getFeaturedReviews(): Promise<FeaturedReview[]> {
+  try {
+    const result = await query<FeaturedReview>(`
+      SELECT
+        r.id,
+        r.rating,
+        r.body,
+        r.author_name,
+        b.brand_name AS shop_name,
+        b.slug AS shop_slug
+      FROM reviews r
+      INNER JOIN businesses b ON b.id = r.business_id
+      WHERE r.status = 'published'
+        AND NULLIF(BTRIM(r.body), '') IS NOT NULL
+        AND NULLIF(BTRIM(r.author_name), '') IS NOT NULL
+      ORDER BY r.created_at DESC, r.id DESC
+      LIMIT 3
+    `);
+    return result.rows;
+  } catch {
+    return [];
+  }
+}
+
 async function getFeaturedShops(): Promise<FeaturedShopRow[]> {
   try {
     const result = await query<FeaturedShopRow>(`
@@ -103,7 +132,10 @@ async function getFeaturedShops(): Promise<FeaturedShopRow[]> {
 }
 
 export default async function HomePage() {
-  const featuredShops = await getFeaturedShops();
+  const [featuredShops, featuredReviews] = await Promise.all([
+    getFeaturedShops(),
+    getFeaturedReviews(),
+  ]);
 
   return (
     <div className="min-h-screen bg-op-canvas">
@@ -114,6 +146,8 @@ export default async function HomePage() {
       <Navbar />
       <main id="contenido">
         <TrustGraphHero />
+
+        <FeaturedReviews reviews={featuredReviews} />
 
         {featuredShops.length > 0 ? (
           <section className="border-b border-op-border bg-op-sheet py-12 sm:py-16">

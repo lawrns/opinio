@@ -164,3 +164,25 @@ export function categorySearchPatterns(category: string): string[] {
   }
   return [`%${normalizeForMatch(category)}%`];
 }
+
+/** Matches JavaScript trim's whitespace set, including tabs and non-breaking spaces. */
+export function normalizedCategorySql(column: string): string {
+  return `lower(btrim(regexp_replace(normalize(COALESCE(${column}, ''), NFD), '[̀-ͯ]', '', 'g'), U&'\\0009\\000A\\000B\\000C\\000D\\0020\\00A0\\1680\\2000\\2001\\2002\\2003\\2004\\2005\\2006\\2007\\2008\\2009\\200A\\2028\\2029\\202F\\205F\\3000\\FEFF'))`;
+}
+
+/** SQL equivalent of groupCategory, generated only from the fixed category definitions. */
+export function categoryGroupSql(column: string): string {
+  const normalized = normalizedCategorySql(column);
+  const quote = (value: string) => `'${value.replace(/'/g, "''")}'`;
+  const exact = CATEGORY_GROUPS.map((group) =>
+    `WHEN ${normalized} IN (${quote(group.slug)}, ${quote(normalizeForMatch(group.label))}) THEN ${quote(group.slug)}`
+  );
+  const matches = MATCH_ORDER.map((group) =>
+    `WHEN ${group.patterns.map((pattern) => `strpos(${normalized}, ${quote(pattern)}) > 0`).join(' OR ')} THEN ${quote(group.slug)}`
+  );
+  return `(CASE WHEN ${normalized} = '' THEN ${quote(COMMERCE_GROUP.slug)} ${exact.join(' ')} ${matches.join(' ')} ELSE ${quote(DEFAULT_GROUP.slug)} END)`;
+}
+
+export function normalizeCategorySearch(value: string): string {
+  return normalizeForMatch(value);
+}

@@ -284,8 +284,7 @@ export function ReviewFormWizard({ businessId, slug, brandName, legalName, categ
             </label>
             {fieldErrors.acceptTerms && <p id="review-terms-error" role="alert" className="mt-2 text-xs font-medium text-op-danger">{fieldErrors.acceptTerms}</p>}
             <p id="review-terms-help" className="mt-2 text-xs leading-relaxed text-op-muted">
-              Tu nombre y texto se publicarán en este perfil. Para corregir o pedir retiro, escríbenos a{' '}
-              <a className="font-semibold text-op-link underline underline-offset-2" href="mailto:soporte@opinio.mx">soporte@opinio.mx</a>.
+              Tu nombre y texto se publicarán en este perfil. Para pedir una corrección o retiro, conserva el enlace de esta opinión; el canal de contacto se publicará aquí cuando esté disponible.
             </p>
           </div>
 
@@ -305,7 +304,7 @@ export function ReviewFormWizard({ businessId, slug, brandName, legalName, categ
             <h2 className="mt-3 text-xl font-extrabold">Tu opinión se publicó</h2>
             <p className="mt-2 text-sm leading-relaxed">Ya forma parte del pasaporte de {brandName}, con la etiqueta de opinión sin comprobante verificado.</p>
           </div>
-          <p className="text-sm text-op-secondary">¿Necesitas corregirla o pedir que la retiremos? Escríbenos a <a className="font-semibold text-op-link underline underline-offset-2" href="mailto:soporte@opinio.mx">soporte@opinio.mx</a>.</p>
+          <p className="text-sm text-op-secondary">¿Necesitas corregirla o pedir que la retiremos? Conserva el enlace de esta opinión; publicaremos aquí las opciones de contacto cuando estén disponibles.</p>
           <Link href={`/b/${slug}#opiniones`} className={`${primaryClass} w-full`}>Ver mi opinión <ArrowRight size={17} aria-hidden="true" /></Link>
         </div>
       )}

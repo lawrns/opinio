@@ -78,9 +78,11 @@ export function Footer() {
                   </Link>
                 </li>
               ))}
-              <li>
-                <FooterPreferencesButton />
-              </li>
+              {process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID && (
+                <li>
+                  <FooterPreferencesButton />
+                </li>
+              )}
             </ul>
           </nav>
         </div>

@@ -126,7 +126,7 @@ describe('SSR & Hydration Determinism', () => {
       />,
     );
 
-    expect(html).toContain('Opiniones publicadas');
+    expect(html).toContain('opiniones publicadas');
     expect(html).not.toContain('Lo que opinan sus clientes');
     expect(html).not.toContain('Automatizado');
     expect(html).toContain('Karla Mtz');

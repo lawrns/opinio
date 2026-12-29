@@ -57,6 +57,7 @@ export function PassportReviewsList({ reviews, brandName }: { reviews: ReviewIte
   const [ratings, setRatings] = useState<number[]>([]);
   const [repliedOnly, setRepliedOnly] = useState(false);
   const [filtersOpen, setFiltersOpen] = useState(false);
+  const [distributionOpen, setDistributionOpen] = useState(false);
   const [visibleCount, setVisibleCount] = useState(10);
 
   if (reviews.length === 0) {
@@ -125,7 +126,17 @@ export function PassportReviewsList({ reviews, brandName }: { reviews: ReviewIte
           </span>
         </div>
 
-        <fieldset className="mt-4 border-t border-op-border pt-3">
+        <button
+          type="button"
+          aria-expanded={distributionOpen}
+          aria-controls="review-rating-distribution"
+          onClick={() => setDistributionOpen((open) => !open)}
+          className="mt-2 flex min-h-11 w-full items-center justify-between border-t border-op-border text-left text-xs font-semibold text-op-green-dark lg:hidden"
+        >
+          Filtrar por estrellas {ratings.length > 0 ? `(${ratings.length})` : ''}
+          <span aria-hidden="true">{distributionOpen ? '−' : '+'}</span>
+        </button>
+        <fieldset id="review-rating-distribution" className={`${distributionOpen ? 'block' : 'hidden'} border-t border-op-border pt-3 lg:mt-4 lg:block`}>
           <legend className="sr-only">Filtrar por número de estrellas</legend>
           <div className="space-y-0.5">
             {[5, 4, 3, 2, 1].map((rating) => {

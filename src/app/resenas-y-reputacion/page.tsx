@@ -101,10 +101,7 @@ export default function ResenasYReputacionPage() {
               Tu negocio puede tener un perfil público con datos registrados, recibir opiniones y dar seguimiento a casos abiertos. El acceso de autoservicio para comercios aún no está abierto; llegará más adelante.
             </p>
             <div className="mt-7 flex flex-wrap items-center gap-3">
-              <a href="mailto:soporte@opinio.mx?subject=Mi%20negocio%20en%20Opinio" className="op-button">
-                Contactar a Opinio <ArrowUpRight className="size-4" aria-hidden="true" />
-              </a>
-              <Link href="/directorio" className="op-button-secondary">Buscar tu negocio en el directorio</Link>
+              <Link href="/directorio" className="op-button">Buscar tu negocio en el directorio <ArrowUpRight className="size-4" aria-hidden="true" /></Link>
             </div>
           </div>
         </section>

@@ -253,7 +253,7 @@ function VerificarContent() {
                     type="button"
                     aria-pressed={selectedCategory === category}
                     onClick={() => updateFilters({ category })}
-                    className={`min-h-11 rounded-full border px-4 text-xs font-semibold transition-colors md:min-h-10 ${
+                    className={`min-h-11 rounded-full border px-4 text-xs font-semibold transition-colors ${
                       selectedCategory === category
                         ? 'border-op-ink bg-op-ink text-white'
                         : 'border-op-border bg-op-sheet text-op-secondary hover:border-op-strong hover:bg-op-shaded hover:text-op-ink'

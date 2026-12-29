@@ -127,7 +127,7 @@ export function Analytics({ measurementId }: { measurementId: string }) {
   }, [consent]);
 
   function chooseConsent(choice: 'granted' | 'denied') {
-    window[`ga-disable-${measurementId}`] = choice !== 'granted';
+    window[`ga-disable-${measurementId}`] = choice !== 'granted' || !publicPage;
     window.gtag?.('consent', 'update', choice === 'granted' ? GRANTED_CONSENT : DENIED_CONSENT);
     sessionConsent = choice;
     try {
@@ -147,11 +147,9 @@ export function Analytics({ measurementId }: { measurementId: string }) {
     setPreferencesOpen(false);
   }
 
-  if (!publicPage) return null;
-
   return (
     <>
-      {consent === 'granted' && (
+      {publicPage && consent === 'granted' && (
         <>
           {/* Keep Google's documented arguments-object command queue. The
               landing touch is recorded from the URL as loaded, then its
@@ -185,7 +183,7 @@ window.gtag('js', new Date());`}
           )}
         </>
       )}
-      {(consent === 'pending' || preferencesOpen) && (
+      {((publicPage && consent === 'pending') || preferencesOpen) && (
         <aside
           aria-label="Preferencias de analítica"
           className="fixed inset-x-0 bottom-0 z-50 border-t border-op-border bg-op-sheet shadow-elevated"

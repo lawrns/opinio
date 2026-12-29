@@ -208,7 +208,7 @@ export function HomeSearch() {
           <Link
             href={`/verificar?q=${encodeURIComponent(name)}`}
             key={name}
-            className="inline-flex min-h-[32px] items-center gap-1 rounded-full border border-op-border bg-op-canvas px-3 py-1 text-xs font-medium text-op-ink transition-colors hover:border-op-strong hover:bg-op-shaded"
+            className="inline-flex min-h-11 items-center gap-1 rounded-full border border-op-border bg-op-canvas px-3 py-1 text-xs font-medium text-op-ink transition-colors hover:border-op-strong hover:bg-op-shaded"
           >
             {name}
           </Link>

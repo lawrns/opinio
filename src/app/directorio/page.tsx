@@ -269,6 +269,8 @@ export default async function DirectorioPage({ searchParams }: PageProps) {
                       logoUrl={b.logo_url}
                       category={b.category}
                       subtitle={b.operating_area || 'México'}
+                      reviewCount={Number(b.review_count)}
+                      averageRating={b.average_rating}
                       dataCta="directory_open_passport"
                     />
                   ))}

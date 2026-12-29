@@ -25,6 +25,15 @@ describe('category groups', () => {
     expect(categoryGroupSlug('  JOYERÍA Y RELOJES  ')).toBe('joyeria-y-relojes');
   });
 
+  it('prioritizes exact group labels and specific matches over overlapping terms', () => {
+    expect(groupCategory('Comercio electrónico').slug).toBe('comercio-electronico');
+    expect(groupCategory('Farmacias, Ópticas y Salud').slug).toBe('salud-y-farmacias');
+    expect(groupCategory('Ópticas y lentes').slug).toBe('joyeria-y-relojes');
+    expect(groupCategory('Café y tecnología').slug).toBe('alimentos-y-restaurantes');
+    expect(groupCategory('  ').slug).toBe('comercio-electronico');
+    expect(groupCategory('Categoría sin clasificación').slug).toBe('servicios-y-otros');
+  });
+
   it('falls back cleanly for blank or unknown categories', () => {
     expect(groupCategory('').slug).toBe('comercio-electronico');
     expect(groupCategory(null).slug).toBe('comercio-electronico');

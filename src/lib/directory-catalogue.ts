@@ -1,6 +1,5 @@
 import { unstable_cache } from 'next/cache';
 import { query } from '@/lib/db';
-import { VERIFIED_REVIEW_SQL } from '@/lib/evidence-threshold';
 import { buildCategorySummaries, type CategoryCountRow as CategoryPageRow, type CategorySummary } from '@/lib/directory-categories';
 import { FEATURED_SHOP_COLUMNS, FEATURED_SHOP_SQL, type FeaturedShop } from '@/lib/featured-shops';
 import { DIRECTORY_PAGE_SIZE, normalizeCategory, type DirectoryCategory } from '@/lib/directory-pagination';
@@ -24,7 +23,8 @@ export interface DirectoryBusiness {
   legal_name: string | null;
   category: string;
   trust_score: number | string | null;
-  verified_reviews_count: number | string | null;
+  review_count: number;
+  average_rating: number | string | null;
   operating_area: string | null;
   logo_url: string | null;
   claimed: boolean;
@@ -71,8 +71,6 @@ const getCachedBusinessSlice = unstable_cache(
        ),
        ranked AS (
          SELECT b.id, b.slug, b.brand_name, b.legal_name, b.category, b.trust_score,
-                (SELECT COUNT(*)::int FROM reviews r WHERE r.business_id = b.id AND r.status = 'published'
-                   AND r.${VERIFIED_REVIEW_SQL}) AS verified_reviews_count,
                 b.operating_area, b.logo_url, b.claimed,
                 ROW_NUMBER() OVER (
                   ORDER BY cc.count DESC, ${CATEGORY_SQL} ASC, b.brand_name ASC, b.id ASC
@@ -80,10 +78,17 @@ const getCachedBusinessSlice = unstable_cache(
          FROM businesses b
          JOIN category_counts cc ON cc.category = ${CATEGORY_SQL}
          WHERE b.slug IS NOT NULL
+       ),
+       page AS MATERIALIZED (
+         SELECT * FROM ranked WHERE row_number > $1 AND row_number <= $2
        )
-       SELECT id, slug, brand_name, legal_name, category, trust_score, verified_reviews_count, operating_area, logo_url, claimed
-       FROM ranked
-       WHERE row_number > $1 AND row_number <= $2
+       SELECT page.id, slug, brand_name, legal_name, category, trust_score, operating_area, logo_url, claimed,
+              stats.review_count, stats.average_rating
+       FROM page
+       LEFT JOIN LATERAL (
+         SELECT COUNT(*)::int AS review_count, ROUND(AVG(r.rating), 1) AS average_rating
+         FROM reviews r WHERE r.business_id = page.id AND r.status = 'published'
+       ) stats ON true
        ORDER BY row_number`,
       [offset, offset + limit]
     );

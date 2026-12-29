@@ -16,6 +16,7 @@ import {
 } from 'lucide-react';
 import { Navbar } from '@/components/Navbar';
 import { Footer } from '@/components/Footer';
+import { findPrefilledBusiness, isCurrentBusinessSearchRequest } from './business-search-request';
 
 interface BusinessOption {
   id: number;
@@ -34,6 +35,9 @@ function NuevoCasoContent({ buyerProof }: { buyerProof: boolean }) {
   const prefilledSlug = searchParams.get('b') || '';
   const comboboxId = useId();
   const fieldRefs = useRef<Partial<Record<CaseField, HTMLElement | null>>>({});
+  const searchGenerationRef = useRef(0);
+  const activeQueryRef = useRef(prefilledSlug.trim());
+  const loadMoreControllerRef = useRef<AbortController | null>(null);
   const [businessQuery, setBusinessQuery] = useState(prefilledSlug);
   const [loadingBusinesses, setLoadingBusinesses] = useState(prefilledSlug.trim().length >= 2);
   const [businessError, setBusinessError] = useState(false);
@@ -65,43 +69,58 @@ function NuevoCasoContent({ buyerProof }: { buyerProof: boolean }) {
   const trimmedQuery = businessQuery.trim();
   const expanded = open && trimmedQuery.length >= 2 && !selectedBusiness;
 
+  useEffect(() => () => {
+    searchGenerationRef.current += 1;
+    loadMoreControllerRef.current?.abort();
+    loadMoreControllerRef.current = null;
+  }, []);
+
   useEffect(() => {
     if (trimmedQuery.length < 2 || selectedBusiness) return;
     const isPrefillQuery = Boolean(prefilledSlug && trimmedQuery === prefilledSlug);
-    const limit = isPrefillQuery ? 50 : 20;
+    const searchParams = new URLSearchParams({
+      q: trimmedQuery,
+      limit: isPrefillQuery ? '1' : '20',
+      offset: '0',
+    });
+    if (isPrefillQuery) searchParams.set('slug', prefilledSlug);
     const controller = new AbortController();
     const timer = setTimeout(async () => {
       setLoadingBusinesses(true);
       setBusinessError(false);
       try {
-        const res = await fetch(
-          `/api/v1/search?q=${encodeURIComponent(trimmedQuery)}&limit=${limit}&offset=0`,
-          { signal: controller.signal }
-        );
+        const res = await fetch(`/api/v1/search?${searchParams}`, { signal: controller.signal });
         if (!res.ok) throw new Error('Search failed');
         const data = await res.json();
         if (!data.success) throw new Error('Search failed');
         if (controller.signal.aborted) return;
 
-        const list: BusinessOption[] = data.results || [];
+        let list: BusinessOption[] = data.results || [];
+        let totalResultsFound: number = data.total_results || list.length;
+        let matched = isPrefillQuery ? findPrefilledBusiness(list, prefilledSlug) : null;
+        if (isPrefillQuery && !matched) {
+          const fallbackResponse = await fetch(
+            `/api/v1/search?q=${encodeURIComponent(prefilledSlug)}&limit=50&offset=0`,
+            { signal: controller.signal }
+          );
+          if (!fallbackResponse.ok) throw new Error('Search failed');
+          const fallbackData = await fallbackResponse.json();
+          if (!fallbackData.success) throw new Error('Search failed');
+          if (controller.signal.aborted) return;
+          list = fallbackData.results || [];
+          totalResultsFound = fallbackData.total_results || list.length;
+          matched = findPrefilledBusiness(list, prefilledSlug);
+        }
+
         setBusinesses(list);
-        setTotalResults(data.total_results || list.length);
+        setTotalResults(totalResultsFound);
         setNextOffset(list.length);
         setMoreError(false);
 
-        if (isPrefillQuery) {
-          const normalizedPrefill = prefilledSlug.trim().replace(/^https?:\/\//i, '').replace(/^www\./i, '').replace(/\/$/, '').toLowerCase();
-          const matched = list.find((business) => {
-            const normalizedSlug = business.slug.trim().toLowerCase();
-            const normalizedBrand = business.brand_name.trim().toLowerCase();
-            const normalizedDomain = (business.domain || '').trim().replace(/^https?:\/\//i, '').replace(/^www\./i, '').replace(/\/$/, '').toLowerCase();
-            return [normalizedSlug, normalizedBrand, normalizedDomain].includes(normalizedPrefill);
-          });
-          if (matched) {
-            setSelectedBusiness(matched);
-            setBusinessQuery(matched.brand_name);
-            setOpen(false);
-          }
+        if (matched) {
+          setSelectedBusiness(matched);
+          setBusinessQuery(matched.brand_name);
+          setOpen(false);
         }
       } catch {
         if (!controller.signal.aborted) setBusinessError(true);
@@ -121,23 +140,39 @@ function NuevoCasoContent({ buyerProof }: { buyerProof: boolean }) {
 
   const loadMoreBusinesses = async () => {
     if (loadingMore || nextOffset >= totalResults) return;
+    const request = { query: trimmedQuery, generation: searchGenerationRef.current };
+    const controller = new AbortController();
+    loadMoreControllerRef.current?.abort();
+    loadMoreControllerRef.current = controller;
     setLoadingMore(true);
     setMoreError(false);
     try {
       const res = await fetch(
-        `/api/v1/search?q=${encodeURIComponent(trimmedQuery)}&limit=20&offset=${nextOffset}`
+        `/api/v1/search?q=${encodeURIComponent(request.query)}&limit=20&offset=${nextOffset}`,
+        { signal: controller.signal }
       );
       if (!res.ok) throw new Error('Search failed');
       const data = await res.json();
       if (!data.success) throw new Error('Search failed');
+      if (controller.signal.aborted || !isCurrentBusinessSearchRequest(request, {
+        query: activeQueryRef.current,
+        generation: searchGenerationRef.current,
+      })) return;
       const list: BusinessOption[] = data.results || [];
       setBusinesses((current) => [...current, ...list]);
       setTotalResults(data.total_results || totalResults);
       setNextOffset((current) => current + list.length);
     } catch {
-      setMoreError(true);
+      if (!controller.signal.aborted && isCurrentBusinessSearchRequest(request, {
+        query: activeQueryRef.current,
+        generation: searchGenerationRef.current,
+      })) setMoreError(true);
     } finally {
-      setLoadingMore(false);
+      if (loadMoreControllerRef.current === controller) loadMoreControllerRef.current = null;
+      if (isCurrentBusinessSearchRequest(request, {
+        query: activeQueryRef.current,
+        generation: searchGenerationRef.current,
+      })) setLoadingMore(false);
     }
   };
 
@@ -240,6 +275,11 @@ function NuevoCasoContent({ buyerProof }: { buyerProof: boolean }) {
   }
 
   const selectBusiness = (business: BusinessOption) => {
+    loadMoreControllerRef.current?.abort();
+    loadMoreControllerRef.current = null;
+    searchGenerationRef.current += 1;
+    activeQueryRef.current = business.brand_name.trim();
+    setLoadingMore(false);
     setSelectedBusiness(business);
     setBusinessQuery(business.brand_name);
     setOpen(false);
@@ -290,6 +330,11 @@ function NuevoCasoContent({ buyerProof }: { buyerProof: boolean }) {
                 value={businessQuery}
                 onChange={(event) => {
                   const nextQuery = event.target.value;
+                  loadMoreControllerRef.current?.abort();
+                  loadMoreControllerRef.current = null;
+                  searchGenerationRef.current += 1;
+                  activeQueryRef.current = nextQuery.trim();
+                  setLoadingMore(false);
                   setBusinessQuery(nextQuery);
                   setSelectedBusiness(null);
                   setBusinesses([]);
@@ -341,7 +386,16 @@ function NuevoCasoContent({ buyerProof }: { buyerProof: boolean }) {
             {selectedBusiness && (
               <div className="flex min-h-11 items-center justify-between gap-3 rounded-[var(--op-radius-control)] border border-op-green-border bg-op-green-soft px-3.5 py-2 text-sm">
                 <span className="font-semibold text-op-green-dark">Seleccionaste: {selectedBusiness.brand_name}</span>
-                <button type="button" onClick={() => { setSelectedBusiness(null); setBusinessQuery(''); setOpen(true); }} className="op-button-secondary shrink-0">Cambiar</button>
+                <button type="button" onClick={() => {
+                  loadMoreControllerRef.current?.abort();
+                  loadMoreControllerRef.current = null;
+                  searchGenerationRef.current += 1;
+                  activeQueryRef.current = '';
+                  setLoadingMore(false);
+                  setSelectedBusiness(null);
+                  setBusinessQuery('');
+                  setOpen(true);
+                }} className="op-button-secondary shrink-0">Cambiar</button>
               </div>
             )}
             {fieldErrors.business && <p id={`${comboboxId}-error`} role="alert" className="text-xs font-medium text-op-danger">{fieldErrors.business}</p>}
