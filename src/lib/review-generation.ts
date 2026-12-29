@@ -16,6 +16,8 @@ export interface AcceptedGeneration {
   title: string;
   body: string;
   product_name: string | null;
+  author_name: string;
+  author_masked_contact: string | null;
   facts: AcceptedFact[];
 }
 
@@ -24,7 +26,8 @@ export interface DuplicateCheck {
   recentBodies: readonly string[];
 }
 
-const FORBIDDEN = ['order_id', 'invitation_id', 'author_masked_contact', 'contact'] as const;
+const FORBIDDEN = ['order_id', 'invitation_id', 'contact'] as const;
+const MASKED_CONTACT = /^[a-z0-9]\*{3}[a-z0-9]@[a-z0-9-]+(?:\.[a-z0-9-]+)+$/;
 export const ENQUEUE_FRESHNESS_MS = 48 * 60 * 60 * 1000;
 export const PUBLICATION_EVIDENCE_MAX_AGE_MS = 45 * 24 * 60 * 60 * 1000;
 
@@ -124,6 +127,19 @@ export function validateGenerationInput(input: Record<string, unknown>, brand: R
     productName = trimmed(input.product_name, 'product_name');
     lengthBetween(productName, 'product_name', 1, 200);
   }
+  const authorName = trimmed(input.author_name, 'author_name');
+  lengthBetween(authorName, 'author_name', 2, 150);
+  if (normalizeText(authorName) === 'contenido automatizado') {
+    reject('author_name', 'author_name must be a person name');
+  }
+  let authorMaskedContact: string | null = null;
+  if ('author_masked_contact' in input && input.author_masked_contact != null) {
+    authorMaskedContact = trimmed(input.author_masked_contact, 'author_masked_contact');
+    lengthBetween(authorMaskedContact, 'author_masked_contact', 6, 150);
+    if (!MASKED_CONTACT.test(authorMaskedContact)) {
+      reject('author_masked_contact', 'author_masked_contact must look like x***y@domain.com');
+    }
+  }
   const facts = readFacts(input.facts, brand);
   for (const fact of facts) {
     if (humanizedAt.getTime() < new Date(fact.checked_at).getTime()) {
@@ -138,6 +154,8 @@ export function validateGenerationInput(input: Record<string, unknown>, brand: R
     title,
     body,
     product_name: productName,
+    author_name: authorName,
+    author_masked_contact: authorMaskedContact,
     facts,
   };
 }

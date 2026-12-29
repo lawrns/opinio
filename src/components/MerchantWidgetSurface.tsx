@@ -65,7 +65,7 @@ export function MerchantWidgetSurface({
             |
           </span>
 
-          {/* Rating from customer reviews only. Automated rows are not a verified count. */}
+          {/* Rating from every published review, matching the passport average. */}
           {rating == null ? (
             <span className={cn('font-semibold', isDark ? 'text-white' : isTransparent ? 'text-current' : 'text-slate-900')}>
               Sin calificación de clientes

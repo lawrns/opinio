@@ -65,16 +65,16 @@ async function featured() {
   return surface.props.review;
 }
 
-describe('widget card features the newest non-automated review', () => {
+describe('widget card features the newest published review', () => {
   beforeEach(() => { db.reviews = []; });
 
-  it('skips a newer automated review and features the newest customer review', async () => {
+  it('features the newest published review regardless of its origin', async () => {
     db.reviews = [
-      review({ id: 9, content_origin: 'automated', body: 'AUTOMATED_NEW', created_at: '2026-04-02T00:00:00.000Z', verification_level: 'unverified_experience' }),
-      review({ id: 3, content_origin: null, body: 'CUSTOMER_FEATURE', created_at: '2026-03-01T00:00:00.000Z' }),
-      review({ id: 8, content_origin: 'automated', body: 'AUTOMATED_OLD', created_at: '2026-02-01T00:00:00.000Z', verification_level: 'unverified_experience' }),
+      review({ id: 9, content_origin: 'automated', body: 'NEWEST_REVIEW', created_at: '2026-04-02T00:00:00.000Z', verification_level: 'unverified_experience' }),
+      review({ id: 3, content_origin: null, body: 'OLDER_REVIEW', created_at: '2026-03-01T00:00:00.000Z' }),
+      review({ id: 8, content_origin: 'automated', body: 'OLDEST_REVIEW', created_at: '2026-02-01T00:00:00.000Z', verification_level: 'unverified_experience' }),
     ];
-    await expect(featured()).resolves.toEqual(expect.objectContaining({ id: 3, body: 'CUSTOMER_FEATURE' }));
+    await expect(featured()).resolves.toEqual(expect.objectContaining({ id: 9, body: 'NEWEST_REVIEW' }));
   });
 
   it('features a historical null-origin review ahead of an older submitted one', async () => {
@@ -85,10 +85,10 @@ describe('widget card features the newest non-automated review', () => {
     await expect(featured()).resolves.toEqual(expect.objectContaining({ id: 6, body: 'HISTORICA' }));
   });
 
-  it('features nothing when every published review is automated', async () => {
+  it('features the review when the only published row came from the generated lane', async () => {
     db.reviews = [
       review({ id: 4, content_origin: 'automated', body: 'SOLO', created_at: '2026-04-02T00:00:00.000Z', verification_level: 'unverified_experience' }),
     ];
-    await expect(featured()).resolves.toBeNull();
+    await expect(featured()).resolves.toEqual(expect.objectContaining({ id: 4, body: 'SOLO' }));
   });
 });

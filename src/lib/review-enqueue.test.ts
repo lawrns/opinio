@@ -44,6 +44,8 @@ interface GeneratedEnqueueInput {
   title: string;
   body: string;
   product_name: string | null;
+  author_name: string;
+  author_masked_contact: string | null;
   verification_level: string;
   content_origin: string;
   source_facts: unknown;
@@ -64,6 +66,8 @@ function input(
     title: `Entrega clara ${slug} ${businessId}`,
     body: `El pedido ${slug} llegó en la fecha publicada y el empaque venía cerrado.`,
     product_name: 'Plan de prueba',
+    author_name: 'Mariana Rdz',
+    author_masked_contact: 'm***z@gmail.com',
     verification_level: 'unverified_experience',
     content_origin: 'automated',
     source_facts: [{
@@ -93,6 +97,8 @@ async function seedQueue(harness: PublicationHarness, fields: Record<string, unk
     humanized_at: FIXTURE_HUMANIZED,
     verification_level: 'unverified_experience',
     content_origin: 'automated',
+    author_name: 'Autor Previo',
+    author_masked_contact: null,
     source_facts: [],
     ...fields,
   };
@@ -104,7 +110,7 @@ async function seedQueue(harness: PublicationHarness, fields: Record<string, unk
       `INSERT INTO reviews (
         business_id, rating, title, body, author_name, verification_level, content_origin,
         publication_key, status, created_at, updated_at
-      ) VALUES ($1, $2, $3, $4, 'Contenido automatizado', 'unverified_experience', 'automated', $5, 'published', $6, $6)
+      ) VALUES ($1, $2, $3, $4, 'Autor Previo', 'unverified_experience', 'automated', $5, 'published', $6, $6)
       RETURNING id`,
       [row.business_id, row.rating, row.title ?? 'Previa', row.body, row.publication_key, created],
     );
@@ -149,6 +155,8 @@ describe('enqueueGeneratedReview', () => {
       title: value.title,
       body: value.body,
       product_name: 'Plan de prueba',
+      author_name: 'Mariana Rdz',
+      author_masked_contact: 'm***z@gmail.com',
       verification_level: 'unverified_experience',
       content_origin: 'automated',
       generation_run_id: 'run-001',
@@ -171,7 +179,7 @@ describe('enqueueGeneratedReview', () => {
     expect(harness.sqlLog.join('\n')).toMatch(/\bbegin\b/i);
     expect(harness.sqlLog.join('\n')).toMatch(/pg_advisory(?:_xact)?_lock/i);
     expect(harness.sqlLog.join('\n')).toMatch(/\bcommit\b/i);
-    expect(harness.sqlLog.join('\n')).toMatch(/\$10::jsonb/);
+    expect(harness.sqlLog.join('\n')).toMatch(/\$12::jsonb/);
   });
 
   it('stores the normalized generation and a jsonb array, not the raw payload', async () => {
@@ -199,7 +207,7 @@ describe('enqueueGeneratedReview', () => {
       source_excerpt: 'La entrega publicada está en el sitio oficial.',
       checked_at: '2026-06-01T12:00:00.000Z',
     }]);
-    expect(harness.sqlLog.join('\n')).toMatch(/\$10::jsonb/);
+    expect(harness.sqlLog.join('\n')).toMatch(/\$12::jsonb/);
   });
 
   it('stores a computed schedule from non-failed anchors and ignores a later failed row', async () => {

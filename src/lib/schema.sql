@@ -123,6 +123,8 @@ CREATE TABLE IF NOT EXISTS review_publication_queue (
   title VARCHAR(255),
   body TEXT NOT NULL,
   product_name VARCHAR(200),
+  author_name VARCHAR(150),
+  author_masked_contact VARCHAR(150),
   verification_level VARCHAR(60) NOT NULL DEFAULT 'unverified_experience' CHECK (verification_level = 'unverified_experience'),
   content_origin VARCHAR(40) NOT NULL DEFAULT 'automated' CHECK (content_origin = 'automated'),
   source_facts JSONB NOT NULL DEFAULT '[]'::jsonb CHECK (jsonb_typeof(source_facts) = 'array'),
@@ -144,6 +146,10 @@ CREATE TABLE IF NOT EXISTS review_publication_queue (
 
 CREATE INDEX IF NOT EXISTS idx_review_queue_due ON review_publication_queue(publish_after, id) WHERE status = 'queued';
 CREATE INDEX IF NOT EXISTS idx_review_queue_brand_schedule ON review_publication_queue(business_id, status, publish_after);
+
+ALTER TABLE review_publication_queue
+  ADD COLUMN IF NOT EXISTS author_name VARCHAR(150),
+  ADD COLUMN IF NOT EXISTS author_masked_contact VARCHAR(150);
 
 CREATE TABLE IF NOT EXISTS review_responses (
   id SERIAL PRIMARY KEY,

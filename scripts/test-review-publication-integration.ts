@@ -14,7 +14,8 @@ import pg from 'pg';
 import type { publishDueReviews } from '../src/lib/review-publisher';
 import type { enqueueGeneratedReview, queueCapacity } from '../src/lib/review-enqueue';
 
-const AUTHOR = 'Contenido automatizado';
+const AUTHOR = 'Karla Mtz';
+const AUTHOR_CONTACT = 'k***z@gmail.com';
 const FORCED_TOKEN = 'FORCED_FAILURE_TOKEN_7c1e';
 const BODY = 'BODY_TOKEN_9f3a el pedido de prueba llegó cerrado.';
 const TITLE = 'TITLE_TOKEN_9f3a';
@@ -29,6 +30,7 @@ function advance(hours: number): Date {
 }
 const QUEUE_COLUMNS = [
   'id', 'business_id', 'dedup_key', 'publication_key', 'rating', 'title', 'body', 'product_name',
+  'author_name', 'author_masked_contact',
   'verification_level', 'content_origin', 'source_facts', 'generation_run_id', 'humanized_at',
   'publish_after', 'status', 'attempt_count', 'last_error', 'claimed_at', 'published_at',
   'published_review_id', 'created_at', 'updated_at',
@@ -306,6 +308,8 @@ async function insertQueued(
     body: string;
     publishAfter: Date;
     productName?: string | null;
+    authorName?: string;
+    authorContact?: string | null;
     createdAt?: Date;
     updatedAt?: Date;
     humanizedAt?: Date;
@@ -325,15 +329,18 @@ async function insertQueued(
   const inserted = await db.query(
     `INSERT INTO review_publication_queue (
       business_id, dedup_key, publication_key, rating, title, body, product_name,
+      author_name, author_masked_contact,
       verification_level, content_origin, source_facts, humanized_at, publish_after, status,
       created_at, updated_at
     ) VALUES (
       $1, $2, $2, $3, $4, $5, $6,
-      'unverified_experience', 'automated', $7::jsonb, $8, $9, 'queued',
-      $10, $11
+      $7, $8,
+      'unverified_experience', 'automated', $9::jsonb, $10, $11, 'queued',
+      $12, $13
     ) RETURNING id`,
     [
       row.businessId, row.key, row.rating, row.title, row.body, row.productName ?? null,
+      row.authorName ?? AUTHOR, row.authorContact ?? AUTHOR_CONTACT,
       JSON.stringify(sourceFacts), humanizedAt, row.publishAfter, createdAt, updatedAt,
     ],
   );
@@ -531,6 +538,8 @@ function generatedInput(businessId: number, brand: { slug: string; officialOrigi
     title: `Título ${rating} ${body.slice(0, 12)}`,
     body,
     product_name: null,
+    author_name: AUTHOR,
+    author_masked_contact: AUTHOR_CONTACT,
     verification_level: 'unverified_experience',
     content_origin: 'automated',
     source_facts: [{
@@ -569,8 +578,8 @@ async function checkProvenance(db: Queryable, businessId: number) {
     author_name: string; order_id: number | null; invitation_id: number | null; author_masked_contact: string | null;
     verification_level: string; content_origin: string; score_weight: string | number; status: string;
   };
-  check(row.author_name === AUTHOR, 'published author was not Contenido automatizado');
-  check(row.order_id == null && row.invitation_id == null && row.author_masked_contact == null, 'published review stored an order, invitation, or contact');
+  check(row.author_name === AUTHOR, 'published author was not the queued reviewer name');
+  check(row.order_id == null && row.invitation_id == null && row.author_masked_contact === AUTHOR_CONTACT, 'published review stored an unexpected order, invitation, or author contact');
   check(row.verification_level === 'unverified_experience' && row.content_origin === 'automated', 'published provenance was not automated unverified');
   check(Number(row.score_weight) === 0.35, `published score_weight was ${row.score_weight}`);
   check(row.status === 'published', 'automated review was not published');

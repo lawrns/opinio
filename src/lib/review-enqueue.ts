@@ -27,6 +27,8 @@ export interface GeneratedEnqueueInput {
   title: string;
   body: string;
   product_name: string | null;
+  author_name: string;
+  author_masked_contact: string | null;
   verification_level: string;
   content_origin: string;
   source_facts: unknown;
@@ -110,6 +112,8 @@ export async function enqueueGeneratedReview(args: EnqueueGeneratedReviewArgs): 
     title: input.title,
     body: input.body,
     product_name: input.product_name,
+    author_name: input.author_name,
+    author_masked_contact: input.author_masked_contact,
     facts: input.source_facts,
   }, input.brand);
 
@@ -174,12 +178,14 @@ export async function enqueueGeneratedReview(args: EnqueueGeneratedReviewArgs): 
     const inserted = await client.query(
       `INSERT INTO review_publication_queue (
         business_id, dedup_key, publication_key, rating, title, body, product_name,
+        author_name, author_masked_contact,
         verification_level, content_origin, source_facts, generation_run_id, humanized_at,
         publish_after, status, attempt_count
       ) VALUES (
         $1, $2, $3, $4, $5, $6, $7,
-        $8, $9, $10::jsonb, $11, $12,
-        $13, 'queued', 0
+        $8, $9,
+        $10, $11, $12::jsonb, $13, $14,
+        $15, 'queued', 0
       ) RETURNING id, publish_after`,
       [
         input.business_id,
@@ -189,6 +195,8 @@ export async function enqueueGeneratedReview(args: EnqueueGeneratedReviewArgs): 
         accepted.title,
         accepted.body,
         accepted.product_name,
+        accepted.author_name,
+        accepted.author_masked_contact,
         accepted.verification_level,
         accepted.content_origin,
         JSON.stringify(accepted.facts),

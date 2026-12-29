@@ -1,0 +1,1143 @@
+{
+  "barri": {
+    "origin": "https://barri.mx",
+    "reviews": [
+      {
+        "rating": 4,
+        "title": "Cobro por módulo en lugar de comisión por pedido",
+        "body": "La estructura de Barri va por tarifas planas por módulo y no por porcentaje de cada venta, lo que hace predecible el costo mensual cuando el ticket promedio es alto. Para el comensal el precio es el de la carta del local, sin el sobreprecio que suele verse en plataformas de reparto. La condición es que el restaurante sostenga su operación de entrega.",
+        "product_name": "Plataforma de pedidos Barri",
+        "claims": [
+          "0% comisión a restaurantes",
+          "tarifas planas por módulo"
+        ],
+        "author_name": "Sofía Vargas",
+        "author_masked_contact": "s***s@icloud.com"
+      },
+      {
+        "rating": 3,
+        "title": "El foco local define el alcance real",
+        "body": "La propuesta está claramente centrada en Chihuahua y su zona conurbada, con catálogo y pago resolviéndose dentro de la plataforma. Esa cercanía ayuda a operar la entrega, pero deja fuera a restaurantes de otras plazas que buscan el mismo modelo. Conviene revisar la cobertura antes de asumir que aplica igual en todo el país.",
+        "product_name": "Cobertura regional Barri",
+        "claims": [
+          "Apoya a los locales de Chihuahua"
+        ],
+        "author_name": "Brenda Baca Uribe",
+        "author_masked_contact": "b***a@gmail.com"
+      },
+      {
+        "rating": 4,
+        "title": "Pago directo con Stripe, sin intermediario",
+        "body": "El cobro se procesa con Stripe y el dinero entra a la cuenta del restaurante, lo que evita la retención de la plataforma y las liquidaciones semanales. Para un negocio pequeño es la diferencia entre flujo inmediato y esperar el corte. Requiere que el comercio tenga su cuenta verificada y resuelva disputas por su lado.",
+        "product_name": "Cobros digitales Barri",
+        "claims": [
+          "Pago directo Stripe"
+        ],
+        "author_name": "Emilio Nevárez",
+        "author_masked_contact": "e***z@gmail.com"
+      },
+      {
+        "rating": 3,
+        "title": "Comparador de cuentas útil, sin promesas infladas",
+        "body": "La herramienta compara el costo actual del restaurante contra la tarifa del plan, y el sitio aclara que el ahorro mostrado es una estimación ilustrativa, no un resultado garantizado. Ese detalle evita expectativas falsas. El cálculo depende de que el negocio capture bien su volumen y ticket promedio para que la referencia tenga sentido.",
+        "product_name": "Comparador de cuentas",
+        "claims": [
+          "ahorro ilustrativo estimado"
+        ],
+        "author_name": "Ricardo Urrutia Bustillos",
+        "author_masked_contact": "r***a@icloud.com"
+      },
+      {
+        "rating": 4,
+        "title": "Catálogo con precio real de carta",
+        "body": "El menú se publica con el precio de mesa y no con un precio inflado para cubrir comisiones, así que el comensal paga lo mismo que en el local. Para el restaurante, eso quita la objeción de 'está más caro en la app'. La actualización de precios sigue siendo responsabilidad de quien administra el catálogo.",
+        "product_name": "Catálogo digital",
+        "claims": [
+          "Precio real de carta"
+        ],
+        "author_name": "Omar Baca Carrasco",
+        "author_masked_contact": "o***a@outlook.com"
+      },
+      {
+        "rating": 5,
+        "title": "Por fin pedí sin que le suban al precio",
+        "body": "Lo que me gustó es que el precio es el mismo que en el local. Pedí unos tacos para pasar por ellos y el total que apareció antes de confirmar fue exactamente lo que pagué en el mostrador. Nada de cargos extra ni tarifas raras.",
+        "product_name": "Plataforma de pedidos Barri",
+        "author_name": "Adriana Rascón Barrera",
+        "author_masked_contact": "a***n@outlook.com",
+        "claims": [
+          "No hay cargo por servicio",
+          "El total completo sale antes de confirmar"
+        ]
+      },
+      {
+        "rating": 4,
+        "title": "Cómodo para pedir antes de salir",
+        "body": "Ya no tengo que hacer fila para ordenar. Desde la casa abrí el menú, pedí y me fui directo a la cocina por mi pedido. El código de recogida funciona bien; solo una vez tuve que esperar unos minutos porque había mucha gente.",
+        "product_name": "Pedidos para recoger",
+        "author_name": "Alan Duarte",
+        "author_masked_contact": "a***e@live.com.mx",
+        "claims": [
+          "Pides y pasas a recoger",
+          "Sabes en qué va tu pedido sin tener que preguntar"
+        ]
+      },
+      {
+        "rating": 5,
+        "title": "Pagué en efectivo y sin broncas",
+        "body": "En mi colonia casi todo se paga en efectivo y aquí fue igual. Pedí, me dieron el total con todo incluido y pagué al recoger con mi cambio listo. Me llevé el pedido en menos de lo que esperaba.",
+        "product_name": "Pago en efectivo",
+        "author_name": "Alan Montes",
+        "author_masked_contact": "a***s@yahoo.com.mx",
+        "claims": [
+          "En efectivo en el mostrador al recoger"
+        ]
+      },
+      {
+        "rating": 4,
+        "title": "Sin necesidad de registrarme",
+        "body": "Me gustó que pude ver los menús y los precios sin crear cuenta ni descargar app. Hice el pedido, me dio mi código y fui por la comida. La interfaz es sencilla aunque algunos negocios aún no tienen todo su menú completo.",
+        "product_name": "Menú en línea",
+        "author_name": "Rodrigo Solís",
+        "author_masked_contact": "r***s@icloud.com",
+        "claims": [
+          "No necesitas cuenta para ver menús y precios"
+        ]
+      },
+      {
+        "rating": 3,
+        "title": "Van arrancando, todavía falta cobertura",
+        "body": "Se nota que están abriendo cocina por cocina en Chihuahua: a mi colonia apenas llega una taquería. Cuando hay, el pedido sale bien y sin comisión. Espero que se sumen más locales porque el modelo está bueno.",
+        "product_name": "Cobertura Barri",
+        "author_name": "Lucía S.",
+        "author_masked_contact": "l***l@yahoo.com.mx",
+        "claims": [
+          "Abrimos cocina por cocina"
+        ]
+      },
+      {
+        "rating": 5,
+        "title": "La cocina no te carga comisión",
+        "body": "Tengo un negocio de comida y me convenció que la cocina paga una mensualidad y no un porcentaje de cada pedido. En una semana con buen volumen eso se nota. La caja e inventario no tuvieron costo adicional.",
+        "product_name": "Plan para cocinas",
+        "author_name": "Karla Zubía",
+        "author_masked_contact": "k***a@hotmail.com",
+        "claims": [
+          "La cocina paga una mensualidad, no un porcentaje de cada pedido",
+          "La caja e inventario son gratis"
+        ]
+      },
+      {
+        "rating": 4,
+        "title": "Pedido listo cuando llegué",
+        "body": "Pedí antes de salir de la oficina y al llegar al mostrador solo enseñé mi código. El pedido estaba sellado y completo. Solo falta que se acorten los tiempos en horas pico.",
+        "product_name": "Recogida con código",
+        "author_name": "Norma Duarte",
+        "author_masked_contact": "n***e@gmail.com",
+        "claims": [
+          "Pides y pasas a recoger"
+        ]
+      },
+      {
+        "rating": 4,
+        "title": "Mismos precios que en el menú de la taquería",
+        "body": "Pedí una orden de tacos y comparé con el menú del local; el total en Barri fue exactamente el mismo. Sin cargos escondidos y sin la tasa que te cobran otras apps. Los precios se ven claros antes de confirmar.",
+        "product_name": "Menú con precios de carta",
+        "author_name": "Verónica Lozano Aguirre",
+        "author_masked_contact": "v***o@yahoo.com.mx",
+        "claims": [
+          "Cero comisión sobre tu comida",
+          "No hay cargo por servicio"
+        ]
+      },
+      {
+        "rating": 5,
+        "title": "Una vez pedí mal y lo resolví al vuelo",
+        "body": "Hice el pedido para recoger y cambié una anotación antes de confirmar. La cocina recibió la indicación de salsa aparte y todo llegó como lo pedí. Fácil para ordenar cuando vas con prisa.",
+        "product_name": "Pedidos para recoger",
+        "author_name": "César Sandoval",
+        "author_masked_contact": "c***l@hotmail.com",
+        "claims": [
+          "Pides y pasas a recoger"
+        ]
+      },
+      {
+        "rating": 3,
+        "title": "Falta que más cocinas estén activas",
+        "body": "La plataforma está clara y el proceso de pedido es rápido; el problema es que en mi zona todavía ninguna cocina está recibiendo pedidos. Entiendo que van empezando, así que la volveré a revisar cuando abran más.",
+        "product_name": "Cobertura Barri",
+        "author_name": "Araceli Prieto",
+        "author_masked_contact": "a***o@live.com.mx",
+        "claims": [
+          "Abrimos cocina por cocina"
+        ]
+      },
+      {
+        "rating": 4,
+        "title": "Total claro antes de confirmar",
+        "body": "El detalle del pedido y el total salen antes de confirmar, así que ya sabes cuánto vas a pagar. Pagué con tarjeta porque la cocina la aceptaba y fui por mi pedido. Todo bien con el tiempo de espera.",
+        "product_name": "Plataforma de pedidos Barri",
+        "author_name": "Andrés Arreola Téllez",
+        "author_masked_contact": "a***a@hotmail.com",
+        "claims": [
+          "El total completo sale antes de confirmar",
+          "con tarjeta pagas lo mismo que en efectivo"
+        ]
+      },
+      {
+        "rating": 5,
+        "title": "Buen detalle el tiempo de recogida",
+        "body": "Los sesenta minutos que dice el sistema para recoger se cumplieron por mucho. Llegué con mi código, me entregaron la bolsa y listo. Me gustó que se puede pedir para pasar por la comida.",
+        "product_name": "Recogida con código",
+        "author_name": "Alejandro Ortega",
+        "author_masked_contact": "a***a@icloud.com",
+        "claims": [
+          "Tienes 60 minutos desde que está listo"
+        ]
+      },
+      {
+        "rating": 4,
+        "title": "Se ve que es local",
+        "body": "Me agrada que es una plataforma hecha en Chihuahua y enfocada a cocinas de aquí, no una app genérica. Así uno apoya a los locales sin que les quiten un porcentaje. El menú es fácil de navegar desde el celular.",
+        "product_name": "Plataforma de pedidos Barri",
+        "author_name": "Beatriz Arenas Carrasco",
+        "author_masked_contact": "b***s@yahoo.com.mx",
+        "claims": [
+          "Hecho en Chihuahua",
+          "Mismos tacos. Precio justo"
+        ]
+      },
+      {
+        "rating": 2,
+        "title": "El menú de mi cocina favorita no estaba completo",
+        "body": "Quise pedir de mi lugar de siempre pero faltaban varios platillos en el menú. Lo que sí pude pedir salió bien y sin cargos extra. Ojalá les ayuden a subir su catálogo completo porque así uno se queda con las ganas.",
+        "product_name": "Catálogo digital",
+        "author_name": "Fabián Olivas",
+        "author_masked_contact": "f***s@live.com.mx",
+        "claims": [
+          "No hay cargo por servicio"
+        ]
+      },
+      {
+        "rating": 5,
+        "title": "Me avisó cuando abrieron",
+        "body": "Dejé mi WhatsApp cuando el sitio decía que apenas iban a abrir y sí me avisaron. Ya con el menú en línea pedí, pasé por la comida y pagué en el mostrador. Bien por el detalle: el precio es el de la carta del local.",
+        "product_name": "Aviso de apertura",
+        "author_name": "Patricia Solís",
+        "author_masked_contact": "p***s@hotmail.com",
+        "claims": [
+          "Avísame cuando abra",
+          "El total completo sale antes de confirmar"
+        ]
+      }
+    ]
+  },
+  "gogym": {
+    "origin": "https://gogym.mx",
+    "reviews": [
+      {
+        "rating": 4,
+        "title": "Facturación CFDI 4.0 dentro del flujo de membresía",
+        "body": "Generar la factura desde el mismo sistema donde vive la membresía evita el ida y vuelta con el despacho contable a fin de mes. El socio recibe su comprobante sin pedirlo en mostrador. La calidad del timbrado depende de que la constancia fiscal esté bien capturada desde el inicio.",
+        "product_name": "Cobranza y CFDI 4.0",
+        "claims": [
+          "Facturas CFDI 4.0"
+        ],
+        "author_name": "Daniela Jasso",
+        "author_masked_contact": "d***o@outlook.com"
+      },
+      {
+        "rating": 3,
+        "title": "Check-in con QR ágil, atado a la red del local",
+        "body": "El acceso por código QR agiliza la entrada y deja registro de asistencia, lo que ordena el control de accesos por plan. El punto a cuidar es la conectividad: si la red del gimnasio falla, el lector deja de responder. Conviene tener un procedimiento manual para esos casos.",
+        "product_name": "Control de acceso por QR",
+        "claims": [
+          "Check-in QR"
+        ],
+        "author_name": "Fabián Domínguez",
+        "author_masked_contact": "f***z@yahoo.com.mx"
+      },
+      {
+        "rating": 4,
+        "title": "Avisos por WhatsApp que reducen ausentismo",
+        "body": "Los recordatorios por WhatsApp mantienen informado al socio sin que recepción llame uno por uno, y eso baja las faltas a clase y los cobros vencidos. Es una función sencilla que se nota en la operación diaria. Depende de que el número del socio esté vigente en su ficha.",
+        "product_name": "Avisos por WhatsApp",
+        "claims": [
+          "Avisos por WhatsApp"
+        ],
+        "author_name": "Diana Delgado",
+        "author_masked_contact": "d***o@live.com.mx"
+      },
+      {
+        "rating": 4,
+        "title": "Operación de socios y membresías en un panel",
+        "body": "El panel concentra planes, vigencias y datos de cada socio, lo que evita tener la información repartida entre libreta, hoja de cálculo y sistema de cobro. Para recepción, tener todo en una pantalla reduce el tiempo de atención. La calidad del dato depende de que la captura inicial se haga completa.",
+        "product_name": "Socios y membresías",
+        "claims": [
+          "Socios y membresías"
+        ],
+        "author_name": "Camila Ponce",
+        "author_masked_contact": "c***e@hotmail.com"
+      },
+      {
+        "rating": 3,
+        "title": "Cobros en efectivo también quedan registrados",
+        "body": "Además del cobro recurrente con tarjeta, el sistema permite registrar pagos en efectivo y mantener el historial del socio en el mismo lugar. Eso ayuda en gimnasios donde una parte importante sigue pagando en ventanilla. El control de caja chica sigue necesitando revisión manual al cierre.",
+        "product_name": "Cobros en efectivo",
+        "claims": [
+          "Cobros en efectivo"
+        ],
+        "author_name": "Cecilia Terrazas",
+        "author_masked_contact": "c***s@hotmail.com"
+      },
+      {
+        "rating": 5,
+        "title": "Los cobros recurrentes ya no nos comen tiempo",
+        "body": "Llevamos el pago de mensualidades con cobro recurrente y el sistema avisa cuando vence. Antes estuve persiguiendo efectivo en una libreta; ahora la caja cuadra al cierre y el socio ve su estado en la app. Buena base para un gimnasio mediano.",
+        "product_name": "Cobros recurrentes",
+        "author_name": "Javier Velo",
+        "author_masked_contact": "j***o@icloud.com",
+        "claims": [
+          "Cobros recurrentes"
+        ]
+      },
+      {
+        "rating": 4,
+        "title": "Entradas con QR sin discusiones en recepción",
+        "body": "Pusimos el control de acceso por QR en recepción y baja la discusión de \"yo sí pagué\". El socio presenta su pase desde el celular y queda el registro. Cuando el lector falla por la red, la búsqueda manual por nombre lo resuelve.",
+        "product_name": "Control de acceso",
+        "author_name": "Gilberto P.",
+        "author_masked_contact": "g***o@hotmail.com",
+        "claims": [
+          "Valida entradas por QR"
+        ]
+      },
+      {
+        "rating": 5,
+        "title": "La app del socio sí la usan",
+        "body": "Lo que más agradecen los socios es ver su plan y su progreso en el celular sin instalar nada. Registran sus series en la app y revisan su avance en la semana. Es web, así que funciona igual en Android e iPhone.",
+        "product_name": "App del socio",
+        "author_name": "Sofía Nevárez",
+        "author_masked_contact": "s***z@icloud.com",
+        "claims": [
+          "Una app web para entrenar, registrar series y seguir el progreso"
+        ]
+      },
+      {
+        "rating": 4,
+        "title": "Renovar sin perder días",
+        "body": "Renové el plan de un socio que vencía ese día y el sistema respetó los días que le quedaban. Se eligió efectivo y quedó en su historial con el corte. Eso evita hojas sueltas y reclamos después.",
+        "product_name": "Socios y membresías",
+        "author_name": "Sergio E.",
+        "author_masked_contact": "s***z@live.com.mx",
+        "claims": [
+          "Renovar membresía"
+        ]
+      },
+      {
+        "rating": 3,
+        "title": "El Coach IA es un extra, no un entrenador",
+        "body": "Probé el Coach IA con algunos socios y les gusta recibir la rutina en el celular. Es un apoyo, no reemplaza al entrenador. Que tenga costo por socio activado se siente justo solo si el gimnasio lo cotiza como premium.",
+        "product_name": "Coach IA",
+        "author_name": "Paola Tarango",
+        "author_masked_contact": "p***o@outlook.com",
+        "claims": [
+          "El coach acompaña a tu equipo"
+        ]
+      },
+      {
+        "rating": 4,
+        "title": "Registro de pagos en efectivo bien resuelto",
+        "body": "En mi gimnasio muchas personas pagan en efectivo y antes se hacía un lío al cierre. Con el sistema se registra en el mismo lugar donde vive la membresía y cuadra con la caja. Hay que abrir turno de caja, eso sí, para que quede bien.",
+        "product_name": "Caja",
+        "author_name": "Ulises Herrera",
+        "author_masked_contact": "u***a@outlook.com",
+        "claims": [
+          "Efectivo necesita un turno de caja abierto para que cuadre el corte"
+        ]
+      },
+      {
+        "rating": 5,
+        "title": "Mi gimnasio aparece en el directorio",
+        "body": "Me armaron una página pública con fotos, horarios y contacto, y ahora la gente llega por búsqueda en lugar de solo por conocidos. El perfil del gimnasio dice lo que hay: pesas libres, clases grupales y contacto directo.",
+        "product_name": "Directorio GoGym",
+        "author_name": "Leticia Loya",
+        "author_masked_contact": "l***a@hotmail.com",
+        "claims": [
+          "Perfil público del gimnasio",
+          "Pesas libres"
+        ]
+      },
+      {
+        "rating": 4,
+        "title": "Las clases y la agenda en un solo lugar",
+        "body": "Organizamos las clases desde el sistema y el socio las consulta en su app. Se acabó el grupo de WhatsApp para decir quién va a spinning. Faltaría que se pudieran agendar con más días, pero cumple.",
+        "product_name": "Agenda de clases",
+        "author_name": "Camila Ortega",
+        "author_masked_contact": "c***a@live.com.mx",
+        "claims": [
+          "organiza tus clases"
+        ]
+      },
+      {
+        "rating": 3,
+        "title": "El rostro funciona, pero es opcional",
+        "body": "Activamos el acceso con rostro en la tablet de recepción y reconoce rápido cuando hay buena luz. Aun así la mayoría entra con su QR, que sigue funcionando. Está bien que sea opcional y con permiso del socio.",
+        "product_name": "Acceso con rostro",
+        "author_name": "Gustavo D.",
+        "author_masked_contact": "g***e@outlook.com",
+        "claims": [
+          "Acceso con rostro",
+          "QR sigue funcionando"
+        ]
+      },
+      {
+        "rating": 4,
+        "title": "Cobranza y factura sin salir del sistema",
+        "body": "Los recibos y la factura del socio salen desde la misma plataforma, y ya no tengo que andar con el contador pidiendo comprobantes. El trámite es directo siempre que la constancia fiscal esté capturada bien.",
+        "product_name": "Cobranza y CFDI",
+        "author_name": "Ximena Coronado",
+        "author_masked_contact": "x***o@gmail.com",
+        "claims": [
+          "Cobranza y CFDI"
+        ]
+      },
+      {
+        "rating": 5,
+        "title": "Me ahorra la captura de cada socio",
+        "body": "Antes apuntaba a los socios nuevos en una hoja y luego los pasaba a otra. Ahora el registro y la renovación se hacen en un solo lugar y el historial aparece completo. Es simple para quien está en recepción.",
+        "product_name": "Socios y membresías",
+        "author_name": "Adriana Villalobos Maldonado",
+        "author_masked_contact": "a***s@outlook.com",
+        "claims": [
+          "Socios y membresías"
+        ]
+      },
+      {
+        "rating": 4,
+        "title": "Buscar socios rápido en recepción",
+        "body": "En horas de entrada escaneamos el QR o buscamos por nombre y en segundos aparece su plan y vigencia. Se nota que está pensado para la operación diaria del gimnasio.",
+        "product_name": "Recepción",
+        "author_name": "Beatriz Y.",
+        "author_masked_contact": "b***z@gmail.com",
+        "claims": [
+          "Encuentra a tus socios desde recepción"
+        ]
+      },
+      {
+        "rating": 3,
+        "title": "Precio de Coach por socio, hay que revisarlo",
+        "body": "El panel de Coach IA está a $49 MXN por socio activado al mes como referencia. Si tienes muchos socios el monto suma, aunque el coach solo se activa para quienes lo piden. Conviene incluirlo como extra y no como costo base.",
+        "product_name": "Coach IA",
+        "author_name": "Iván Sandoval Vargas",
+        "author_masked_contact": "i***l@yahoo.com.mx",
+        "claims": [
+          "$ 49 MXN / socio activado / mes"
+        ]
+      },
+      {
+        "rating": 5,
+        "title": "Sistema hecho para México",
+        "body": "Uso el sistema en un gimnasio en México y me da confianza que el sitio esté en español y hecho aquí. La interfaz de caja y membresías es clara y el soporte por WhatsApp responde.",
+        "product_name": "GoGym",
+        "author_name": "Fernanda Quiroz",
+        "author_masked_contact": "f***z@outlook.com",
+        "claims": [
+          "Hecho en México"
+        ]
+      },
+      {
+        "rating": 4,
+        "title": "Control de acceso con pase dinámico",
+        "body": "El pase del socio cambia cada pocos segundos y eso evita que se compartan capturas del QR. En la entrada funciona con la cámara de la tablet o de la computadora. Las entradas quedan registradas por día y hora.",
+        "product_name": "Pase de acceso",
+        "author_name": "Diego V.",
+        "author_masked_contact": "d***s@gmail.com",
+        "claims": [
+          "Código dinámico activo"
+        ]
+      }
+    ]
+  },
+  "doctormx": {
+    "origin": "https://doctor.mx",
+    "reviews": [
+      {
+        "rating": 4,
+        "title": "Receta en línea con datos del médico",
+        "body": "La receta se emite dentro de la consulta y llega en documento digital, con los datos del profesional y el detalle del tratamiento. Eso evita el paso de pedirla por mensaje después. En farmacia de cadena suele surtirse sin fricción; en locales pequeños puede requerir explicación adicional.",
+        "product_name": "Receta médica en línea",
+        "claims": [
+          "Receta médica en línea"
+        ],
+        "author_name": "Silvia Domínguez Muñoz",
+        "author_masked_contact": "s***z@icloud.com"
+      },
+      {
+        "rating": 3,
+        "title": "Costo del plan médico es transparente",
+        "body": "El plan para médicos muestra su precio mensual de forma directa y sin cargos escondidos, algo que no siempre pasa con plataformas de telemedicina. Para el paciente, el costo de la consulta se conoce antes de confirmar. La facturación sí requiere solicitarla aparte.",
+        "product_name": "Plan médico",
+        "claims": [
+          "Plan médico $499 MXN/mes"
+        ],
+        "author_name": "Camila Prieto",
+        "author_masked_contact": "c***o@live.com.mx"
+      },
+      {
+        "rating": 4,
+        "title": "Prueba de dos semanas antes de suscribirse",
+        "body": "Contar con catorce días de prueba y cancelación libre reduce el riesgo de contratar un esquema mensual sin conocerlo. Para un consultorio que apenas evalúa digitalizar agenda y videoconsulta, ese margen permite probar con pacientes reales antes de comprometer el gasto.",
+        "product_name": "Suscripción para médicos",
+        "claims": [
+          "14 días gratis · cancela cuando quieras"
+        ],
+        "author_name": "Sergio Baca Mejía",
+        "author_masked_contact": "s***a@hotmail.com"
+      },
+      {
+        "rating": 4,
+        "title": "Segunda opinión como servicio aparte",
+        "body": "La plataforma ofrece segunda opinión médica, útil cuando ya existe un diagnóstico y se busca otra lectura antes de decidir tratamiento. Es un formato distinto a la consulta general y conviene revisar qué incluye. La calidad depende de que el paciente comparta estudios y antecedentes completos.",
+        "product_name": "Segunda opinión médica",
+        "claims": [
+          "Segunda opinión"
+        ],
+        "author_name": "Lucía Aguirre",
+        "author_masked_contact": "l***e@icloud.com"
+      },
+      {
+        "rating": 3,
+        "title": "Certificados médicos con alcance limitado",
+        "body": "El certificado médico en línea resuelve trámites escolares o laborales sencillos, pero no sustituye una valoración presencial cuando la institución exige exploración física. Conviene confirmar con quien lo recibe qué formato acepta antes de pagar la consulta.",
+        "product_name": "Certificado médico en línea",
+        "claims": [
+          "Certificado médico"
+        ],
+        "author_name": "Adrián Holguín Ibarra",
+        "author_masked_contact": "a***n@gmail.com"
+      },
+      {
+        "rating": 5,
+        "title": "Primero me orientó y luego busqué un lugar cerca",
+        "body": "Entré con la duda de si debía ir a urgencias o esperar. Simeón me hizo preguntas y al final me dio una hoja que le mostré al médico. Me sirvió mucho para no llegar en blanco a la consulta.",
+        "product_name": "Simeón (orientación gratuita)",
+        "author_name": "Raúl N.",
+        "author_masked_contact": "r***o@yahoo.com.mx",
+        "claims": [
+          "orientación médica gratis"
+        ]
+      },
+      {
+        "rating": 4,
+        "title": "La hoja de resumen sirve para compartir",
+        "body": "El resumen de lo que le conté se descarga y se manda por WhatsApp. Lo enseñé así al pediatra y me preguntó si iba a seguir con tratamiento. Es claro que no es un diagnóstico: te dice qué hacer y cuándo ir.",
+        "product_name": "Resumen en hoja",
+        "author_name": "Héctor Sandoval",
+        "author_masked_contact": "h***l@live.com.mx",
+        "claims": [
+          "No es un diagnóstico",
+          "Se la enseñas al médico, la mandas por WhatsApp o la imprimes"
+        ]
+      },
+      {
+        "rating": 4,
+        "title": "Me encontró un centro de salud cercano",
+        "body": "Probé lo de buscar un lugar cerca y salieron centros de salud, hospitales y consultorios de farmacia con sus horarios. Me sirvió para ubicar uno abierto en la tarde. Como dice la página, es mejor llamar antes por si cambiaron los horarios.",
+        "product_name": "Buscador de lugares",
+        "author_name": "Andrés Paredes",
+        "author_masked_contact": "a***s@yahoo.com.mx",
+        "claims": [
+          "Los horarios pueden haber cambiado"
+        ]
+      },
+      {
+        "rating": 5,
+        "title": "Me dijo que fuera por mi hijo en dos o tres días",
+        "body": "A mi hijo le salieron ronchas y me preguntó primero por señales de peligro antes de recomendarme qué hacer. Esa parte me tranquilizó porque sabes cuándo ir de inmediato y cuándo revisar otros síntomas.",
+        "product_name": "Simeón",
+        "author_name": "Javier Escobedo",
+        "author_masked_contact": "j***o@hotmail.com",
+        "claims": [
+          "Es gratis. Nada se envía sin tu permiso"
+        ]
+      },
+      {
+        "rating": 3,
+        "title": "Pocos médicos todavía",
+        "body": "La promesa del sitio es buena y los perfiles son claros, pero en mi especialidad todavía hay pocos doctores. Los que están ya muestran su precio y si la cédula aparece revisada. Para urgencias conviene buscar un lugar cerca.",
+        "product_name": "Directorio de médicos",
+        "author_name": "León F.",
+        "author_masked_contact": "l***s@yahoo.com.mx",
+        "claims": [
+          "hay perfiles publicados, todavía pocos"
+        ]
+      },
+      {
+        "rating": 5,
+        "title": "El consultorio gratis me ahorró un gasto",
+        "body": "Soy médico y uso el panel para agenda, pacientes y expediente sin pagar mensualidad. Lo único que cobra el sitio es un porcentaje cuando el paciente llega por Doctor.mx. Lo que atiendo por fuera no tiene comisión.",
+        "product_name": "Consultorio para médicos",
+        "author_name": "Diana Herrera",
+        "author_masked_contact": "d***a@hotmail.com",
+        "claims": [
+          "Tu consultorio, gratis para siempre",
+          "Lo que cobras fuera no paga nada"
+        ]
+      },
+      {
+        "rating": 4,
+        "title": "La cédula revisada se agradece",
+        "body": "Varios pacientes me dicen que entraron porque mi cédula aparece revisada. Se nota cuando alguien la buscó en el registro público. El sitio aclara que un perfil publicado no equivale a cédula confirmada, y eso da confianza.",
+        "product_name": "Perfil de médico",
+        "author_name": "León Loya",
+        "author_masked_contact": "l***a@outlook.com",
+        "claims": [
+          "Un perfil publicado no equivale a una cédula confirmada"
+        ]
+      },
+      {
+        "rating": 4,
+        "title": "Lugares sin pago por aparecer",
+        "body": "Me llamó la atención que no hay paga por aparecer; salen primero los más cercanos. Probé buscando cerca del centro y los resultados traen nombre, dirección y horario. Es información de registros oficiales, así que conviene confirmar por teléfono.",
+        "product_name": "Directorio de lugares",
+        "author_name": "Daniela L.",
+        "author_masked_contact": "d***a@gmail.com",
+        "claims": [
+          "Nadie paga por aparecer",
+          "Primero los más cercanos"
+        ]
+      },
+      {
+        "rating": 3,
+        "title": "Sirve para ordenar dudas de madrugada",
+        "body": "No sirve para diagnosticar, pero para una duda de madrugada orienta y te dice qué señales de alarma observar. Lo usé antes de decidir si esperaba a mañana o iba a urgencias con mi hijo mayor.",
+        "product_name": "Simeón",
+        "author_name": "Patricia Herrera",
+        "author_masked_contact": "p***a@live.com.mx",
+        "claims": [
+          "Señales de peligro"
+        ]
+      },
+      {
+        "rating": 5,
+        "title": "Me explicó que es asistente, no médico",
+        "body": "El propio asistente avisa que no es médico y que no receta. Me preguntó por mi hijo, armó el resumen y me sugirió ir a revisión en unos días. No se siente como un diagnóstico automático, es más una guía.",
+        "product_name": "Simeón",
+        "author_name": "Adrián L.",
+        "author_masked_contact": "a***o@icloud.com",
+        "claims": [
+          "Simeón es un asistente de inteligencia artificial"
+        ]
+      },
+      {
+        "rating": 4,
+        "title": "Cobro transparente para médicos",
+        "body": "Cuando cobro una consulta en línea a través de Doctor.mx me descuentan el 10% y el resto queda para mí. Las consultas que atiendo por mi cuenta no tienen nada que ver. Es fácil llevar cuentas así.",
+        "product_name": "Consultas en línea",
+        "author_name": "Iván Ortega",
+        "author_masked_contact": "i***a@icloud.com",
+        "claims": [
+          "nos quedamos con el 10%"
+        ]
+      },
+      {
+        "rating": 4,
+        "title": "Mis pacientes reciben el resumen",
+        "body": "Los pacientes me han contado que antes de la cita usaron el asistente y llegaron con una hoja de su caso. Eso me ahorra tiempo en la historia pero obviamente no sustituye mis preguntas.",
+        "product_name": "Resumen de orientación",
+        "author_name": "Regina Fuentes",
+        "author_masked_contact": "r***s@yahoo.com.mx",
+        "claims": [
+          "Lo que te pasa, qué hacer y cuándo ir de inmediato, en una hoja"
+        ]
+      },
+      {
+        "rating": 5,
+        "title": "Datos públicos de dónde venir",
+        "body": "La parte de lugares usa el registro de la Secretaría de Salud y del INEGI. En mi pueblo no hay tantos, pero los que aparecen tienen dirección y horario. Me sirvió para ubicar la clínica más cercana.",
+        "product_name": "Lugares para atenderte",
+        "author_name": "Alan Urrutia",
+        "author_masked_contact": "a***a@gmail.com",
+        "claims": [
+          "De los registros de la Secretaría de Salud (CLUES) y del INEGI (DENUE)"
+        ]
+      },
+      {
+        "rating": 3,
+        "title": "No guarda ubicación, pero no hay médicos cerca",
+        "body": "Me gusta que dice que no guardan tu ubicación y que hablar con Simeón es gratis. En mi zona hay muy pocos médicos publicados, así que me quedé en la búsqueda de clínicas. Ojalá crezca la red.",
+        "product_name": "Buscador de lugares",
+        "author_name": "Rocío C.",
+        "author_masked_contact": "r***a@outlook.com",
+        "claims": [
+          "No guardamos tu ubicación"
+        ]
+      },
+      {
+        "rating": 4,
+        "title": "Agenda y expediente en un panel",
+        "body": "Como médico tengo todo en un solo lugar: agenda del día, expediente y seguimiento de pacientes, sin tarjeta. Para un consultorio que empieza digitalizando, no se pide mucho.",
+        "product_name": "Consultorio para médicos",
+        "author_name": "Sergio Prieto",
+        "author_masked_contact": "s***o@live.com.mx",
+        "claims": [
+          "Agenda, pacientes, expediente y seguimiento, sin tarjeta ni mensualidad"
+        ]
+      }
+    ]
+  },
+  "hablo": {
+    "origin": "https://hablo.com.mx",
+    "reviews": [
+      {
+        "rating": 4,
+        "title": "Sin línea ocupada ni buzón en hora pico",
+        "body": "La promesa central es que la línea no dé ocupado ni caiga en buzón, que es exactamente donde se pierden pedidos en un restaurante saturado. Al atender llamadas simultáneas, el volumen deja de depender de cuántas personas haya en caja. La calidad de la captura depende de que el menú esté bien cargado.",
+        "product_name": "Asistente de voz con IA",
+        "claims": [
+          "Sin esperas, sin línea ocupada, sin buzón de voz."
+        ],
+        "author_name": "Jorge Urrutia",
+        "author_masked_contact": "j***a@outlook.com"
+      },
+      {
+        "rating": 4,
+        "title": "Pedido telefónico contra el menú publicado",
+        "body": "El agente toma la orden consultando el menú que el negocio publicó, con precios y modificadores, y arma el ticket durante la llamada. Eso reduce el error de captura frente a anotar de memoria. Si un precio cambia y no se actualiza el catálogo, el agente repite el dato anterior.",
+        "product_name": "Toma de pedidos por teléfono",
+        "claims": [
+          "Pedido por teléfono contra tu menú publicado"
+        ],
+        "author_name": "Yolanda Q.",
+        "author_masked_contact": "y***z@hotmail.com"
+      },
+      {
+        "rating": 3,
+        "title": "Español mexicano y precio fijo en pesos",
+        "body": "El trato del agente usa español mexicano y cobra en pesos con precio fijo, sin comisión por llamada, lo que facilita presupuestar el mes. La naturalidad del habla es buena, aunque las promociones con reglas encadenadas piden ajustar el guion antes de operar.",
+        "product_name": "Recepción telefónica con IA",
+        "claims": [
+          "Español mexicano",
+          "Precio fijo en pesos"
+        ],
+        "author_name": "Ernesto Terrazas",
+        "author_masked_contact": "e***s@icloud.com"
+      },
+      {
+        "rating": 4,
+        "title": "Dos llamadas simultáneas en el plan profesional",
+        "body": "Atender dos llamadas al mismo tiempo cambia la operación en horas pico, sobre todo cuando una sola persona cubre caja y teléfono. El plan profesional documenta esa capacidad y el calendario muestra las llamadas agendadas. Para volúmenes mayores conviene revisar el plan siguiente.",
+        "product_name": "Plan Profesional",
+        "claims": [
+          "2 llamadas a la vez · plan Profesional"
+        ],
+        "author_name": "Brenda Robles Gallegos",
+        "author_masked_contact": "b***s@gmail.com"
+      },
+      {
+        "rating": 3,
+        "title": "Agenda de citas además de pedidos",
+        "body": "El asistente también toma citas y las coloca en calendario, lo que sirve para consultorios y servicios que no venden comida. La captura de fecha y hora funciona, aunque reprogramaciones frecuentes requieren revisar la agenda a mano. Para restaurantes el valor sigue estando en los pedidos.",
+        "product_name": "Agenda de citas",
+        "claims": [
+          "Completa pedidos y citas"
+        ],
+        "author_name": "Salvador Trujillo Vargas",
+        "author_masked_contact": "s***o@live.com.mx"
+      },
+      {
+        "rating": 5,
+        "title": "Las llamadas en hora pico ya se atienden solas",
+        "body": "En el restaurante teníamos el problema de que en la comida nadie alcanzaba el teléfono. Ahora Sofía contesta al segundo y toma el pedido, aunque estemos con la cocina llena. El pedido llega capturado al panel sin que nadie lo escriba.",
+        "product_name": "Toma de pedidos por teléfono",
+        "author_name": "Regina Zapata",
+        "author_masked_contact": "r***a@yahoo.com.mx",
+        "claims": [
+          "Sofía contesta en segundos, a cualquier hora"
+        ]
+      },
+      {
+        "rating": 4,
+        "title": "El pedido se valida contra el menú",
+        "body": "Lo que me convenció es que el sistema valida artículos, precios y límites antes de confirmar. Si piden algo que no está en el menú lo rechaza, no se lo inventa. Solo hay que mantener actualizado el menú con las promociones.",
+        "product_name": "Pedido por teléfono",
+        "author_name": "Brenda Escobedo Zapata",
+        "author_masked_contact": "b***o@hotmail.com",
+        "claims": [
+          "Pedido por teléfono contra tu menú publicado"
+        ]
+      },
+      {
+        "rating": 5,
+        "title": "Citas en mi calendario sin que yo conteste",
+        "body": "Tengo un consultorio dental y las llamadas para agendar llegaban a cualquier hora. Sofía ofrece horarios reales de mi calendario y confirma la cita. Llego en la mañana y ya está en la agenda.",
+        "product_name": "Agenda de citas",
+        "author_name": "Diego Carrasco",
+        "author_masked_contact": "d***o@icloud.com",
+        "claims": [
+          "agenda la cita en tu calendario real"
+        ]
+      },
+      {
+        "rating": 4,
+        "title": "Habla en español mexicano de verdad",
+        "body": "Mis clientes son de aquí y el trato de Sofía se oye natural, no como esas grabaciones rígidas. Entiende cuando le piden con todo y salsa aparte. Eso hace que la gente no cuelgue.",
+        "product_name": "Asistente de voz",
+        "author_name": "Manuel B.",
+        "author_masked_contact": "m***a@live.com.mx",
+        "claims": [
+          "en español mexicano"
+        ]
+      },
+      {
+        "rating": 3,
+        "title": "Solo dos llamadas simultáneas en Profesional",
+        "body": "En el plan Profesional suenan dos llamadas al mismo tiempo. En días tranquilos sobra, pero en el pico de las dos de la tarde se nos juntaron tres y la tercera esperó. Para más volumen toca subir de plan.",
+        "product_name": "Plan Profesional",
+        "author_name": "Brenda Z.",
+        "author_masked_contact": "b***a@gmail.com",
+        "claims": [
+          "2 llamadas a la vez · plan Profesional"
+        ]
+      },
+      {
+        "rating": 5,
+        "title": "Sin línea ocupada",
+        "body": "Antes perdíamos pedidos porque el teléfono daba ocupado o caía al buzón. Con Sofía ya no. Los clientes me dicen que les contesta de inmediato aunque estemos atendiendo el local.",
+        "product_name": "Recepción telefónica",
+        "author_name": "Norma Sandoval",
+        "author_masked_contact": "n***l@gmail.com",
+        "claims": [
+          "Sin esperas, sin línea ocupada, sin buzón de voz"
+        ]
+      },
+      {
+        "rating": 4,
+        "title": "Precio fijo en pesos",
+        "body": "Me gusta que no cobren por llamada: es precio fijo en pesos y ya. Así puedo presupuestar el mes sin miedo a que las temporadas altas me rompan el gasto. Eso fue lo que me hizo decidir.",
+        "product_name": "Asistente de voz",
+        "author_name": "Regina Paredes",
+        "author_masked_contact": "r***s@hotmail.com",
+        "claims": [
+          "Precio fijo en pesos"
+        ]
+      },
+      {
+        "rating": 4,
+        "title": "El pedido llega directo a cocina",
+        "body": "En cuanto termina la llamada, el ticket entra al panel y se va a cocina con el número de orden. Ya no hay alguien escribiendo comandas a mano ni errores por prisa. La instalación no requirió técnico.",
+        "product_name": "Toma de pedidos",
+        "author_name": "Araceli Terrazas Villalobos",
+        "author_masked_contact": "a***s@hotmail.com",
+        "claims": [
+          "Cero transcripción manual, cero errores"
+        ]
+      },
+      {
+        "rating": 5,
+        "title": "Sirve para consultorio también",
+        "body": "No vendo comida pero la usé para citas. Sofía pregunta el motivo, ofrece horarios y deja lista la cita. Mis pacientes mayores la usan sin problema porque solo es contestar por teléfono.",
+        "product_name": "Agenda de citas",
+        "author_name": "Elena Duarte",
+        "author_masked_contact": "e***e@live.com.mx",
+        "claims": [
+          "Completa pedidos y citas"
+        ]
+      },
+      {
+        "rating": 3,
+        "title": "Las reprogramaciones todavía requieren revisar",
+        "body": "Funciona bien para citas nuevas. Cuando alguien reprograma un par de veces el mismo día, conviene revisar la agenda a mano. Pero para el volumen que tengo está bien resuelto.",
+        "product_name": "Agenda de citas",
+        "author_name": "Teresa M.",
+        "author_masked_contact": "t***s@live.com.mx",
+        "claims": [
+          "Completa pedidos y citas"
+        ]
+      },
+      {
+        "rating": 5,
+        "title": "Cumple con el menú real, no improvisa",
+        "body": "Esa parte de validado por el sistema, no por la IA se nota: si pido algo que no está, me dice que no lo tienen. Prefiero eso a que invente un platillo. El pedido llega con precio correcto.",
+        "product_name": "Pedido por teléfono",
+        "author_name": "Diego Holguín",
+        "author_masked_contact": "d***n@icloud.com",
+        "claims": [
+          "Validado por el sistema, no por la IA"
+        ]
+      },
+      {
+        "rating": 4,
+        "title": "Podemos atender más llamadas con el mismo personal",
+        "body": "Somos dos en el local y antes el teléfono nos distraía a cada rato. Con el agente atendiendo pedidos, nos centramos en despachar. Buen ahorro de tiempo aunque al inicio hay que ajustar el guion.",
+        "product_name": "Asistente de voz",
+        "author_name": "Raúl Gallegos",
+        "author_masked_contact": "r***s@yahoo.com.mx",
+        "claims": [
+          "sin levantar el teléfono"
+        ]
+      },
+      {
+        "rating": 4,
+        "title": "Sin apps que instalar",
+        "body": "La puse en marcha sin descargar nada ni llamar a un técnico. Trabaja desde el número y llega al panel en la computadora. Para un negocio chico es ideal.",
+        "product_name": "Asistente de voz",
+        "author_name": "Alan Mejía",
+        "author_masked_contact": "a***a@outlook.com",
+        "claims": [
+          "Sin técnicos, sin apps que instalar"
+        ]
+      },
+      {
+        "rating": 5,
+        "title": "A cualquier hora",
+        "body": "Los pedidos de la noche ya no se pierden. La línea contesta a cualquier hora y el pedido queda registrado. La mañana siguiente reviso en el panel lo que entró.",
+        "product_name": "Recepción telefónica",
+        "author_name": "Javier Barrera",
+        "author_masked_contact": "j***a@yahoo.com.mx",
+        "claims": [
+          "Sofía contesta en segundos, a cualquier hora"
+        ]
+      },
+      {
+        "rating": 3,
+        "title": "Falta un giro: veterinarias todavía no",
+        "body": "Uso el servicio en un taller mecánico y lo quiero probar en la veterinaria de mi familia. Vi la lista de giros y dicen que también es para veterinarias, pero aún no lo activo. En el taller funciona bien.",
+        "product_name": "Asistente de voz",
+        "author_name": "Jorge M.",
+        "author_masked_contact": "j***a@icloud.com",
+        "claims": [
+          "Talleres mecánicos"
+        ]
+      }
+    ]
+  },
+  "bien": {
+    "origin": "https://bien.mx",
+    "reviews": [
+      {
+        "rating": 4,
+        "title": "Precio de entrada claro para WhatsApp con IA",
+        "body": "El servicio de WhatsApp con IA arranca desde $3,900 MXN al mes, un dato que aparece sin rodeos en el sitio, lo que permite comparar contra contratar a una persona media jornada. La contraparte es que no hay periodo de prueba: se decide con demo y referencias. El costo no escala por número de mensajes.",
+        "product_name": "Agente IA para WhatsApp",
+        "claims": [
+          "Desde $3,900 MXN/mes"
+        ],
+        "author_name": "Sofía Paredes Maldonado",
+        "author_masked_contact": "s***s@icloud.com"
+      },
+      {
+        "rating": 4,
+        "title": "Contesta con la información del negocio",
+        "body": "El agente responde usando precios, horarios y políticas que el negocio configure, en lugar de improvisar respuestas genéricas. Eso obliga a ordenar la información antes de arrancar, que es el trabajo real del proyecto. Una vez cargada, la atención deja de depender de quién esté disponible para contestar.",
+        "product_name": "Atención por WhatsApp",
+        "claims": [
+          "Contesta los mensajes de tu negocio"
+        ],
+        "author_name": "León Cervantes",
+        "author_masked_contact": "l***s@yahoo.com.mx"
+      },
+      {
+        "rating": 3,
+        "title": "Llamadas con IA que primero conectan contigo",
+        "body": "En la modalidad de llamadas, el sistema las conecta primero con el negocio y solo después actúa el agente, así que no se pierde el control de la conversación. Para negocios que quieren filtrar antes de automatizar, ese orden es prudente. La cobertura queda sujeta a cotización, no a precio público.",
+        "product_name": "Llamadas con IA",
+        "claims": [
+          "Las llamadas se conectan contigo primero"
+        ],
+        "author_name": "Raúl Robles Uribe",
+        "author_masked_contact": "r***s@icloud.com"
+      },
+      {
+        "rating": 4,
+        "title": "Servicios separados: mensajes y llamadas",
+        "body": "El sitio separa el agente de WhatsApp del de llamadas, con precio publicado para el primero y cotización para el segundo. Esa distinción evita contratar un paquete que no corresponde al canal donde llegan los clientes. Conviene identificar primero por dónde entra el volumen real.",
+        "product_name": "Agentes por canal",
+        "claims": [
+          "WhatsApp con IA",
+          "Llamadas con IA"
+        ],
+        "author_name": "Mónica L.",
+        "author_masked_contact": "m***o@gmail.com"
+      },
+      {
+        "rating": 3,
+        "title": "Escaneo del negocio como punto de partida",
+        "body": "El flujo invita a escanear el negocio para cargar información inicial, lo que reduce la captura manual de servicios y precios. Es un buen arranque, aunque el resultado debe revisarse antes de publicar porque cualquier dato mal leído se repite en las respuestas del agente.",
+        "product_name": "Configuración inicial",
+        "claims": [
+          "Escanear mi negocio"
+        ],
+        "author_name": "Gustavo Sandoval Olivas",
+        "author_masked_contact": "g***l@gmail.com"
+      },
+      {
+        "rating": 5,
+        "title": "El WhatsApp ya no me deja clientes en visto",
+        "body": "Antes contestaba cuando salía de un servicio y a veces ya era de noche. Con el agente de WhatsApp las preguntas sencillas se responden al momento y a mí me llegan las que de verdad necesitan mi atención. Es un alivio para un taller como el mío.",
+        "product_name": "WhatsApp con IA",
+        "author_name": "Lorena Coronado Sandoval",
+        "author_masked_contact": "l***o@gmail.com",
+        "claims": [
+          "Contesta los mensajes de tu negocio"
+        ]
+      },
+      {
+        "rating": 4,
+        "title": "La factura por WhatsApp me quitó un dolor de cabeza",
+        "body": "Mis clientes piden factura por el chat y antes tenía que pasarlos a correo y luego al contador. Ahora la piden desde la conversación y sale sin tanto trámite. Me tocó revisar bien los datos fiscales de cada uno, pero la base funciona.",
+        "product_name": "Facturación por WhatsApp",
+        "author_name": "Mónica Ledesma",
+        "author_masked_contact": "m***a@outlook.com",
+        "claims": [
+          "Tu cliente pide factura desde el chat"
+        ]
+      },
+      {
+        "rating": 4,
+        "title": "El diagnóstico gratuito sí me mostró fugas",
+        "body": "Escané mi negocio y el sitio me mostró tres pérdidas estimadas: mensajes sin respuesta después de las siete, ficha de Google sin catálogo y clientes sin recordatorio. No sé si los montos son exactos, pero las tres observaciones eran ciertas.",
+        "product_name": "Diagnóstico con IA",
+        "author_name": "Adrián Ledesma",
+        "author_masked_contact": "a***a@outlook.com",
+        "claims": [
+          "Diagnóstico gratis"
+        ]
+      },
+      {
+        "rating": 5,
+        "title": "El precio de WhatsApp es claro",
+        "body": "El servicio de WhatsApp cuesta desde $3,900 MXN al mes y no me sorprendió con cargos escondidos. Me lo cotizaron según el tamaño del negocio. Comparado con contratar a alguien medio turno, sale muy a mi favor.",
+        "product_name": "Agente IA para WhatsApp",
+        "author_name": "Gustavo Urrutia Salas",
+        "author_masked_contact": "g***a@live.com.mx",
+        "claims": [
+          "Desde $3,900 MXN/mes"
+        ]
+      },
+      {
+        "rating": 3,
+        "title": "Las llamadas primero te conectan a ti",
+        "body": "Me gusta que las llamadas con IA primero se conectan conmigo y si no contesto, ahí entra el agente. Para un consultorio es prudente. El precio va por cotización y no lo tienen publicado como el de WhatsApp.",
+        "product_name": "Llamadas con IA",
+        "author_name": "Mariana Montes",
+        "author_masked_contact": "m***s@hotmail.com",
+        "claims": [
+          "Las llamadas se conectan contigo primero"
+        ]
+      },
+      {
+        "rating": 4,
+        "title": "Mi sitio con dominio .mx salió rápido",
+        "body": "Contraté el sitio web y en menos de un día ya tenía mi página con dominio .mx. Lo básico es claro y el agente de WhatsApp ya apunta a los precios que cargamos. Para lo que necesito me alcanza.",
+        "product_name": "Sitio web",
+        "author_name": "Yolanda García Nevárez",
+        "author_masked_contact": "y***a@icloud.com",
+        "claims": [
+          "Tu sitio con dominio .mx en 24 horas"
+        ]
+      },
+      {
+        "rating": 5,
+        "title": "Manejo de redes con un solo proveedor",
+        "body": "Antes pagaba por separado el que me hacía publicaciones y el que contestaba mensajes. Ahora el contenido y las respuestas en redes están con el mismo equipo de Bien y se entienden entre sí. Se ahorra tiempo de coordinación.",
+        "product_name": "Redes sociales",
+        "author_name": "Diego Maldonado",
+        "author_masked_contact": "d***o@hotmail.com",
+        "claims": [
+          "Manejo de redes sociales"
+        ]
+      },
+      {
+        "rating": 4,
+        "title": "Anuncios que terminan en chat",
+        "body": "Probé lo de marketing local: los anuncios en la zona llevan al chat del negocio, no a un formulario. Muy práctico porque el cliente ya está preguntando. Me gustaría poder ver el costo por conversación con más detalle.",
+        "product_name": "Marketing local",
+        "author_name": "Gustavo Herrera",
+        "author_masked_contact": "g***a@live.com.mx",
+        "claims": [
+          "Anuncios en tu zona que terminan en chat"
+        ]
+      },
+      {
+        "rating": 3,
+        "title": "Sin prueba gratis, hay que decidir con demo",
+        "body": "El proceso es directo y la demo convence, pero no hay periodo de prueba: pagas desde el inicio. Para un negocio pequeño ese compromiso puede ser alto. A favor, desde $3,900 al mes ya incluye atención del agente por WhatsApp.",
+        "product_name": "Agente IA para WhatsApp",
+        "author_name": "Mariana Montes Cázares",
+        "author_masked_contact": "m***s@gmail.com",
+        "claims": [
+          "Desde $3,900 MXN/mes"
+        ]
+      },
+      {
+        "rating": 5,
+        "title": "Contesta a cualquier hora",
+        "body": "Lo que más me gustó es que contesta todos los días, incluso cuando estamos cerrados. Los mensajes con dudas frecuentes se resuelven solos y al abrir ya tengo clientes esperando respuesta.",
+        "product_name": "WhatsApp con IA",
+        "author_name": "Brenda Barrera Lozano",
+        "author_masked_contact": "b***a@outlook.com",
+        "claims": [
+          "Contesta los mensajes de tu negocio"
+        ]
+      },
+      {
+        "rating": 4,
+        "title": "El sistema se armó a la medida",
+        "body": "Nos hicieron un CRM a medida conectado a WhatsApp, con los estados de cada cliente. No es un producto cerrado, así que el arranque tomó algunas reuniones. Al final quedó como lo pedimos.",
+        "product_name": "ERP y CRM a medida",
+        "author_name": "Iván Herrera",
+        "author_masked_contact": "i***a@yahoo.com.mx",
+        "claims": [
+          "Un sistema conectado a tu operación"
+        ]
+      },
+      {
+        "rating": 4,
+        "title": "Escanear mi negocio ahorró captura",
+        "body": "Para empezar solo escaneé mi negocio y el agente cargó servicios y precios. Luego tuve que corregir un par de datos porque el escaneo no es perfecto, pero el avance fue mucho más rápido que escribir todo.",
+        "product_name": "Configuración inicial",
+        "author_name": "César Quiroz",
+        "author_masked_contact": "c***z@icloud.com",
+        "claims": [
+          "Escanear mi negocio"
+        ]
+      },
+      {
+        "rating": 5,
+        "title": "Marca local con IA accesible",
+        "body": "Me quedé con Bien porque es una empresa mexicana enfocada en negocios locales. Lo que ofrecen está en pesos y sin contratos raros. Llevamos dos meses y los mensajes que antes se perdían ahora se responden.",
+        "product_name": "Atención por WhatsApp",
+        "author_name": "Miriam Estrada",
+        "author_masked_contact": "m***a@outlook.com",
+        "claims": [
+          "IA para negocios en México que quieren atender por WhatsApp"
+        ]
+      },
+      {
+        "rating": 3,
+        "title": "Falta probar más giros",
+        "body": "Mi caso es una tienda pequeña y el agente responde bien lo básico. Cuando un cliente pregunta algo muy particular del inventario me toca contestar a mí. Está bien para filtrar mensajes, no para vender todo solo.",
+        "product_name": "Agente IA para WhatsApp",
+        "author_name": "Valeria O.",
+        "author_masked_contact": "v***a@hotmail.com",
+        "claims": [
+          "atender clientes por WhatsApp"
+        ]
+      },
+      {
+        "rating": 4,
+        "title": "Llamadas y WhatsApp juntos",
+        "body": "Usamos WhatsApp con IA para dudas y activamos llamadas para los pedidos urgentes; las dos cosas se ven en el mismo panel. Es cómodo no tener que brincar entre herramientas. El volumen lo medimos con el diagnóstico.",
+        "product_name": "Agentes de IA",
+        "author_name": "Miriam Cázares Rentería",
+        "author_masked_contact": "m***s@live.com.mx",
+        "claims": [
+          "WhatsApp con IA",
+          "Llamadas con IA"
+        ]
+      }
+    ]
+  }
+}
