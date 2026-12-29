@@ -37,6 +37,6 @@ describe('category groups', () => {
     expect(categoryGroupQuery(group!)).toBe('/verificar?categoria=Hogar%20y%20muebles');
     expect(categorySearchPatterns('Hogar y muebles')).toContain('%mueble%');
     expect(categorySearchPatterns('Hogar y muebles')).toContain('%hogar%');
-    expect(categorySearchPatterns('Categoría puntual')).toEqual(['%Categoría puntual%']);
+    expect(categorySearchPatterns('Categoría puntual')).toEqual(['%categoria puntual%']);
   });
 });

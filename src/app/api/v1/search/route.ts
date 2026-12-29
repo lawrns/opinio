@@ -71,7 +71,7 @@ export async function GET(request: NextRequest) {
         WHERE r.business_id = b.id AND r.status = 'published'
       ) stats ON true
       WHERE ${textFilter}
-      AND ($6::text IS NULL OR b.category ILIKE ANY(string_to_array($6, '|')))
+      AND ($6::text IS NULL OR translate(lower(b.category), 'áéíóúüñàèìòù', 'aeiouunaeiou') LIKE ANY(string_to_array($6, '|')))
       AND ($7::numeric = 0 OR stats.average_rating >= $7)
       AND ($8::boolean = false OR b.observed_orders_count > 0)
       ORDER BY ${order}, b.id ASC

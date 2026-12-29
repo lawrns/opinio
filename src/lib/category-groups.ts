@@ -160,7 +160,7 @@ export function categoryGroupQuery(group: CategoryGroup): string {
 export function categorySearchPatterns(category: string): string[] {
   const group = findCategoryGroup(category);
   if (group) {
-    return group.patterns.map((pattern) => `%${pattern}%`);
+    return group.patterns.map((pattern) => `%${normalizeForMatch(pattern)}%`);
   }
-  return [`%${category}%`];
+  return [`%${normalizeForMatch(category)}%`];
 }

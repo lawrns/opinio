@@ -71,10 +71,17 @@ describe('GET /api/v1/search pagination and category groups', () => {
     expect(queryMock.mock.calls[1][1][10]).toBe(15);
   });
 
-  it('expands canonical category group names to ILIKE patterns', async () => {
+  it('expands canonical category group names to accent-insensitive patterns', async () => {
     await GET(new NextRequest('http://localhost/api/v1/search?category=Hogar%20y%20muebles'));
+    const sql = queryMock.mock.calls[0][0] as string;
     const categoryParam = queryMock.mock.calls[0][1][5] as string;
+    expect(sql).toContain("translate(lower(b.category), 'áéíóúüñàèìòù', 'aeiouunaeiou') LIKE ANY(string_to_array($6, '|'))");
     expect(categoryParam).toContain('%hogar%');
     expect(categoryParam).toContain('%mueble%');
+  });
+
+  it('normalizes accents and case for non-group category filters', async () => {
+    await GET(new NextRequest('http://localhost/api/v1/search?category=Categor%C3%ADa%20Puntual'));
+    expect(queryMock.mock.calls[0][1][5]).toBe('%categoria puntual%');
   });
 });

@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState, Suspense } from 'react';
+import { useEffect, useRef, useState, Suspense } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { AlertCircle, RefreshCw, Search, SlidersHorizontal, X } from 'lucide-react';
 import { Navbar } from '@/components/Navbar';
@@ -63,6 +63,8 @@ function VerificarContent() {
   const [loadMoreError, setLoadMoreError] = useState(false);
   const [attempt, setAttempt] = useState(0);
   const [filtersOpen, setFiltersOpen] = useState(false);
+  const queryGenerationRef = useRef(0);
+  const loadMoreControllerRef = useRef<AbortController | null>(null);
 
   const activeFilterCount =
     (selectedCategory !== 'Todos' ? 1 : 0) +
@@ -71,9 +73,15 @@ function VerificarContent() {
   const hasFilters = Boolean(searchTerm) || activeFilterCount > 0;
 
   useEffect(() => {
+    queryGenerationRef.current += 1;
+    const generation = queryGenerationRef.current;
+    loadMoreControllerRef.current?.abort();
+    loadMoreControllerRef.current = null;
+
     const controller = new AbortController();
     const timer = setTimeout(async () => {
       setLoading(true);
+      setLoadingMore(false);
       setError(false);
       setLoadMoreError(false);
       const params = buildSearchParams(
@@ -84,25 +92,32 @@ function VerificarContent() {
         const response = await fetch(`/api/v1/search?${params}`, { signal: controller.signal });
         if (!response.ok) throw new Error('Search failed');
         const data = await response.json();
-        if (!controller.signal.aborted) {
+        if (!controller.signal.aborted && generation === queryGenerationRef.current) {
           const results: BusinessItem[] = data.results || [];
           setBusinesses(results);
           setTotalResults(Number(data.total_results) || results.length);
         }
       } catch {
-        if (!controller.signal.aborted) setError(true);
+        if (!controller.signal.aborted && generation === queryGenerationRef.current) setError(true);
       } finally {
-        if (!controller.signal.aborted) setLoading(false);
+        if (!controller.signal.aborted && generation === queryGenerationRef.current) setLoading(false);
       }
     }, 250);
     return () => {
       clearTimeout(timer);
       controller.abort();
+      loadMoreControllerRef.current?.abort();
+      loadMoreControllerRef.current = null;
     };
   }, [searchTerm, selectedCategory, minimumRating, sortOrder, attempt]);
 
   async function loadMore() {
     if (loadingMore || businesses.length >= totalResults) return;
+    const generation = queryGenerationRef.current;
+    loadMoreControllerRef.current?.abort();
+    const controller = new AbortController();
+    loadMoreControllerRef.current = controller;
+
     setLoadingMore(true);
     setLoadMoreError(false);
     const params = buildSearchParams(
@@ -110,9 +125,10 @@ function VerificarContent() {
       businesses.length,
     );
     try {
-      const response = await fetch(`/api/v1/search?${params}`);
+      const response = await fetch(`/api/v1/search?${params}`, { signal: controller.signal });
       if (!response.ok) throw new Error('Load more failed');
       const data = await response.json();
+      if (controller.signal.aborted || generation !== queryGenerationRef.current) return;
       const incoming: BusinessItem[] = data.results || [];
       setBusinesses((prev) => {
         const seen = new Set(prev.map((item) => item.id));
@@ -123,9 +139,14 @@ function VerificarContent() {
         setTotalResults(Number(data.total_results));
       }
     } catch {
-      setLoadMoreError(true);
+      if (!controller.signal.aborted && generation === queryGenerationRef.current) {
+        setLoadMoreError(true);
+      }
     } finally {
-      setLoadingMore(false);
+      if (loadMoreControllerRef.current === controller) {
+        loadMoreControllerRef.current = null;
+        setLoadingMore(false);
+      }
     }
   }
 
