@@ -2,7 +2,7 @@
 export function categoryStyle(category: string) {
   void category;
   return {
-    tile: 'bg-[#f4f6f4] text-op-ink border-op-border',
+    tile: 'bg-op-shaded text-op-ink border-op-border',
     edge: 'border-t-op-border',
   };
 }

@@ -1,3 +1,6 @@
+'use client';
+
+import { useState } from 'react';
 import { categoryStyle } from '@/lib/category-style';
 
 interface BrandLogoProps {
@@ -21,11 +24,14 @@ export function BrandLogo({
   sizeClass = 'size-12',
   priority = false,
 }: BrandLogoProps) {
+  const [failedSrc, setFailedSrc] = useState<string | null>(null);
   const accent = categoryStyle(category || '');
-  if (src) {
+  const showImage = Boolean(src && failedSrc !== src);
+
+  if (showImage && src) {
     return (
       <span
-        className={`relative flex ${sizeClass} shrink-0 items-center justify-center overflow-hidden rounded-xl border border-op-border bg-op-sheet`}
+        className={`relative flex ${sizeClass} shrink-0 items-center justify-center overflow-hidden rounded-[var(--op-radius-control)] border border-op-border bg-op-sheet`}
       >
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
@@ -34,6 +40,7 @@ export function BrandLogo({
           loading={priority ? 'eager' : 'lazy'}
           decoding="async"
           fetchPriority={priority ? 'high' : undefined}
+          onError={() => setFailedSrc(src)}
           className="h-[82%] w-[82%] object-scale-down"
         />
       </span>
@@ -42,7 +49,7 @@ export function BrandLogo({
   return (
     <span
       aria-hidden="true"
-      className={`flex ${sizeClass} shrink-0 items-center justify-center rounded-xl border text-sm font-semibold ${accent.tile}`}
+      className={`flex ${sizeClass} shrink-0 items-center justify-center rounded-[var(--op-radius-control)] border text-sm font-semibold ${accent.tile}`}
     >
       {initialsOf(name)}
     </span>

@@ -269,7 +269,7 @@ describe('published reviews are public regardless of origin', () => {
     expect(pageText).not.toContain('Opiniones de compradores');
     expect(pageText).not.toContain('Experiencias reales');
     expect(pageText).toContain('Opiniones publicadas (5)');
-    expect(pageText).toContain('Calificación general');
+    expect(pageText).toContain('2.8 de 5');
     expect(pageText).not.toContain('Calificación de clientes');
     expect(list.props.reviews.map((review) => review.body)).toEqual(expect.arrayContaining(['GENERATED_ONE', 'GENERATED_TWO', 'Histórica']));
     expect(listHtml).toContain('GENERATED_ONE');

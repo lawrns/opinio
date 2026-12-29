@@ -28,7 +28,7 @@ describe('SEO-SITEWIDE-002 contextual links', () => {
     { source: '/resenas-y-reputacion', sentence: 'Las dudas más comunes sobre reseñas y reputación en México, respondidas con cómo funciona Opinio.', href: '/blog' },
     { source: '/blog/como-pedir-resenas-por-whatsapp-mexico', sentence: 'directorio público de Opinio', href: 'https://opinio.mx/directorio' },
   ])('links the unchanged sentence on $source: $sentence', async ({ source, sentence, href }) => {
-    const page = source === '/' ? HomePage() : source === '/resenas-y-reputacion' ? ResenasPage()
+    const page = source === '/' ? await HomePage() : source === '/resenas-y-reputacion' ? ResenasPage()
       : await BlogPostPage({ params: Promise.resolve({ slug: source.split('/').at(-1)! }) });
     const html = renderToStaticMarkup(page);
     expect(anchors(html).filter((a) => a.text === sentence)).toEqual([{ href, text: sentence }]);

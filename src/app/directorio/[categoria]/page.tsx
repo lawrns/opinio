@@ -4,8 +4,8 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { Navbar } from '@/components/Navbar';
 import { Footer } from '@/components/Footer';
-import { BrandLogo } from '@/components/BrandLogo';
 import { Breadcrumbs } from '@/components/Breadcrumbs';
+import { ShopRow } from '@/components/ShopRow';
 import { getCategoryShops, getCategorySummaries } from '@/lib/directory-catalogue';
 import {
   categoryDescription,
@@ -58,7 +58,7 @@ export async function generateMetadata(props: PageProps): Promise<Metadata> {
 }
 
 const linkClass =
-  'inline-flex min-h-10 items-center rounded-full border border-op-border bg-white px-4 text-sm font-semibold text-op-secondary transition-colors hover:border-op-strong hover:text-op-green-dark';
+  'inline-flex min-h-11 items-center rounded-full border border-op-border bg-op-sheet px-4 text-xs font-semibold text-op-secondary transition-colors hover:border-op-strong hover:bg-op-shaded hover:text-op-ink';
 
 export default async function DirectoryCategoryPage(props: PageProps) {
   const selection = await readSelection(props);
@@ -91,15 +91,15 @@ export default async function DirectoryCategoryPage(props: PageProps) {
   };
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#1b1a1b] text-op-ink">
+    <div className="flex min-h-screen flex-col bg-op-canvas text-op-ink">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }}
       />
       <Navbar />
-      <main id="contenido" tabIndex={-1} className="flex-1 overflow-hidden rounded-b-[32px] bg-op-canvas">
-        <header className="border-b border-op-border bg-[#fcfbf3] py-10 sm:py-14">
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <main id="contenido" tabIndex={-1} className="flex-1 bg-op-canvas">
+        <header className="border-b border-op-border bg-op-sheet py-8 sm:py-12">
+          <div className="op-container">
             <Breadcrumbs
               siteUrl={SITE_URL}
               items={[
@@ -108,42 +108,34 @@ export default async function DirectoryCategoryPage(props: PageProps) {
                 { name: summary.name, href: categoryPageHref(summary.slug) },
               ]}
             />
-            <h1 className="mt-4 max-w-3xl text-3xl font-extrabold tracking-[-0.03em] text-op-ink sm:text-5xl">{heading}</h1>
-            <p className="mt-4 max-w-2xl text-base leading-relaxed text-op-secondary">
+            <h1 className="mt-4 max-w-3xl text-2xl font-bold tracking-tight text-op-ink sm:text-4xl">{heading}</h1>
+            <p className="mt-3 max-w-2xl text-sm leading-relaxed text-op-secondary sm:text-base">
               Esta lista reúne {summary.count} comercios.{' '}
               {summary.withLegalName > 0 && `${summary.withLegalName} tienen razón social registrada en Opinio. `}
               Abre el perfil de una tienda para revisar quién vende y cómo contactarla antes de pagar.
             </p>
             {summary.totalPages > 1 && (
-              <p className="mt-3 font-mono text-xs font-medium text-op-muted">
+              <p className="mt-2 text-xs font-medium text-op-muted">
                 Página {page} de {summary.totalPages}
               </p>
             )}
           </div>
         </header>
 
-        <section aria-label="Tiendas de esta categoría" className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-          <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <section aria-label="Tiendas de esta categoría" className="op-container py-10 sm:py-12">
+          <ul className="grid gap-3 md:grid-cols-2 lg:grid-cols-3">
             {shops.map((shop) => {
               const legalName = recordedValue(shop.legal_name);
               return (
                 <li key={shop.slug}>
-                  <Link
-                    href={`/b/${encodeURIComponent(shop.slug)}`}
-                    data-cta="directory_open_passport"
-                    className="group flex h-full items-start gap-3 rounded-2xl border border-op-border bg-white p-4.5 shadow-flat transition-colors hover:border-[#00b67a]"
-                  >
-                    <BrandLogo name={shop.brand_name} src={shop.logo_url} category={shop.category} sizeClass="size-10" />
-                    <span className="min-w-0 flex-1">
-                      <span className="block truncate text-sm font-bold text-op-ink group-hover:text-op-green-dark">
-                        {shop.brand_name}
-                      </span>
-                      {shop.domain && <span className="block truncate font-mono text-xs text-op-secondary">{shop.domain}</span>}
-                      <span className="mt-1 line-clamp-2 block text-xs leading-relaxed text-op-muted">
-                        {legalName ?? 'Sin razón social registrada'}
-                      </span>
-                    </span>
-                  </Link>
+                  <ShopRow
+                    slug={shop.slug}
+                    name={shop.brand_name}
+                    logoUrl={shop.logo_url}
+                    category={shop.category}
+                    subtitle={shop.domain || legalName || 'Sin razón social registrada'}
+                    dataCta="directory_open_passport"
+                  />
                 </li>
               );
             })}
@@ -156,12 +148,17 @@ export default async function DirectoryCategoryPage(props: PageProps) {
                   <span
                     key={value}
                     aria-current="page"
-                    className="inline-flex size-10 items-center justify-center rounded-full bg-[#1b1a1b] text-sm font-bold text-white"
+                    className="inline-flex size-11 items-center justify-center rounded-full bg-op-ink text-sm font-semibold text-white"
                   >
                     {value}
                   </span>
                 ) : (
-                  <Link key={value} href={categoryPageHref(summary.slug, value)} aria-label={`Página ${value}`} className={linkClass}>
+                  <Link
+                    key={value}
+                    href={categoryPageHref(summary.slug, value)}
+                    aria-label={`Página ${value}`}
+                    className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-full border border-op-border bg-op-sheet px-4 text-sm font-semibold text-op-secondary transition-colors hover:border-op-strong hover:bg-op-shaded hover:text-op-ink"
+                  >
                     {value}
                   </Link>
                 ),
@@ -170,7 +167,7 @@ export default async function DirectoryCategoryPage(props: PageProps) {
           )}
         </section>
 
-        <nav aria-label="Otras categorías" className="mx-auto max-w-7xl px-4 pb-16 sm:px-6 lg:px-8">
+        <nav aria-label="Otras categorías" className="op-container pb-16">
           <h2 className="text-xl font-bold tracking-tight text-op-ink">Otras categorías</h2>
           <ul className="mt-4 flex flex-wrap gap-2">
             {categories

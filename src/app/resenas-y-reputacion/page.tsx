@@ -43,7 +43,7 @@ const steps = [
       <>
         <Link
           href="/blog/demostrar-confiabilidad-negocio-mas-alla-estrellas"
-          className="font-semibold text-op-green-dark underline decoration-[#008b5d] underline-offset-4 hover:text-op-ink"
+          className="font-semibold text-op-green-dark underline decoration-op-green-dark underline-offset-4 hover:text-op-ink"
         >
           Tu perfil reúne los datos registrados del negocio
         </Link>
@@ -63,13 +63,7 @@ const steps = [
     title: 'Respuestas y casos',
     body: (
       <>
-        <Link
-          href="/blog/responder-resena-negativa-mostrar-resolucion"
-          className="font-semibold text-op-green-dark underline decoration-[#008b5d] underline-offset-4 hover:text-op-ink"
-        >
-          Tu comercio puede responder opiniones
-        </Link>{' '}
-        y cada caso de atención queda con su seguimiento en el perfil.
+        El perfil público permite consultar los casos y su seguimiento. El panel de gestión para comercios todavía no está abierto al público.
       </>
     ),
   },
@@ -84,28 +78,11 @@ const steps = [
  */
 export default function ResenasYReputacionPage() {
   return (
-    <div className="flex min-h-screen flex-col bg-[#1b1a1b] text-op-ink">
+    <div className="flex min-h-screen flex-col bg-op-canvas text-op-ink">
       <Navbar />
-      <main id="contenido" tabIndex={-1} className="flex-1 overflow-hidden rounded-b-[32px] bg-op-canvas pb-16">
-        <section className="relative overflow-hidden border-b border-op-border bg-[#fcfbf3]">
-          <svg
-            aria-hidden="true"
-            viewBox="0 0 600 280"
-            className="pointer-events-none absolute right-0 top-0 hidden h-full w-[520px] opacity-85 lg:block"
-          >
-            <g className="animate-op-float">
-              <circle cx="460" cy="50" r="110" fill="#fd791a" />
-              <rect x="290" y="120" width="150" height="150" rx="28" fill="#ffe400" transform="rotate(-12 365 195)" />
-              <path
-                d="M510 120 L590 255 L430 255 Z"
-                fill="#04da8d"
-                stroke="#04da8d"
-                strokeWidth="14"
-                strokeLinejoin="round"
-              />
-            </g>
-          </svg>
-          <div className="relative z-10 mx-auto max-w-7xl px-4 pb-12 pt-12 sm:px-6 sm:pt-14 lg:px-8">
+      <main id="contenido" tabIndex={-1} className="flex-1 pb-16">
+        <section className="border-b border-op-border bg-op-sheet">
+          <div className="mx-auto max-w-7xl px-4 pb-12 pt-12 sm:px-6 sm:pt-14 lg:px-8">
             <Breadcrumbs
               siteUrl={SITE_URL}
               items={[
@@ -113,27 +90,18 @@ export default function ResenasYReputacionPage() {
                 { name: RESENAS_H1, href: RESENAS_PATH },
               ]}
             />
-            <div className="mt-2 inline-flex items-center gap-2 rounded-full border border-op-ink/15 bg-white px-3.5 py-1.5 font-mono text-xs font-bold uppercase tracking-widest text-op-ink shadow-2xs">
-              <span className="size-2 rounded-full bg-[#008b5d]" aria-hidden="true" />
+            <div className="mt-2 inline-flex items-center gap-2 rounded-full border border-op-border bg-op-canvas px-3.5 py-1.5 text-xs font-bold text-op-ink shadow-flat">
+              <span className="size-2 rounded-full bg-op-green-dark" aria-hidden="true" />
               Para comercios · México
             </div>
-            <h1 className="mt-4 max-w-4xl text-3xl font-extrabold tracking-[-0.03em] text-[#1b1a1b] sm:text-4xl lg:text-5xl">
+            <h1 className="mt-4 max-w-4xl text-3xl font-extrabold tracking-tight text-op-ink sm:text-4xl lg:text-5xl">
               {RESENAS_H1}
             </h1>
             <p className="mt-5 max-w-2xl text-base leading-relaxed text-op-secondary">
-              Opinio es la plataforma mexicana donde tu negocio tiene un perfil público con evidencia:
-              identidad registrada, opiniones con su tipo de evidencia y casos con seguimiento. Aquí
-              están las respuestas a las dudas más comunes de dueños de negocio en México.
+              Tu negocio puede tener un perfil público con datos registrados, recibir opiniones y dar seguimiento a casos abiertos. El acceso de autoservicio para comercios aún no está abierto; llegará más adelante.
             </p>
             <div className="mt-7 flex flex-wrap items-center gap-3">
-              <Link
-                href="/directorio"
-                data-cta="reputation_directory"
-                className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[#1b1a1b] px-6 py-3 text-sm font-bold text-white shadow-flat transition-all hover:bg-op-green-dark"
-              >
-                Buscar tu negocio en el directorio
-                <ArrowUpRight className="size-4" aria-hidden="true" />
-              </Link>
+              <Link href="/directorio" className="op-button">Buscar tu negocio en el directorio <ArrowUpRight className="size-4" aria-hidden="true" /></Link>
             </div>
           </div>
         </section>
@@ -143,13 +111,13 @@ export default function ResenasYReputacionPage() {
             {steps.map(({ Icon, number, title, body }) => (
               <div
                 key={title}
-                className="rounded-2xl border border-op-border bg-white p-6 shadow-flat sm:p-7"
+                className="rounded-op-card border border-op-border bg-op-sheet p-6 shadow-flat sm:p-7"
               >
                 <div className="flex items-center justify-between">
                   <span className="font-mono text-xs font-bold uppercase tracking-wider text-op-muted">
                     {number}
                   </span>
-                  <span className="flex size-10 items-center justify-center rounded-xl border border-op-border bg-[#fcfbf3] text-op-ink">
+                  <span className="flex size-10 items-center justify-center rounded-[var(--op-radius-control)] border border-op-border bg-op-canvas text-op-ink">
                     <Icon aria-hidden="true" className="size-5" />
                   </span>
                 </div>
@@ -161,8 +129,8 @@ export default function ResenasYReputacionPage() {
         </section>
 
         <section className="mx-auto max-w-4xl px-4 pb-8 sm:px-6 lg:px-8">
-          <div className="rounded-[24px] border border-op-border bg-white p-6 shadow-elevated sm:p-10">
-            <span className="inline-flex items-center gap-2 rounded-full border border-op-border bg-[#fcfbf3] px-3.5 py-1 font-mono text-xs font-bold uppercase tracking-wider text-op-ink">
+          <div className="rounded-op-card border border-op-border bg-op-sheet p-6 shadow-elevated sm:p-10">
+            <span className="inline-flex items-center gap-2 rounded-full border border-op-border bg-op-canvas px-3.5 py-1 text-xs font-bold text-op-ink">
               12 preguntas frecuentes · Guía práctica
             </span>
             <h2 className="mt-3 text-2xl font-extrabold tracking-[-0.025em] text-op-ink sm:text-3xl">
@@ -171,7 +139,7 @@ export default function ResenasYReputacionPage() {
             <p className="mt-2 text-sm text-op-secondary">
               <Link
                 href="/blog"
-                className="font-semibold underline decoration-[#00b67a] decoration-2 underline-offset-4 hover:text-op-green-dark"
+                className="font-semibold underline decoration-op-green-dark decoration-2 underline-offset-4 hover:text-op-green-dark"
               >
                 Las dudas más comunes sobre reseñas y reputación en México, respondidas con cómo funciona Opinio.
               </Link>
@@ -181,7 +149,7 @@ export default function ResenasYReputacionPage() {
                 <details key={item.q} className="group">
                   <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-5 text-sm font-bold text-op-ink transition-colors hover:text-op-green-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-op-green [&::-webkit-details-marker]:hidden">
                     <span>{item.q}</span>
-                    <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-[#fcfbf3] text-op-ink transition-colors group-open:bg-[#00b67a] group-open:text-[#1b1a1b]">
+                    <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-op-canvas text-op-ink transition-colors group-open:bg-op-green group-open:text-op-ink">
                       <ChevronDown
                         aria-hidden="true"
                         className="size-4 shrink-0 transition-transform duration-200 group-open:rotate-180 motion-reduce:transition-none"

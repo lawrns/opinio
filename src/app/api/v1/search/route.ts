@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { query } from '@/lib/db';
+import { categoryGroupSql, findCategoryGroup, normalizeCategorySearch, normalizedCategorySql } from '@/lib/category-groups';
 
 interface BusinessSearchRow {
   id: number;
@@ -32,10 +33,20 @@ export async function GET(request: NextRequest) {
     const minimum = Number(params.get('rating') || 0);
     const minRating = Number.isFinite(minimum) && minimum >= 0 && minimum <= 5 ? minimum : 0;
     const connected = params.get('connected') === '1';
+    const exactSlug = params.get('slug')?.trim().toLowerCase() || null;
     const sort = params.get('sort');
     const order = sort === 'rating'
       ? 'stats.average_rating DESC NULLS LAST, stats.review_count DESC'
       : 'stats.review_count DESC, stats.average_rating DESC NULLS LAST';
+    const rawLimit = params.get('limit');
+    const parsedLimit = rawLimit === null ? 50 : Number.parseInt(rawLimit, 10);
+    const limit = Number.isFinite(parsedLimit) && parsedLimit >= 1 ? Math.min(50, parsedLimit) : 50;
+    const rawOffset = params.get('offset');
+    const parsedOffset = rawOffset === null ? 0 : Number.parseInt(rawOffset, 10);
+    const offset = Number.isFinite(parsedOffset) && parsedOffset >= 0 ? parsedOffset : 0;
+    const categoryFilter = category && category !== 'Todos' ? category : null;
+    const categoryGroup = findCategoryGroup(categoryFilter);
+    const categoryValue = categoryFilter ? categoryGroup?.slug ?? normalizeCategorySearch(categoryFilter) : null;
     const cleanDomain = q.replace(/^https?:\/\//i, '').replace(/^www\./i, '').replace(/\/.*$/, '').toLowerCase();
     const phoneDigits = q.replace(/\D/g, '');
     const cleanPhone = phoneDigits.length >= 7 ? phoneDigits.replace(/^52(?=\d{10}$)/, '') : '';
@@ -63,11 +74,13 @@ export async function GET(request: NextRequest) {
         WHERE r.business_id = b.id AND r.status = 'published'
       ) stats ON true
       WHERE ${textFilter}
-      AND ($6::text IS NULL OR b.category ILIKE $6)
+      AND ($6::text IS NULL OR CASE WHEN $13::boolean THEN ${categoryGroupSql('b.category')} = $6
+        ELSE strpos(${normalizedCategorySql('b.category')}, $6) > 0 END)
       AND ($7::numeric = 0 OR stats.average_rating >= $7)
       AND ($8::boolean = false OR b.observed_orders_count > 0)
+      AND ($12::text IS NULL OR lower(b.slug) = $12)
       ORDER BY ${order}, b.id ASC
-      LIMIT 50`, [q, `%${q}%`, `%${cleanDomain}%`, cleanPhone, `%${cleanPhone}%`, category && category !== 'Todos' ? `%${category}%` : null, minRating, connected, exactRfc]);
+      LIMIT $10 OFFSET $11`, [q, `%${q}%`, `%${cleanDomain}%`, cleanPhone, `%${cleanPhone}%`, categoryValue, minRating, connected, exactRfc, limit, offset, exactSlug, Boolean(categoryGroup)]);
     const results = result.rows.map((row) => ({
       id: row.id,
       slug: row.slug,

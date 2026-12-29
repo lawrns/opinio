@@ -31,8 +31,8 @@ const PROMPTS = [
 ];
 
 describe('GEO answer page: reseñas y reputación (issue #17)', () => {
-  it('H1 is the scanned buyer question (O01)', () => {
-    expect(RESENAS_H1).toBe(PROMPTS[0]);
+  it('uses the clear merchant-facing H1 while keeping the scanned prompts in the FAQ', () => {
+    expect(RESENAS_H1).toBe('Tu negocio en Opinio');
   });
 
   it('answers the twelve scanned prompts, verbatim, in order', () => {

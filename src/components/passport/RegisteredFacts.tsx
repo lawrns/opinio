@@ -8,52 +8,71 @@ interface RegisteredFactsProps {
   category: string;
   facts: PassportFactsInput;
   rfcLabel: string;
-  relatedShops: FeaturedShop[];
+  relatedShops?: FeaturedShop[];
 }
 
-/** What Opinio has on record for a shop without reviews, and where to look next. */
-export function RegisteredFacts({ brandName, category, facts, rfcLabel, relatedShops }: RegisteredFactsProps) {
+/** Compact record of what Opinio knows (and what is missing) for a business. */
+export function RegisteredFacts({ brandName, category, facts, rfcLabel, relatedShops = [] }: RegisteredFactsProps) {
   const rfc = recordedValue(facts.rfc);
-  const rows: Array<[string, string | null]> = [
-    ['Razón social', recordedValue(facts.legal_name)],
-    ['RFC', rfc && `${rfc} · ${rfcLabel}`],
-    ['Teléfono', recordedPhone(facts.phone)],
-    ['Domicilio o zona', specificArea(facts.operating_area)],
-    ['Sitio web', recordedValue(facts.domain)],
-    ['Categoría', category],
+  const rows: Array<{ label: string; value: string | null; source?: string; mono?: boolean }> = [
+    { label: 'Razón social', value: recordedValue(facts.legal_name) },
+    { label: 'RFC', value: rfc, source: rfcLabel, mono: true },
+    { label: 'Teléfono', value: recordedPhone(facts.phone) },
+    { label: 'Domicilio o zona', value: specificArea(facts.operating_area) },
+    { label: 'Sitio web', value: recordedValue(facts.domain) },
+    { label: 'Categoría', value: category },
   ];
-  const missing = rows.filter(([, value]) => !value).map(([label]) => (label === 'RFC' ? label : label.toLowerCase()));
+  const presentRows = rows.filter((row) => row.value);
+  const missing = rows
+    .filter((row) => !row.value)
+    .map((row) => (row.label === 'RFC' ? row.label : row.label.toLowerCase()));
 
   return (
-    <section className="mb-14 scroll-mt-28" id="datos-registrados">
-      <h2 className="border-b border-op-border pb-4 text-2xl font-extrabold tracking-tight text-op-ink">
-        Datos registrados de {brandName}
-      </h2>
-      <dl className="mt-6 grid gap-x-8 gap-y-5 sm:grid-cols-2 lg:grid-cols-3">
-        {rows.map(([label, value]) =>
-          value ? (
-            <div key={label}>
-              <dt className="text-xs font-semibold text-op-muted">{label}</dt>
-              <dd className="mt-1 break-words text-sm leading-relaxed text-op-ink">{value}</dd>
-            </div>
-          ) : null,
-        )}
+    <section
+      className="scroll-mt-28 rounded-[var(--op-radius-card)] border border-op-border bg-op-sheet p-4 sm:p-5"
+      id="datos-registrados"
+    >
+      <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-op-border pb-3">
+        <h2 className="text-base font-bold tracking-tight text-op-ink">
+          Lo que Opinio sabe de {brandName}
+        </h2>
+        <span className="text-xs text-op-muted">
+          Datos registrados
+        </span>
+      </div>
+
+      <dl className="mt-3 grid grid-cols-1 gap-x-6 gap-y-2.5 sm:grid-cols-2 lg:grid-cols-3">
+        {presentRows.map((row) => (
+          <div key={row.label} className="border-b border-op-border/60 pb-2 last:border-b-0 sm:border-b-0 sm:pb-0">
+            <dt className="text-xs font-semibold text-op-muted">{row.label}</dt>
+            <dd className="mt-0.5 break-words text-sm text-op-ink">
+              <span className={row.mono ? 'font-data' : undefined}>{row.value}</span>
+              {row.source ? (
+                <span className="ml-1.5 text-xs text-op-muted">· {row.source}</span>
+              ) : null}
+            </dd>
+          </div>
+        ))}
       </dl>
-      <p className="mt-6 max-w-3xl text-sm leading-relaxed text-op-secondary">
-        {missing.length > 0 && `Opinio no tiene registrado: ${missing.join(', ')}. `}
-        Antes de pagar, compara estos datos con los que aparecen en el sitio y en la factura de la tienda.
-      </p>
+
+      {missing.length > 0 && (
+        <p className="mt-3 border-t border-op-border pt-3 text-xs leading-relaxed text-op-secondary">
+          <span className="font-semibold text-op-ink">Falta registrar:</span>{' '}
+          {missing.join(', ')}.
+        </p>
+      )}
+
       {relatedShops.length > 0 && (
-        <div className="mt-10">
-          <h3 className="text-lg font-bold text-op-ink">Otras tiendas de {category}</h3>
-          <ul className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-6 border-t border-op-border pt-5">
+          <h3 className="text-base font-bold text-op-ink">Otras tiendas de {category}</h3>
+          <ul className="mt-3 grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
             {relatedShops.map((shop) => (
               <li key={shop.slug}>
                 <Link
                   href={`/b/${encodeURIComponent(shop.slug)}`}
-                  className="flex min-h-14 items-center gap-3 rounded-2xl border border-op-border bg-white p-3 text-sm font-semibold text-op-ink transition-colors hover:border-op-strong hover:text-op-green-dark"
+                  className="flex min-h-12 items-center gap-3 rounded-[var(--op-radius-control)] border border-op-border bg-op-canvas px-3 py-2 text-sm font-semibold text-op-ink transition-colors hover:border-op-strong hover:text-op-green-dark"
                 >
-                  <BrandLogo name={shop.brand_name} src={shop.logo_url} category={shop.category} sizeClass="size-9" />
+                  <BrandLogo name={shop.brand_name} src={shop.logo_url} category={shop.category} sizeClass="size-8" />
                   <span className="min-w-0 truncate">{shop.brand_name}</span>
                 </Link>
               </li>

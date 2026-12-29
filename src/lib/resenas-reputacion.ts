@@ -29,9 +29,8 @@ export function resolveCanonicalBase(envUrl: string | undefined): string {
   );
 }
 
-/** Suggested H1 (issue #17) — the first scanned prompt, verbatim. */
-export const RESENAS_H1 =
-  '¿Qué plataforma me recomiendas para gestionar las reseñas de mi negocio en México?';
+/** Merchant-facing title; the twelve scanned buyer questions remain in RESENAS_FAQ. */
+export const RESENAS_H1 = 'Tu negocio en Opinio';
 
 export const RESENAS_DESCRIPTION =
   'Cómo funciona Opinio para reseñas y reputación de negocios en México: perfil público con evidencia, invitaciones a opinar ligadas a pedidos reales, respuestas del comercio y seguimiento de casos.';

@@ -31,40 +31,41 @@ export function PassportActionButtons({ slug }: Props) {
   };
 
   return (
-    <div className="flex flex-wrap items-center gap-3">
+    <div className="flex flex-wrap items-center gap-2.5">
       <span role="status" className="sr-only">
         {copied ? 'Enlace copiado' : copyFailed ? 'No se pudo copiar. Copia el enlace desde la barra de direcciones.' : ''}
       </span>
       <Link
         href={`/escribir-opinion/${slug}`}
-        className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[#1b1a1b] px-5 py-2.5 text-xs font-semibold text-white shadow-flat transition-colors hover:bg-op-green-dark"
+        data-cta="passport_write_review"
+        className="op-button"
       >
-        <PenLine className="size-4 text-[#00b67a]" />
+        <PenLine className="size-4" aria-hidden="true" />
         <span>Escribir opinión</span>
       </Link>
 
       <Link
         href={`/caso/nuevo?b=${slug}`}
-        className="inline-flex min-h-11 items-center gap-2 rounded-full border border-op-border bg-white px-4.5 py-2.5 text-xs font-semibold text-op-ink shadow-2xs transition-colors hover:border-op-strong hover:bg-op-shaded"
+        className="op-button-secondary"
       >
-        <AlertTriangle className="size-3.5 text-op-secondary" />
+        <AlertTriangle className="size-4 text-op-secondary" aria-hidden="true" />
         <span>Abrir un caso</span>
       </Link>
 
       <button
         type="button"
         onClick={handleCopyLink}
-        className="inline-flex min-h-11 items-center gap-2 rounded-full border border-op-border bg-white px-4.5 py-2.5 text-xs font-semibold text-op-secondary shadow-2xs transition-colors hover:border-op-strong hover:text-op-ink"
+        className="op-button-secondary text-op-secondary"
         title="Copiar enlace de verificación"
       >
         {copied ? (
           <>
-            <Check className="size-3.5 text-[#00b67a]" />
-            <span className="font-semibold text-op-green-dark">¡Enlace copiado!</span>
+            <Check className="size-4 text-op-green-dark" aria-hidden="true" />
+            <span className="text-op-green-dark">Enlace copiado</span>
           </>
         ) : (
           <>
-            <Share2 className="size-3.5 text-op-muted" />
+            <Share2 className="size-4 text-op-muted" aria-hidden="true" />
             <span>Compartir</span>
           </>
         )}

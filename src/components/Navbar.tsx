@@ -3,13 +3,11 @@
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Menu, X, ArrowUpRight, PenLine } from 'lucide-react';
+import { Menu, X } from 'lucide-react';
 import { Brand } from './Brand';
 
-const links = [
-  { href: '/directorio', label: 'Directorio' },
-  { href: '/verificar', label: 'Buscar tienda' },
-  { href: '/#metodologia', label: 'Cómo funciona' },
+const primaryLinks = [
+  { href: '/verificar', label: 'Buscar tiendas' },
   { href: '/caso/nuevo', label: 'Resolver un problema' },
 ];
 
@@ -39,17 +37,17 @@ export function Navbar() {
   }, [open]);
 
   return (
-    <header ref={header} className="sticky top-0 z-50 border-b border-white/10 bg-[#1b1a1b] text-white">
-      <div className="op-container flex h-[72px] items-center justify-between gap-5">
-        <div className="flex items-center gap-9">
-          <Brand inverse />
-          <nav aria-label="Navegación principal" className="hidden items-center gap-7 lg:flex">
-            {links.map(({ href, label }) => (
+    <header ref={header} className="sticky top-0 z-50 border-b border-op-border bg-op-sheet text-op-ink">
+      <div className="op-container flex h-[68px] items-center justify-between gap-4">
+        <div className="flex items-center gap-8">
+          <Brand />
+          <nav aria-label="Navegación principal" className="hidden items-center gap-6 lg:flex">
+            {primaryLinks.map(({ href, label }) => (
               <Link
                 key={href}
                 href={href}
                 aria-current={pathname === href ? 'page' : undefined}
-                className="flex min-h-11 items-center text-[14px] font-medium text-white/85 transition-colors hover:text-white aria-[current=page]:font-bold aria-[current=page]:text-[#00b67a]"
+                className="flex min-h-11 items-center text-sm font-normal text-op-secondary transition-colors hover:text-op-green-dark aria-[current=page]:font-semibold aria-[current=page]:text-op-green-dark"
               >
                 {label}
               </Link>
@@ -60,18 +58,16 @@ export function Navbar() {
           <Link
             href="/verificar?accion=opinar"
             data-cta="nav_write_review"
-            className="inline-flex min-h-10 items-center gap-2 rounded-full border border-white/25 bg-white/5 px-4 py-2 text-[13.5px] font-semibold text-white transition-all hover:border-white hover:bg-white/15"
+            className="inline-flex min-h-11 items-center rounded-full border border-op-strong bg-op-sheet px-4 text-sm font-semibold text-op-ink transition-colors hover:bg-op-shaded"
           >
-            <PenLine aria-hidden="true" className="size-3.5 text-[#00b67a]" />
             Escribir opinión
           </Link>
           <Link
             href="/resenas-y-reputacion"
             data-cta="nav_merchant_panel"
-            className="inline-flex min-h-10 items-center gap-1.5 rounded-full bg-[#a6c8ff] px-4.5 py-2 text-[13.5px] font-bold text-[#1b1a1b] transition-all hover:bg-[#00b67a] hover:text-[#1b1a1b]"
+            className="inline-flex min-h-11 items-center rounded-full bg-op-green-dark px-4 text-sm font-semibold text-op-sheet transition-colors hover:bg-[#005236]"
           >
             Para comercios
-            <ArrowUpRight aria-hidden="true" className="size-3.5" />
           </Link>
         </div>
         <button
@@ -81,7 +77,7 @@ export function Navbar() {
           aria-expanded={open}
           aria-controls="mobile-navigation"
           aria-label={open ? 'Cerrar menú' : 'Abrir menú'}
-          className="flex size-11 items-center justify-center rounded-full border border-white/20 bg-white/10 text-white transition-colors hover:bg-white/20 lg:hidden"
+          className="flex size-11 items-center justify-center rounded-full border border-op-border bg-op-sheet text-op-ink transition-colors hover:bg-op-shaded lg:hidden"
         >
           {open ? <X aria-hidden="true" className="size-5" /> : <Menu aria-hidden="true" className="size-5" />}
         </button>
@@ -90,28 +86,30 @@ export function Navbar() {
         <nav
           id="mobile-navigation"
           aria-label="Navegación móvil"
-          className="op-container border-t border-white/10 bg-[#1b1a1b] pb-5 pt-3 text-white lg:hidden"
+          className="op-container border-t border-op-border bg-op-sheet pb-5 pt-2 text-op-ink lg:hidden"
         >
-          {[...links, { href: '/verificar?accion=opinar', label: 'Escribir opinión', cta: 'nav_write_review' }].map(
-            ({ href, label, cta }: { href: string; label: string; cta?: string }) => (
-              <Link
-                key={href}
-                href={href}
-                data-cta={cta}
-                onClick={() => setOpen(false)}
-                className="flex min-h-12 items-center border-b border-white/10 text-sm font-medium text-white/90 hover:text-[#00b67a]"
-              >
-                {label}
-              </Link>
-            )
-          )}
+          {[
+            ...primaryLinks,
+            { href: '/verificar?accion=opinar', label: 'Escribir opinión', cta: 'nav_write_review' },
+          ].map(({ href, label, cta }: { href: string; label: string; cta?: string }) => (
+            <Link
+              key={href}
+              href={href}
+              data-cta={cta}
+              aria-current={pathname === href ? 'page' : undefined}
+              onClick={() => setOpen(false)}
+              className="flex min-h-11 items-center border-b border-op-border text-sm font-normal text-op-secondary hover:text-op-green-dark aria-[current=page]:font-semibold aria-[current=page]:text-op-green-dark"
+            >
+              {label}
+            </Link>
+          ))}
           <Link
             href="/resenas-y-reputacion"
             data-cta="nav_merchant_panel"
             onClick={() => setOpen(false)}
-            className="mt-4 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full bg-[#a6c8ff] px-5 py-2.5 text-sm font-bold text-[#1b1a1b]"
+            className="mt-4 inline-flex min-h-11 w-full items-center justify-center rounded-full bg-op-green-dark px-5 text-sm font-semibold text-op-sheet transition-colors hover:bg-[#005236]"
           >
-            Para comercios <ArrowUpRight aria-hidden="true" className="size-4" />
+            Para comercios
           </Link>
         </nav>
       )}

@@ -3,11 +3,11 @@ import type { Metadata } from 'next';
 import { notFound, redirect } from 'next/navigation';
 import Link from 'next/link';
 import {
+  ChevronDown,
   Globe,
   ShieldCheck,
-  ArrowUpRight,
-  Question,
-} from '@phosphor-icons/react/dist/ssr';
+  HelpCircle,
+} from 'lucide-react';
 import { Navbar } from '@/components/Navbar';
 import { Footer } from '@/components/Footer';
 import { BrandLogo } from '@/components/BrandLogo';
@@ -219,13 +219,6 @@ export default async function BusinessPassportPage({ params }: PageProps) {
   const relatedShops = reviews.length === 0 ? await getRelatedShops(business) : [];
   const rfcEvidence = factStatus({ type: 'rfc', value: business.rfc }, idRes.rows);
 
-  // Rating is computed over every published review the passport shows.
-  const starCounts: Record<number, number> = { 5: 0, 4: 0, 3: 0, 2: 0, 1: 0 };
-  for (const r of reviews) {
-    const bucket = Math.min(5, Math.max(1, Math.round(Number(r.rating) || 0)));
-    starCounts[bucket] = (starCounts[bucket] || 0) + 1;
-  }
-
   const envPageUrl = process.env.NEXT_PUBLIC_SITE_URL;
   const baseUrl = envPageUrl && !envPageUrl.includes('fertilitylistings') ? envPageUrl : 'https://opinio.mx';
   const canonicalUrl = `${baseUrl}/b/${business.slug}`;
@@ -354,229 +347,201 @@ export default async function BusinessPassportPage({ params }: PageProps) {
     ],
   };
 
+  const formattedReviewCount = reviews.length.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+
   return (
-    <div className="flex min-h-screen flex-col bg-[#1b1a1b] font-sans text-op-ink selection:bg-op-green-dark selection:text-white">
+    <div className="flex min-h-screen flex-col bg-op-canvas font-sans text-op-ink selection:bg-op-green-border selection:text-op-ink">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }}
       />
       <Navbar />
 
-      <main id="contenido" tabIndex={-1} className="flex-1 overflow-hidden rounded-b-[32px] bg-op-canvas pb-20">
-        {/* ========================================================================= */}
-        {/* 1. COMPANY HEADER BANNER WITH REAL REVIEW BREAKDOWN                       */}
-        {/* ========================================================================= */}
-        <header className="relative overflow-hidden border-b border-op-border bg-[#fcfbf3] pb-12 pt-10">
-          {/* Trustpilot-inspired geometric background shapes */}
-          <svg
-            aria-hidden="true"
-            viewBox="0 0 600 280"
-            className="pointer-events-none absolute right-0 top-0 hidden h-full w-[520px] opacity-80 lg:block"
-          >
-            <g className="animate-op-float">
-              <circle cx="460" cy="50" r="110" fill="#fd791a" />
-              <rect x="290" y="120" width="150" height="150" rx="28" fill="#ffe400" transform="rotate(-12 365 195)" />
-              <path
-                d="M510 120 L590 255 L430 255 Z"
-                fill="#04da8d"
-                stroke="#04da8d"
-                strokeWidth="14"
-                strokeLinejoin="round"
+      <main id="contenido" tabIndex={-1} className="flex-1 bg-op-canvas pb-16">
+        {/* 1. Header: Logo, name, category, domain + one-line status */}
+        <header className="border-b border-op-border bg-op-sheet py-6 sm:py-8">
+          <div className="op-container space-y-4">
+            <div className="flex items-start gap-3.5 sm:gap-4">
+              <BrandLogo
+                name={business.brand_name}
+                src={business.logo_url}
+                category={business.category}
+                sizeClass="size-14 sm:size-16"
+                priority
               />
-            </g>
-          </svg>
-
-          <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div className="grid items-start gap-8 lg:grid-cols-[1fr_360px] lg:gap-12">
-              {/* Left Company Identity & Actions */}
-              <div className="max-w-3xl space-y-5">
-                <div className="flex items-start gap-4">
-                  <BrandLogo
-                    name={business.brand_name}
-                    src={business.logo_url}
-                    category={business.category}
-                    sizeClass="size-16 sm:size-20"
-                    priority
-                  />
-                  <div className="min-w-0 space-y-1.5">
-                    <div className="flex flex-wrap items-center gap-2">
-                      <span className="rounded-full border border-op-border bg-white px-3 py-0.5 font-mono text-[11px] font-semibold text-op-secondary">
-                        {business.category}
-                      </span>
-                      {business.domain && (
-                        <span className="inline-flex items-center gap-1 rounded-full border border-op-border bg-white px-3 py-0.5 font-mono text-xs text-op-secondary">
-                          <Globe className="size-3.5 text-op-green-dark" />
-                          {business.domain}
-                        </span>
-                      )}
-                    </div>
-                    <h1 className="text-3xl font-extrabold tracking-[-0.03em] text-op-ink sm:text-4xl lg:text-5xl">
-                      {business.brand_name}
-                    </h1>
-                  </div>
+              <div className="min-w-0 space-y-1">
+                <div className="flex flex-wrap items-center gap-2 text-xs text-op-secondary">
+                  <span className="rounded-full border border-op-border bg-op-shaded px-2.5 py-0.5 font-semibold">
+                    {business.category}
+                  </span>
+                  {business.domain && (
+                    <span className="inline-flex items-center gap-1 break-all">
+                      <Globe className="size-3.5 shrink-0 text-op-green-dark" aria-hidden="true" />
+                      {business.domain}
+                    </span>
+                  )}
                 </div>
-
-                {/* Star Rating Summary Pill */}
-                <div>
-                  <a
-                    href="#opiniones"
-                    className="inline-flex min-h-13 flex-wrap items-center gap-x-3.5 gap-y-2 rounded-2xl border border-op-border bg-white px-5 py-3 text-sm text-op-ink shadow-flat transition-colors hover:border-op-strong"
-                  >
-                    {averageRating !== null ? (
-                      <>
-                        <StarRating rating={averageRating} size="sm" />
-                        <span className="rounded-md border border-op-border bg-[#fcfbf3] px-2.5 py-0.5 text-xs font-semibold text-op-ink">
-                          {ratingSentimentLabel(averageRating)}
-                        </span>
-                        <span className="font-mono text-base font-extrabold text-op-ink">
-                          {averageRating.toFixed(1)} de 5
-                        </span>
-                        <span className="font-semibold text-op-green-dark underline decoration-[#008b5d] underline-offset-4">
-                          {reviews.length.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',')} {reviews.length === 1 ? 'opinión' : 'opiniones'}
-                        </span>
-                      </>
-                    ) : reviews.length > 0 ? (
-                      <span className="text-op-secondary">Sin calificación</span>
-                    ) : (
-                      <span className="text-op-secondary">Este negocio todavía no tiene opiniones</span>
-                    )}
-                  </a>
-                </div>
-
-                {business.description && (
-                  <p className="max-w-2xl text-sm leading-relaxed text-op-secondary sm:text-base">
-                    {business.description}
-                  </p>
-                )}
-
-                {/* CTAs */}
-                <div className="pt-1">
-                  <PassportActionButtons slug={business.slug} brandName={business.brand_name} />
-                </div>
-              </div>
-
-              {/* Right Real Review Breakdown Card (5★ to 1★) */}
-              <div className="overflow-hidden rounded-2xl border border-op-border bg-white p-6 shadow-flat">
-                <div className="mb-4 flex items-center justify-between border-b border-op-border pb-3">
-                  <div>
-                    <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-op-muted">
-                      Calificación general
-                    </p>
-                    <div className="mt-1 flex items-baseline gap-2">
-                      <span className="font-mono text-3xl font-extrabold text-op-ink">
-                        {averageRating !== null ? averageRating.toFixed(1) : '—'}
-                      </span>
-                      <span className="text-xs font-semibold text-op-muted">de 5</span>
-                    </div>
-                  </div>
-                  <div className="text-right">
-                    {averageRating !== null && (
-                      <span className="inline-block rounded-full border border-op-border bg-[#fcfbf3] px-3 py-1 text-xs font-semibold text-op-ink">
-                        {ratingSentimentLabel(averageRating)}
-                      </span>
-                    )}
-                    <p className="mt-1 font-mono text-xs text-op-muted">
-                      {reviews.length.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',')} {reviews.length === 1 ? 'opinión' : 'opiniones'}
-                    </p>
-                  </div>
-                </div>
-
-                <div className="space-y-2.5">
-                  {[5, 4, 3, 2, 1].map((stars) => {
-                    const count = starCounts[stars] || 0;
-                    const percent = reviews.length > 0 ? Math.round((count / reviews.length) * 100) : 0;
-                    return (
-                      <div key={stars} className="flex items-center gap-3 text-xs">
-                        <span className="w-16 shrink-0 font-semibold text-op-ink">
-                          {stars} {stars === 1 ? 'estrella' : 'estrellas'}
-                        </span>
-                        <div className="h-2 flex-1 overflow-hidden rounded-full bg-op-shaded">
-                          <div
-                            className="h-full rounded-full bg-[#008b5d]"
-                            style={{ width: `${percent}%` }}
-                          />
-                        </div>
-                        <span className="w-9 shrink-0 text-right font-mono text-op-muted">
-                          {percent}%
-                        </span>
-                      </div>
-                    );
-                  })}
-                </div>
+                <h1 className="text-2xl font-extrabold tracking-tight text-op-ink sm:text-3xl lg:text-4xl">
+                  {business.brand_name}
+                </h1>
               </div>
             </div>
+
+            {/* 2. One-line status */}
+            <div className="text-sm text-op-ink">
+              {reviews.length === 0 ? (
+                <p className="font-medium text-op-secondary">Sin opiniones todavía</p>
+              ) : averageRating !== null ? (
+                <a
+                  href="#opiniones"
+                  className="inline-flex min-h-11 flex-wrap items-center gap-2 text-sm text-op-ink hover:text-op-green-dark"
+                >
+                  <StarRating rating={averageRating} size="sm" />
+                  <span className="font-bold tabular-nums">{averageRating.toFixed(1)} de 5</span>
+                  <span aria-hidden="true" className="text-op-muted">·</span>
+                  <span className="font-medium text-op-secondary underline underline-offset-4 tabular-nums">
+                    {formattedReviewCount} {reviews.length === 1 ? 'opinión' : 'opiniones'}
+                  </span>
+                  <span className="rounded-full border border-op-border bg-op-shaded px-2.5 py-0.5 text-xs font-semibold text-op-ink">
+                    {ratingSentimentLabel(averageRating)}
+                  </span>
+                </a>
+              ) : (
+                <p className="font-medium text-op-secondary">Sin calificación</p>
+              )}
+            </div>
+
+            {business.description && (
+              <p className="max-w-2xl text-sm leading-relaxed text-op-secondary">
+                {business.description}
+              </p>
+            )}
+
+            {/* 4. Actions on passports with reviews */}
+            {reviews.length > 0 && (
+              <div className="pt-1">
+                <PassportActionButtons slug={business.slug} brandName={business.brand_name} />
+              </div>
+            )}
           </div>
         </header>
 
-        {/* ========================================================================= */}
-        {/* 2. PUBLISHED REVIEWS                                                      */}
-        {/* ========================================================================= */}
-        <div className="mx-auto max-w-7xl px-4 pt-12 sm:px-6 lg:px-8">
-          {reviews.length === 0 && (
-            <RegisteredFacts
-              brandName={business.brand_name}
-              category={business.category}
-              facts={business}
-              rfcLabel={rfcEvidence.label}
-              relatedShops={relatedShops}
-            />
-          )}
-          <section className="scroll-mt-28 space-y-6" id="opiniones">
-            <div className="flex flex-col items-start justify-between gap-3 border-b border-op-border pb-4 sm:flex-row sm:items-center">
-              <div className="flex items-center gap-3">
-                <span className="flex size-11 items-center justify-center rounded-xl bg-[#1b1a1b] text-[#00b67a]">
-                  <ShieldCheck className="size-6" weight="fill" aria-hidden="true" />
-                </span>
-                <div>
-                  <span className="font-mono text-xs font-bold uppercase tracking-wider text-op-green-dark">
-                    Contenido publicado
-                  </span>
-                  <h2 className="text-2xl font-extrabold tracking-tight text-op-ink">
-                    Opiniones publicadas ({reviews.length})
-                  </h2>
-                </div>
-              </div>
+        <div className="op-container space-y-8 pt-6 sm:space-y-10 sm:pt-8">
+          {/* 3. What Opinio knows (ALWAYS rendered) */}
+          <RegisteredFacts
+            brandName={business.brand_name}
+            category={business.category}
+            facts={business}
+            rfcLabel={rfcEvidence.label}
+            relatedShops={[]}
+          />
 
-              <Link
-                href={`/escribir-opinion/${business.slug}`}
-                data-cta="passport_write_review"
-                className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[#1b1a1b] px-6 py-2.5 text-sm font-bold text-white shadow-flat transition-all hover:bg-op-green-dark"
+          {reviews.length === 0 ? (
+            <>
+              {/* 4. Empty state: Qué revisar antes de pagar */}
+              <section
+                className="rounded-[var(--op-radius-card)] border border-op-border bg-op-sheet p-5 sm:p-6"
+                aria-labelledby="que-revisar-heading"
               >
-                Escribir opinión
-                <ArrowUpRight className="size-4" aria-hidden="true" />
-              </Link>
-            </div>
+                <h2 id="que-revisar-heading" className="text-lg font-bold tracking-tight text-op-ink">
+                  Qué revisar antes de pagar
+                </h2>
+                <ul className="mt-4 space-y-3 text-sm leading-relaxed text-op-secondary">
+                  <li className="flex items-start gap-2.5">
+                    <ShieldCheck className="mt-0.5 size-4 shrink-0 text-op-green-dark" aria-hidden="true" />
+                    <span>
+                      Compara la razón social y el RFC que aparecen en el sitio web con los de tu factura o comprobante.
+                    </span>
+                  </li>
+                  <li className="flex items-start gap-2.5">
+                    <ShieldCheck className="mt-0.5 size-4 shrink-0 text-op-green-dark" aria-hidden="true" />
+                    <span>
+                      Confirma que estás en el dominio oficial y usa un método de pago con protección al comprador.
+                    </span>
+                  </li>
+                  <li className="flex items-start gap-2.5">
+                    <ShieldCheck className="mt-0.5 size-4 shrink-0 text-op-green-dark" aria-hidden="true" />
+                    <span>
+                      Guarda comprobantes, capturas del pedido y conversaciones antes de realizar la compra.
+                    </span>
+                  </li>
+                </ul>
+              </section>
 
-            <PassportReviewsList reviews={reviews} brandName={business.brand_name} />
-          </section>
+              {/* 5. Empty state: Sé la primera persona en opinar */}
+              <section
+                className="rounded-[var(--op-radius-card)] border border-op-border bg-op-sheet p-5 sm:p-6"
+                aria-labelledby="primera-opinion-heading"
+              >
+                <h2 id="primera-opinion-heading" className="text-lg font-bold tracking-tight text-op-ink">
+                  Sé la primera persona en opinar
+                </h2>
+                <p className="mt-1.5 max-w-2xl text-sm leading-relaxed text-op-secondary">
+                  Tu experiencia con {business.brand_name} ayuda a que otros compradores decidan con información real.
+                </p>
+                <div className="mt-4">
+                  <PassportActionButtons slug={business.slug} brandName={business.brand_name} />
+                </div>
+              </section>
 
-          {/* ========================================================================= */}
-          {/* 3. BUYER FAQ SECTION (MIRRORS FAQPage JSON-LD, SEO-GEO-001 / JEV-001)     */}
-          {/* ========================================================================= */}
-          <section className="mt-14 scroll-mt-28 space-y-6" id="preguntas-comprador">
-            <div className="flex items-center gap-3 border-b border-op-border pb-4">
-              <span className="flex size-11 items-center justify-center rounded-xl border border-op-border bg-white text-op-green-dark">
-                <Question className="size-6" weight="duotone" aria-hidden="true" />
-              </span>
-              <div>
-                <span className="font-mono text-xs font-bold uppercase tracking-wider text-op-green-dark">
-                  Preguntas del comprador
-                </span>
-                <h2 className="text-2xl font-extrabold tracking-tight text-op-ink">
-                  ¿Es confiable {business.brand_name}? Dudas frecuentes
+              {/* 6. Related shops */}
+              {relatedShops.length > 0 && (
+                <section aria-labelledby="otras-tiendas-heading" className="space-y-3">
+                  <h2 id="otras-tiendas-heading" className="text-lg font-bold tracking-tight text-op-ink">
+                    Otras tiendas de {business.category}
+                  </h2>
+                  <ul className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
+                    {relatedShops.map((shop) => (
+                      <li key={shop.slug}>
+                        <Link
+                          href={`/b/${encodeURIComponent(shop.slug)}`}
+                          className="flex min-h-12 items-center gap-3 rounded-[var(--op-radius-control)] border border-op-border bg-op-sheet px-3.5 py-2.5 text-sm font-semibold text-op-ink transition-colors hover:border-op-strong hover:text-op-green-dark"
+                        >
+                          <BrandLogo name={shop.brand_name} src={shop.logo_url} category={shop.category} sizeClass="size-8" />
+                          <span className="min-w-0 truncate">{shop.brand_name}</span>
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              )}
+            </>
+          ) : (
+            /* 5. Published reviews */
+            <section className="scroll-mt-24 space-y-4" id="opiniones">
+              <div className="flex items-center justify-between gap-3 border-b border-op-border pb-3">
+                <h2 className="text-xl font-extrabold tracking-tight text-op-ink sm:text-2xl">
+                  Opiniones publicadas ({reviews.length})
                 </h2>
               </div>
+
+              <PassportReviewsList reviews={reviews} brandName={business.brand_name} />
+            </section>
+          )}
+
+          {/* 6 / 7. Buyer FAQ section (collapsed details/summary, mirrors FAQPage JSON-LD) */}
+          <section className="scroll-mt-24 space-y-4" id="preguntas-comprador">
+            <div className="flex items-center gap-2.5 border-b border-op-border pb-3">
+              <HelpCircle className="size-5 shrink-0 text-op-green-dark" aria-hidden="true" />
+              <h2 className="text-lg font-extrabold tracking-tight text-op-ink sm:text-xl">
+                ¿Es confiable {business.brand_name}? Dudas frecuentes
+              </h2>
             </div>
 
-            <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+            <div className="divide-y divide-op-border overflow-hidden rounded-[var(--op-radius-card)] border border-op-border bg-op-sheet">
               {buyerFaq.map((item) => (
-                <article
-                  key={item.question}
-                  className="space-y-2 rounded-2xl border border-op-border bg-white p-5 shadow-flat"
-                >
-                  <h3 className="text-base font-bold text-op-ink">{item.question}</h3>
-                  <p className="text-sm leading-relaxed text-op-secondary">{item.answer}</p>
-                </article>
+                <details key={item.question} className="group">
+                  <summary className="flex min-h-12 list-none items-center justify-between gap-3 px-4 py-3 text-sm font-semibold text-op-ink transition-colors hover:bg-op-shaded sm:px-5 [&::-webkit-details-marker]:hidden">
+                    <span>{item.question}</span>
+                    <ChevronDown
+                      className="size-4 shrink-0 text-op-muted transition-transform group-open:rotate-180"
+                      aria-hidden="true"
+                    />
+                  </summary>
+                  <div className="px-4 pb-4 text-sm leading-relaxed text-op-secondary sm:px-5">
+                    {item.answer}
+                  </div>
+                </details>
               ))}
             </div>
           </section>
