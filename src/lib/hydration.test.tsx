@@ -4,8 +4,6 @@ import { renderToString } from 'react-dom/server';
 import fs from 'node:fs';
 import path from 'node:path';
 import { TrustGraphHero } from '@/components/home/TrustGraphHero';
-import { CategoryBar } from '@/components/home/CategoryBar';
-import { ProofBentoGrid } from '@/components/home/ProofBentoGrid';
 import { ConnectedPipeline } from '@/components/home/ConnectedPipeline';
 import { PassportReviewsList } from '@/components/passport/PassportReviewsList';
 import { Navbar } from '@/components/Navbar';
@@ -42,20 +40,17 @@ function renderCleanSSR(element: React.ReactElement): string {
 }
 
 describe('SSR & Hydration Determinism', () => {
-  it('renders TrustGraphHero, CategoryBar, ProofBentoGrid, ConnectedPipeline, Navbar, and Footer deterministically with visible hero copy', () => {
+  it('renders TrustGraphHero, ConnectedPipeline, Navbar, and Footer deterministically with visible hero copy', () => {
     const html = renderCleanSSR(
       <div>
         <Navbar />
         <TrustGraphHero />
-        <CategoryBar counts={[{ category: 'Hogar', businesses_count: 1200 }, { category: 'Electrónica', businesses_count: 85 }]} />
-        <ProofBentoGrid />
         <ConnectedPipeline />
         <Footer />
       </div>
     );
 
     expect(html).toContain('Antes de comprar, conoce a quién');
-    expect(html).toContain('1,200');
     expect(html).not.toContain('animate-tp-fade-up');
   });
 
@@ -164,8 +159,6 @@ describe('SSR & Hydration Determinism', () => {
 
     const filesToCheck = [
       'src/components/home/TrustGraphHero.tsx',
-      'src/components/home/CategoryBar.tsx',
-      'src/components/home/ProofBentoGrid.tsx',
       'src/components/home/ConnectedPipeline.tsx',
       'src/components/passport/PassportReviewsList.tsx',
       'src/app/b/[slug]/page.tsx',

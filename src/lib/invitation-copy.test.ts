@@ -33,7 +33,6 @@ const SURFACES: [string, string][] = [
   ['/resenas-y-reputacion pillars', read('src', 'app', 'resenas-y-reputacion', 'page.tsx')],
   ['trust post (body, FAQ and source claims)', read('content', 'blog', 'demostrar-confiabilidad-negocio-mas-alla-estrellas.md')],
   ['home: connected pipeline', read('src', 'components', 'home', 'ConnectedPipeline.tsx')],
-  ['home: proof grid', read('src', 'components', 'home', 'ProofBentoGrid.tsx')],
   ['merchant dashboard', read('src', 'app', 'merchant', 'page.tsx')],
   ['POST /api/v1/invitations messages', read('src', 'app', 'api', 'v1', 'invitations', 'route.ts')],
   ['llms.txt', read('public', 'llms.txt')],

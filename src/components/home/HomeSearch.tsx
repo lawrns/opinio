@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { ArrowRight, Search, Loader2 } from 'lucide-react';
 import { trackStepStarted } from '@/lib/conversion/client';
+import { BrandLogo } from '@/components/BrandLogo';
 import { StarRating } from '@/components/StarRating';
 
 interface SearchResult {
@@ -13,6 +14,7 @@ interface SearchResult {
   brand_name: string;
   category: string;
   domain: string | null;
+  logo_url?: string | null;
   review_count: number;
   average_rating: number | null;
 }
@@ -65,16 +67,16 @@ export function HomeSearch() {
   return (
     <div
       ref={wrapper}
-      className="relative w-full max-w-[580px]"
+      className="relative w-full max-w-[580px] text-left"
       onBlur={(event) => {
         if (!event.currentTarget.contains(event.relatedTarget as Node)) setOpen(false);
       }}
     >
       <form role="search" onSubmit={submit} data-cta="home_search_submit" className="relative">
-        <label htmlFor={id} className="mb-2.5 block text-sm font-semibold text-op-ink">
+        <label htmlFor={id} className="sr-only">
           ¿Qué comercio quieres conocer?
         </label>
-        <div className="flex min-h-[60px] items-center gap-2 rounded-full border-[1.5px] border-op-strong bg-white py-1.5 pl-5 pr-2 shadow-elevated transition-all focus-within:border-[#00b67a] focus-within:ring-4 focus-within:ring-[#00b67a]/15">
+        <div className="flex min-h-[52px] items-center gap-2 rounded-[var(--op-radius-field)] border border-op-strong bg-op-sheet py-1.5 pl-4 pr-1.5 shadow-flat transition-colors focus-within:border-op-focus-ring focus-within:ring-2 focus-within:ring-op-focus-ring/15">
           <Search aria-hidden="true" className="size-5 shrink-0 text-op-muted" />
           <input
             id={id}
@@ -112,18 +114,18 @@ export function HomeSearch() {
                 setActive((index) => (index <= 0 ? results.length - 1 : index - 1));
               }
             }}
-            className="min-w-0 flex-1 bg-transparent px-2 py-2.5 text-base text-op-ink placeholder:text-op-muted focus:outline-none"
+            className="min-w-0 flex-1 bg-transparent px-1 py-2 text-base text-op-ink placeholder:text-op-muted focus:outline-none"
           />
           <button
             type="submit"
             aria-label="Buscar comercios"
             disabled={!trimmed}
-            className="inline-flex h-12 min-w-12 shrink-0 items-center justify-center gap-2 rounded-full bg-[#008b5d] px-6 text-[15px] font-semibold text-white shadow-2xs transition-all hover:bg-[#006845] disabled:opacity-50"
+            className="op-button h-11 min-w-11 shrink-0 px-5 text-sm disabled:opacity-50"
           >
             {loading ? (
-              <Loader2 aria-hidden="true" className="size-5 animate-spin" />
+              <Loader2 aria-hidden="true" className="size-4 animate-spin" />
             ) : (
-              <Search aria-hidden="true" className="size-5 sm:hidden" />
+              <Search aria-hidden="true" className="size-4 sm:hidden" />
             )}
             <span className="hidden sm:inline">Buscar</span>
           </button>
@@ -138,8 +140,8 @@ export function HomeSearch() {
             : ''}
         </div>
         {expanded && (
-          <div className="absolute left-0 right-0 top-full z-40 mt-2.5 overflow-hidden rounded-2xl border border-op-border bg-white text-left shadow-hero">
-            <ul id={`${id}-results`} role="listbox" aria-label="Sugerencias de comercios" className="max-h-80 overflow-y-auto divide-y divide-op-border">
+          <div className="absolute left-0 right-0 top-full z-40 mt-2 overflow-hidden rounded-[var(--op-radius-card)] border border-op-border bg-op-sheet text-left shadow-elevated">
+            <ul id={`${id}-results`} role="listbox" aria-label="Sugerencias de comercios" className="max-h-80 divide-y divide-op-border overflow-y-auto">
               {results.map((business, index) => (
                 <li
                   key={business.id}
@@ -152,19 +154,27 @@ export function HomeSearch() {
                     setOpen(false);
                     router.push(`/b/${business.slug}`);
                   }}
-                  className={`flex cursor-pointer items-center justify-between gap-3 px-5 py-3.5 transition-colors ${
+                  className={`flex min-h-[56px] cursor-pointer items-center justify-between gap-3 px-4 py-3 transition-colors ${
                     active === index ? 'bg-op-green-soft' : 'hover:bg-op-shaded'
                   }`}
                 >
-                  <div className="min-w-0">
-                    <p className="truncate text-sm font-semibold text-op-ink">{business.brand_name}</p>
-                    <p className="mt-0.5 truncate text-xs text-op-muted">{business.domain || business.category}</p>
+                  <div className="flex min-w-0 items-center gap-3">
+                    <BrandLogo
+                      name={business.brand_name}
+                      src={business.logo_url}
+                      category={business.category}
+                      sizeClass="size-9"
+                    />
+                    <div className="min-w-0">
+                      <p className="truncate text-sm font-semibold text-op-ink">{business.brand_name}</p>
+                      <p className="mt-0.5 truncate text-xs text-op-muted">{business.domain || business.category}</p>
+                    </div>
                   </div>
-                  <div className="flex shrink-0 items-center gap-2.5 text-xs text-op-muted">
+                  <div className="flex shrink-0 items-center gap-2 text-xs text-op-muted">
                     {business.average_rating != null && Number(business.review_count) > 0 && (
                       <span className="inline-flex items-center gap-1.5 font-semibold text-op-ink">
                         <StarRating rating={Number(business.average_rating)} size="sm" />
-                        <span className="font-mono text-xs">{Number(business.average_rating).toFixed(1)}</span>
+                        <span className="tabular-nums text-xs">{Number(business.average_rating).toFixed(1)}</span>
                       </span>
                     )}
                     <ArrowRight aria-hidden="true" className="size-4 text-op-muted" />
@@ -172,9 +182,9 @@ export function HomeSearch() {
                 </li>
               ))}
             </ul>
-            {loading && <p className="p-5 text-sm text-op-muted">Buscando en el directorio…</p>}
+            {loading && <p className="p-4 text-sm text-op-muted">Buscando en el directorio…</p>}
             {!loading && !results.length && (
-              <p className="p-5 text-sm leading-relaxed text-op-secondary">
+              <p className="p-4 text-sm leading-relaxed text-op-secondary">
                 {current?.error
                   ? 'No pudimos cargar las sugerencias. Abre el directorio para volver a intentar.'
                   : 'No encontramos coincidencias. Prueba con el nombre comercial o su sitio web.'}
@@ -184,7 +194,7 @@ export function HomeSearch() {
               <Link
                 href={searchHref}
                 onClick={() => setOpen(false)}
-                className="flex min-h-12 items-center justify-between gap-3 bg-op-shaded px-5 py-3 text-sm font-semibold text-op-green-dark transition-colors hover:bg-op-green-soft"
+                className="flex min-h-11 items-center justify-between gap-3 bg-op-shaded px-4 py-2.5 text-sm font-semibold text-op-green-dark transition-colors hover:bg-op-green-soft"
               >
                 Ver todos los resultados en el directorio <ArrowRight aria-hidden="true" className="size-4 shrink-0" />
               </Link>
@@ -192,19 +202,18 @@ export function HomeSearch() {
           </div>
         )}
       </form>
-      <div className="mt-4 flex flex-wrap items-center gap-2 text-xs text-op-muted">
+      <div className="mt-3 flex flex-wrap items-center justify-center gap-2 text-xs text-op-muted">
         <span className="font-medium text-op-secondary">Prueba con:</span>
         {['Luuna', 'doto', 'Ahal'].map((name) => (
           <Link
             href={`/verificar?q=${encodeURIComponent(name)}`}
             key={name}
-            className="inline-flex min-h-8 items-center gap-1 rounded-full border border-op-border bg-white px-3 py-1 text-xs font-medium text-op-ink shadow-2xs transition-all hover:border-[#00b67a] hover:bg-op-green-soft hover:text-op-green-dark"
+            className="inline-flex min-h-[32px] items-center gap-1 rounded-full border border-op-border bg-op-canvas px-3 py-1 text-xs font-medium text-op-ink transition-colors hover:border-op-strong hover:bg-op-shaded"
           >
             {name}
-            <ArrowRight aria-hidden="true" className="size-3 text-op-muted" />
           </Link>
         ))}
-        <span id={`${id}-hint`} className="ml-1 text-xs text-op-muted">
+        <span id={`${id}-hint`} className="text-xs text-op-muted">
           · También puedes buscar por RFC.
         </span>
       </div>
