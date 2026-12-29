@@ -3,8 +3,10 @@
 import Script from 'next/script';
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { usePathname } from 'next/navigation';
+import { X } from 'lucide-react';
 import { analyticsPageLocation, analyticsReferrer, isPublicAnalyticsPath, stripLandingTracking } from '@/lib/analytics';
 import { bindCtaTracking, clearConversionJourney, flushBufferedConversionEvents, recordConversionLanding, retryPendingWithdrawal } from '@/lib/conversion/client';
+import { OPEN_ANALYTICS_PREFERENCES_EVENT } from './FooterPreferencesButton';
 
 declare global {
   interface Window {
@@ -105,6 +107,12 @@ export function Analytics({ measurementId }: { measurementId: string }) {
     void retryPendingWithdrawal();
   }, []);
 
+  useEffect(() => {
+    const openPreferences = () => setPreferencesOpen(true);
+    window.addEventListener(OPEN_ANALYTICS_PREFERENCES_EVENT, openPreferences);
+    return () => window.removeEventListener(OPEN_ANALYTICS_PREFERENCES_EVENT, openPreferences);
+  }, []);
+
   // CONVERSION-001 CTA intent, consented only. Only an explicit "denied"
   // clears (and withdraws) the journey: hydration renders with the server
   // snapshot "pending" before the stored choice, so clearing on "pending"
@@ -177,25 +185,60 @@ window.gtag('js', new Date());`}
           )}
         </>
       )}
-      {consent === 'pending' || preferencesOpen ? (
-        <aside aria-label="Preferencias de analítica" className="fixed inset-x-3 bottom-3 z-50 mx-auto max-w-3xl rounded-2xl border border-op-border bg-op-sheet p-5 shadow-elevated sm:inset-x-6">
-          <h2 className="text-base font-semibold text-op-ink">Analítica opcional</h2>
-          <p className="mt-2 text-sm leading-relaxed text-op-secondary">
-            Con tu permiso, usamos cookies de Google Analytics para entender las visitas y mejorar Opinio.
-            No enviamos los datos de tus formularios ni las URLs de tus expedientes.
-            Puedes cambiar tu decisión en Preferencias de analítica.
-          </p>
-          <div className="mt-4 flex flex-wrap gap-3">
-            <button type="button" className="op-button" onClick={() => chooseConsent('denied')}>Rechazar analítica</button>
-            <button type="button" className="op-button" onClick={() => chooseConsent('granted')}>Aceptar analítica</button>
-            {preferencesOpen && <button type="button" className="op-link" onClick={() => setPreferencesOpen(false)}>Cerrar</button>}
+      {(consent === 'pending' || preferencesOpen) && (
+        <aside
+          aria-label="Preferencias de analítica"
+          className="fixed inset-x-0 bottom-0 z-50 border-t border-op-border bg-op-sheet shadow-elevated"
+        >
+          <div className="op-container flex flex-col gap-2 py-2.5 sm:flex-row sm:items-center sm:justify-between sm:gap-4 sm:py-3">
+            <div className="flex items-start justify-between gap-2 sm:items-center">
+              <p className="text-xs leading-snug text-op-secondary sm:text-sm">
+                Con tu permiso usamos cookies de Google Analytics para mejorar Opinio.
+                {sessionOnly && (
+                  <span role="status" className="ml-1 text-op-muted">
+                    Tu navegador solo permite guardar esta decisión durante esta visita.
+                  </span>
+                )}
+              </p>
+              {preferencesOpen && (
+                <button
+                  type="button"
+                  aria-label="Cerrar preferencias de analítica"
+                  onClick={() => setPreferencesOpen(false)}
+                  className="-mr-2 -mt-2 flex size-11 shrink-0 items-center justify-center rounded-full text-op-muted transition-colors hover:bg-op-shaded hover:text-op-ink sm:hidden"
+                >
+                  <X aria-hidden="true" className="size-4" />
+                </button>
+              )}
+            </div>
+            <div className="grid shrink-0 grid-cols-2 items-center gap-2 sm:flex sm:gap-2">
+              <button
+                type="button"
+                className="op-button-secondary w-full px-3 text-xs sm:w-auto sm:px-4 sm:text-sm"
+                onClick={() => chooseConsent('denied')}
+              >
+                Rechazar analítica
+              </button>
+              <button
+                type="button"
+                className="op-button-secondary w-full px-3 text-xs sm:w-auto sm:px-4 sm:text-sm"
+                onClick={() => chooseConsent('granted')}
+              >
+                Aceptar analítica
+              </button>
+              {preferencesOpen && (
+                <button
+                  type="button"
+                  aria-label="Cerrar preferencias de analítica"
+                  onClick={() => setPreferencesOpen(false)}
+                  className="hidden size-11 shrink-0 items-center justify-center rounded-full text-op-muted transition-colors hover:bg-op-shaded hover:text-op-ink sm:flex"
+                >
+                  <X aria-hidden="true" className="size-4" />
+                </button>
+              )}
+            </div>
           </div>
         </aside>
-      ) : (
-        <div className="fixed bottom-3 left-3 z-40 max-w-xs rounded-xl border border-op-border bg-op-sheet px-3 shadow-flat">
-          <button type="button" className="op-link text-xs" onClick={() => setPreferencesOpen(true)}>Preferencias de analítica</button>
-          {sessionOnly && <p role="status" className="pb-2 text-xs text-op-muted">Tu navegador solo permite guardar esta decisión durante esta visita.</p>}
-        </div>
       )}
     </>
   );
