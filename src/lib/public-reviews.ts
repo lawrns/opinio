@@ -13,8 +13,6 @@ export const PUBLIC_REVIEW_COLUMNS = [
   'body',
   'author_name',
   'verification_level',
-  'score_weight',
-  'integrity_factor',
   'product_name',
   'status',
   'upvotes',
@@ -28,7 +26,7 @@ export function publicReviewColumnsSql(alias?: string): string {
 }
 
 /** Fields that identify or reach the reviewer, link to their order, or record the origin. */
-const PRIVATE_REVIEW_FIELDS = ['author_masked_contact', 'order_id', 'invitation_id', 'content_origin'] as const;
+const PRIVATE_REVIEW_FIELDS = ['author_masked_contact', 'order_id', 'invitation_id', 'content_origin', 'score_weight', 'integrity_factor'] as const;
 
 type PrivateReviewField = (typeof PRIVATE_REVIEW_FIELDS)[number];
 

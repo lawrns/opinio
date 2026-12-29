@@ -9,7 +9,7 @@ export function Footer() {
           <div className="max-w-sm">
             <Brand inverse />
             <p className="mt-4 text-sm leading-relaxed text-white/75">
-              Consulta la identidad fiscal, la cobertura sobre pedidos registrados y el seguimiento de reclamos de tiendas en México.
+              Consulta los datos registrados, las opiniones publicadas y el seguimiento de casos de tiendas en México.
             </p>
             <div className="mt-5 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/8 px-3.5 py-1.5 text-xs font-medium text-white/85">
               <span className="size-2 rounded-full bg-[#00b67a]" aria-hidden="true" />

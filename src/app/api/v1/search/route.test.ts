@@ -33,7 +33,6 @@ describe('normalizeRfcQuery', () => {
 describe('GET /api/v1/search RFC matching', () => {
   it('returns no_match and no results for a non-existent RFC', async () => {
     const body = await (await get('LUU1234567AB')).json();
-    expect(body.match_state).toBe('no_match');
     expect(body.results).toEqual([]);
     expect(queryMock.mock.calls[0][0]).not.toContain('ILIKE $2 OR b.slug');
   });

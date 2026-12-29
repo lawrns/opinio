@@ -53,9 +53,9 @@ const steps = [
   },
   {
     Icon: Star,
-    number: '02 · CUMPLE',
+    number: '02 · OPINA',
     title: 'Opiniones con evidencia',
-    body: 'Cada opinión indica su tipo de evidencia y la cobertura compara las invitaciones registradas con los pedidos registrados.',
+    body: 'Cada opinión publicada indica su fecha, su autor y el tipo de comprobante que la respalda.',
   },
   {
     Icon: MessageSquare,

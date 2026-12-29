@@ -7,40 +7,9 @@ import {
   ChatsCircle,
   ShieldCheck,
 } from '@phosphor-icons/react/dist/ssr';
-import type { Business } from '@/lib/types';
-import { meetsEvidenceThreshold } from '@/lib/evidence-threshold';
-import { BrandLogo } from '@/components/BrandLogo';
-import { StarRating, ratingSentimentLabel } from '@/components/StarRating';
 import { HomeSearch } from './HomeSearch';
 
-const SAMPLE_PASSPORT = {
-  name: 'Casa Nogal',
-  domain: 'casanogal.mx · Muebles y diseño',
-  category: 'Muebles',
-  score: 86,
-  rating: 4.6,
-  reviewsCount: '1,248 opiniones',
-  rfc: 'CNO210415KA9 · Guadalajara, JAL',
-  coveragePct: '93.9%',
-  ordersLabel: '13,911 invitados de 14,821 pedidos',
-  resuelveTitle: '18 de 19 casos cerrados con confirmación',
-};
-
-function formatInt(value: number): string {
-  return Math.round(value)
-    .toString()
-    .replace(/\B(?=(\d{3})+(?!\d))/g, ',');
-}
-
-export function TrustGraphHero({ business }: { business?: Business }) {
-  const hasScore = Boolean(business && meetsEvidenceThreshold(business.verified_reviews_count));
-  const scoreLabel =
-    business && hasScore
-      ? Number(business.trust_score).toFixed(1).replace(/\.0$/, '')
-      : business
-        ? 'Sin dato'
-        : String(SAMPLE_PASSPORT.score);
-
+export function TrustGraphHero() {
   return (
     <div>
       <section className="relative min-h-[491px] overflow-hidden border-b border-op-border bg-[#fcfbf3]">
@@ -92,7 +61,7 @@ export function TrustGraphHero({ business }: { business?: Business }) {
             <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-op-ink/15 bg-white px-3.5 py-1.5 shadow-2xs">
               <span className="size-2 rounded-full bg-[#00b67a]" aria-hidden="true" />
               <span className="font-mono text-[11px] font-bold uppercase tracking-[0.08em] text-[#1b1a1b]">
-                Directorio de confianza · México
+                Directorio de comercios · México
               </span>
             </div>
 
@@ -102,162 +71,75 @@ export function TrustGraphHero({ business }: { business?: Business }) {
             </h1>
 
             <p className="mb-8 mt-4 max-w-[520px] rounded-xl bg-[#fcfbf3] px-3 py-1.5 -mx-3 text-base font-medium leading-relaxed text-[#1b1a1b]/90 sm:text-[17px]">
-              Lee opiniones de compradores en México, revisa cuántos pedidos registra la tienda y mira si resuelve los reclamos.
+              Lee opiniones publicadas de personas en México y revisa los datos registrados de cada comercio antes de pagar.
             </p>
 
             <HomeSearch />
           </div>
 
-          {/* Right Column: Calm, Focused Pasaporte Opinio Card */}
+          {/* Right Column: What a profile shows */}
           <div className="relative z-10 min-w-0">
             <div className="overflow-hidden rounded-2xl border border-op-border bg-white shadow-elevated">
-              {/* Calm Neutral Header Bar */}
               <div className="flex flex-wrap items-center justify-between gap-2 border-b border-op-border bg-[#fcfbf3] px-5 py-3">
                 <div className="flex items-center gap-2">
                   <ShieldCheck aria-hidden="true" className="size-4 text-op-green-dark" weight="fill" />
                   <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.06em] text-op-ink">
-                    Pasaporte Opinio · MX
+                    Qué encuentras en un perfil
                   </span>
                 </div>
-                <span className="rounded-full border border-op-border bg-white px-2.5 py-0.5 font-mono text-[10px] font-medium text-op-muted">
-                  {business ? 'Perfil del directorio' : 'Ejemplo ilustrativo · Datos ficticios'}
-                </span>
               </div>
 
               <div className="p-5 sm:p-6">
-                {/* Store Identity + Score */}
-                <div className="flex items-start justify-between gap-4">
-                  <div className="flex min-w-0 items-start gap-3.5">
-                    <BrandLogo
-                      name={business ? business.brand_name : SAMPLE_PASSPORT.name}
-                      src={business?.logo_url}
-                      category={business ? business.category : SAMPLE_PASSPORT.category}
-                      priority
-                    />
-                    <div className="min-w-0">
-                      <h2 className="truncate text-xl font-bold tracking-tight text-op-ink">
-                        {business ? business.brand_name : SAMPLE_PASSPORT.name}
-                      </h2>
-                      <p className="mt-0.5 truncate font-mono text-xs text-op-muted">
-                        {business ? business.domain || business.category : SAMPLE_PASSPORT.domain}
-                      </p>
-                      {business ? (
-                        Number(business.review_count) > 0 && business.average_rating != null ? (
-                          <div className="mt-2 flex flex-wrap items-center gap-2">
-                            <StarRating rating={Number(business.average_rating)} size="sm" />
-                            <span className="text-xs font-semibold text-op-ink">
-                              {Number(business.average_rating).toFixed(1)}
-                            </span>
-                            <span className="text-xs text-op-muted">
-                              ({formatInt(Number(business.review_count))} opiniones)
-                            </span>
-                          </div>
-                        ) : null
-                      ) : (
-                        <div className="mt-2 flex flex-wrap items-center gap-2">
-                          <StarRating rating={SAMPLE_PASSPORT.rating} size="sm" />
-                          <span className="text-xs font-semibold text-op-ink">
-                            {ratingSentimentLabel(SAMPLE_PASSPORT.rating)} · {SAMPLE_PASSPORT.rating.toFixed(1)}
-                          </span>
-                          <span className="text-xs text-op-muted">({SAMPLE_PASSPORT.reviewsCount})</span>
-                        </div>
-                      )}
-                    </div>
-                  </div>
-
-                  {/* Calm Score Box */}
-                  <div className="shrink-0 rounded-xl border border-op-border bg-[#fcfbf3] px-3.5 py-2 text-right">
-                    <p className="font-mono text-2xl font-bold leading-none tracking-tight text-op-ink">
-                      {scoreLabel}
-                      {(!business || hasScore) && (
-                        <span className="ml-0.5 text-xs font-normal text-op-muted">/100</span>
-                      )}
-                    </p>
-                    <p className="mt-1 font-mono text-[10px] text-op-muted">Puntaje Opinio</p>
-                  </div>
-                </div>
-
-                {/* Required SEO anchor link & context subtitle */}
-                <p className="mt-5 text-xs text-op-secondary">
-                  <Link
-                    href="/blog"
-                    className="font-semibold text-op-ink underline decoration-[#00b67a] decoration-2 underline-offset-4 hover:text-op-green-dark"
-                  >
-                    Más que una calificación.
-                  </Link>{' '}
-                  Tres datos claros por tienda:
+                <p className="text-xs text-op-secondary">
+                  Cada perfil reúne lo que Opinio tiene registrado del comercio y lo que dicen sus opiniones publicadas.
                 </p>
 
-                {/* 3 Calm, Uniform Pillar Rows */}
-                <div className="mt-3 divide-y divide-op-border rounded-xl border border-op-border bg-[#fcfbf3]/60 px-4">
-                  {/* 01 EXISTE */}
-                  <div className="flex items-center justify-between gap-3 py-3">
-                    <div className="flex min-w-0 items-center gap-3">
-                      <span className="flex size-8 shrink-0 items-center justify-center rounded-lg border border-op-border bg-white text-op-ink">
-                        <Fingerprint aria-hidden="true" className="size-4" />
-                      </span>
-                      <div className="min-w-0">
-                        <p className="text-xs font-semibold text-op-ink">Identidad registrada</p>
-                        <p className="truncate font-mono text-[11px] text-op-muted">
-                          {business ? business.legal_name || 'Datos fiscales y contacto' : SAMPLE_PASSPORT.rfc}
-                        </p>
-                      </div>
-                    </div>
-                    <span className="shrink-0 rounded-full border border-op-border bg-white px-2.5 py-0.5 font-mono text-[10px] font-medium text-op-secondary">
-                      SAT · DENUE
+                <div className="mt-4 divide-y divide-op-border rounded-xl border border-op-border bg-[#fcfbf3]/60 px-4">
+                  <div className="flex items-start gap-3 py-3.5">
+                    <span className="flex size-8 shrink-0 items-center justify-center rounded-lg border border-op-border bg-white text-op-ink">
+                      <Fingerprint aria-hidden="true" className="size-4" />
                     </span>
+                    <div className="min-w-0">
+                      <p className="text-xs font-semibold text-op-ink">Datos registrados</p>
+                      <p className="text-[11px] leading-relaxed text-op-muted">
+                        Razón social, RFC, sitio web, teléfono y zona cuando el comercio los tiene publicados.
+                      </p>
+                    </div>
                   </div>
 
-                  {/* 02 CUMPLE */}
-                  <div className="flex items-center justify-between gap-3 py-3">
-                    <div className="flex min-w-0 items-center gap-3">
-                      <span className="flex size-8 shrink-0 items-center justify-center rounded-lg border border-op-border bg-white text-op-ink">
-                        <Receipt aria-hidden="true" className="size-4" />
-                      </span>
-                      <div className="min-w-0">
-                        <p className="text-xs font-semibold text-op-ink">Cobertura de pedidos</p>
-                        <p className="truncate font-mono text-[11px] text-op-muted">
-                          {business && business.observed_orders_count > 0
-                            ? `${Number(business.coverage_percentage).toFixed(1).replace(/\.0$/, '')}% de pedidos con invitación`
-                            : SAMPLE_PASSPORT.ordersLabel}
-                        </p>
-                      </div>
-                    </div>
-                    <span className="shrink-0 rounded-full border border-op-border bg-white px-2.5 py-0.5 font-mono text-[10px] font-semibold text-op-ink">
-                      {business && business.observed_orders_count > 0
-                        ? `${Number(business.coverage_percentage).toFixed(1).replace(/\.0$/, '')}%`
-                        : SAMPLE_PASSPORT.coveragePct}
+                  <div className="flex items-start gap-3 py-3.5">
+                    <span className="flex size-8 shrink-0 items-center justify-center rounded-lg border border-op-border bg-white text-op-ink">
+                      <Receipt aria-hidden="true" className="size-4" />
                     </span>
+                    <div className="min-w-0">
+                      <p className="text-xs font-semibold text-op-ink">Opiniones publicadas</p>
+                      <p className="text-[11px] leading-relaxed text-op-muted">
+                        Escritas por personas, con fecha, calificación y su nivel de comprobante.
+                      </p>
+                    </div>
                   </div>
 
-                  {/* 03 RESUELVE */}
-                  <div className="flex items-center justify-between gap-3 py-3">
-                    <div className="flex min-w-0 items-center gap-3">
-                      <span className="flex size-8 shrink-0 items-center justify-center rounded-lg border border-op-border bg-white text-op-ink">
-                        <ChatsCircle aria-hidden="true" className="size-4" />
-                      </span>
-                      <div className="min-w-0">
-                        <p className="text-xs font-semibold text-op-ink">Atención a reclamos</p>
-                        <p className="truncate text-[11px] text-op-muted">
-                          {business ? 'Seguimiento público de casos' : SAMPLE_PASSPORT.resuelveTitle}
-                        </p>
-                      </div>
-                    </div>
-                    <span className="shrink-0 rounded-full border border-op-border bg-white px-2.5 py-0.5 font-mono text-[10px] font-medium text-op-secondary">
-                      Confirmado
+                  <div className="flex items-start gap-3 py-3.5">
+                    <span className="flex size-8 shrink-0 items-center justify-center rounded-lg border border-op-border bg-white text-op-ink">
+                      <ChatsCircle aria-hidden="true" className="size-4" />
                     </span>
+                    <div className="min-w-0">
+                      <p className="text-xs font-semibold text-op-ink">Respuestas y casos</p>
+                      <p className="text-[11px] leading-relaxed text-op-muted">
+                        Lo que respondió el comercio y el seguimiento público de cada caso.
+                      </p>
+                    </div>
                   </div>
                 </div>
 
-                {/* Calm Card Footer */}
                 <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-op-border pt-4">
-                  <span className="text-xs text-op-muted">Cada perfil muestra sus fuentes</span>
+                  <span className="text-xs text-op-muted">Cada perfil indica la fuente de sus datos</span>
                   <Link
-                    href={business ? `/b/${business.slug}` : '/verificar'}
+                    href="/directorio"
                     data-cta="home_explore_directory"
                     className="inline-flex min-h-10 items-center gap-2 rounded-full bg-[#1b1a1b] px-4.5 py-2 text-xs font-semibold text-white transition-colors hover:bg-op-green-dark"
                   >
-                    <span>{business ? 'Consultar este pasaporte' : 'Explorar el directorio'}</span>
+                    <span>Explorar el directorio</span>
                     <ArrowUpRight aria-hidden="true" className="size-3.5" />
                   </Link>
                 </div>

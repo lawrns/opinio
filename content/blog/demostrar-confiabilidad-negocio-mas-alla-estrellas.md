@@ -18,8 +18,8 @@ sources:
 - claim: El perfil reúne identidad registrada, opiniones con tipo de evidencia y casos con seguimiento; los datos
     pueden incluir RFC, CLEE, dominio y WhatsApp con fuente cuando existe.
   url: https://opinio.mx/resenas-y-reputacion
-- claim: Opinio distingue dato público y verificado; cada perfil muestra información disponible. Cobertura es invitaciones
-    sobre pedidos registrados, no satisfacción. Puntaje de 0 a 100, no promedio de estrellas.
+- claim: Opinio distingue dato público y verificado; cada perfil muestra la información disponible y cada opinión
+    indica su tipo de evidencia.
   url: https://opinio.mx/
 - claim: Una solución propuesta por el comercio se distingue de una resolución confirmada por quien compró; ninguna
     queja se marca resuelta sin confirmación expresa del comprador.
@@ -35,14 +35,14 @@ editorial_scope: Los pasos, preguntas de evaluación y guiones identificados com
 duplicate_check: Leídos /blog y el post de invitaciones por WhatsApp. Este artículo explica evidencia de confianza
   y lectura del perfil; enlaza al procedimiento de invitación sin repetirlo.
 omitted_claims:
-- Certificación oficial, afiliación a autoridades, identidad verificada universal, cifras ilustrativas de cobertura
+- Certificación oficial, afiliación a autoridades, identidad verificada universal, cifras ilustrativas de satisfacción
   o compras como resultados reales; incremento de ventas, rankings o confianza garantizados; monitoreo de otras
   plataformas.
 ---
 
 # ¿Cómo demuestro que mi negocio es confiable además de mostrar estrellas?
 
-Muestra **quién está detrás del negocio, qué evidencia acompaña las opiniones y cómo atiendes los problemas**. [Opinio](https://opinio.mx/) organiza esa información en tres pilares: Existe, Cumple y Resuelve. La utilidad del perfil está en que una persona pueda revisar los datos disponibles y su alcance antes de decidir, sin depender únicamente de una calificación.
+Muestra **quién está detrás del negocio, qué evidencia acompaña las opiniones y cómo atiendes los problemas**. [Opinio](https://opinio.mx/) organiza esa información en tres pilares: Existe, Opina y Resuelve. La utilidad del perfil está en que una persona pueda revisar los datos disponibles y su alcance antes de decidir, sin depender únicamente de una calificación.
 
 Para preparar tu perfil, reúne información que puedas respaldar. Esta guía propone una revisión práctica de identidad, experiencias y atención al cliente; no requiere inventar testimonios ni presentar una cifra como garantía.
 
@@ -62,13 +62,11 @@ Como ejercicio de revisión, abre tu perfil como si fueras un cliente nuevo y pr
 
 Para aumentar las experiencias documentadas, puedes consultar la [guía de invitaciones por WhatsApp](https://opinio.mx/blog/como-pedir-resenas-por-whatsapp-mexico). Ese artículo explica la invitación; aquí el objetivo es presentar el contexto de las opiniones que ya aparecen.
 
-## 3. Explica qué significa la cobertura
+## 3. Explica qué hay detrás de cada opinión
 
-Cuando hay pedidos conectados, la cobertura de Opinio compara las invitaciones registradas con los pedidos registrados. La propia plataforma aclara que **cobertura no significa satisfacción**.
+Cada opinión publicada en tu perfil indica su fecha, su autor y el tipo de comprobante que la respalda: pago confirmado, pedido conectado, comprobante revisado o sin comprobante verificado. Explicar esa etiqueta ayuda a que el lector entienda qué peso tiene cada opinión.
 
-Al explicar ese indicador, conserva el denominador: se refiere a los pedidos registrados en ese contexto. No lo conviertas en una afirmación sobre todas las ventas del negocio ni en un porcentaje de clientes satisfechos.
-
-El puntaje Opinio, por su parte, va de 0 a 100 y no es un promedio de estrellas. Evita traducir un indicador en otro o usarlo como una promesa de cómo saldrá la siguiente compra.
+Evita presentar el promedio de estrellas como una promesa de cómo saldrá la siguiente compra. Lo que el perfil muestra es el promedio de las opiniones publicadas y las opiniones mismas, con su contexto.
 
 ## 4. Deja que se vea cómo respondes
 
@@ -102,13 +100,13 @@ Para revisar estas piezas en el producto, consulta [reseñas y reputación para 
 
 No. Opinio se presenta como una plataforma independiente, no como autoridad ni como afiliada a PROFECO, SAT o INEGI.
 
-### ¿Cobertura alta significa clientes satisfechos?
+### ¿Un promedio alto de estrellas lo dice todo?
 
-No. La cobertura mide invitaciones sobre pedidos registrados; no mide satisfacción.
+No. El promedio resume las opiniones publicadas, pero conviene leer también la fecha de cada opinión, el tipo de comprobante que la respalda y las respuestas del comercio.
 
-### ¿Qué significa el puntaje de 0 a 100?
+### ¿Qué muestra el perfil además de las estrellas?
 
-Opinio indica que su puntaje utiliza esa escala y que no es un promedio de estrellas. Consulta la información y el alcance que aparecen en el perfil.
+Los datos registrados del negocio con su fuente, las opiniones con su tipo de evidencia y el seguimiento de los casos de atención.
 
 ### ¿Una solución propuesta ya cuenta como caso resuelto?
 

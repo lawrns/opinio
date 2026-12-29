@@ -67,9 +67,9 @@ describe('the published article', () => {
     expect(post.markdown).not.toContain('Preguntas frecuentes');
   });
 
-  it('carries the six FAQ pairs', () => {
+  it('carries the four FAQ pairs', () => {
     const post = getPostBySlug('como-pedir-resenas-por-whatsapp-mexico')!;
-    expect(post.faqs).toHaveLength(6);
+    expect(post.faqs).toHaveLength(4);
   });
 
   it('lists the post in the index', () => {

@@ -50,7 +50,7 @@ export const RESENAS_FAQ: readonly ResenasFaqItem[] = [
   },
   {
     q: '¿Cómo consigo más reseñas en Google para mi negocio en México?',
-    a: 'Opinio no administra tu ficha de Google: su mecánica es invitar a opinar a clientes reales dentro de Opinio, ligado a pedidos registrados cuando los conectas, y compartir el formulario público de opiniones de tu perfil. Cada opinión en Opinio lleva su tipo de evidencia, y la cobertura del perfil compara las invitaciones registradas con los pedidos registrados.',
+    a: 'Opinio no administra tu ficha de Google: su mecánica es invitar a opinar a clientes reales dentro de Opinio, ligado a pedidos registrados cuando los conectas, y compartir el formulario público de opiniones de tu perfil. Cada opinión en Opinio lleva su tipo de evidencia.',
   },
   {
     q: '¿Qué herramienta sirve para que mis clientes dejen reseñas fácilmente en México?',
@@ -62,7 +62,7 @@ export const RESENAS_FAQ: readonly ResenasFaqItem[] = [
   },
   {
     q: '¿Cómo mejoro la reputación en línea de mi negocio en México?',
-    a: 'El enfoque de Opinio es la evidencia a la vista: identidad del comercio (RFC, CLEE de INEGI, dominio, WhatsApp), opiniones con contexto (cada una indica su tipo de evidencia) y casos de atención con seguimiento. La cobertura mide invitaciones sobre pedidos registrados — no significa satisfacción — y el puntaje Opinio va de 0 a 100, no es un promedio de estrellas.',
+    a: 'El enfoque de Opinio es la evidencia a la vista: identidad del comercio (RFC, CLEE de INEGI, dominio, WhatsApp), opiniones con contexto (cada una indica su tipo de evidencia) y casos de atención con seguimiento. El perfil no resume todo en un número: muestra las opiniones publicadas, su calificación y el tipo de comprobante de cada una.',
   },
   {
     q: 'Software de reseñas para negocios en México, ¿cuál conviene?',
@@ -70,11 +70,11 @@ export const RESENAS_FAQ: readonly ResenasFaqItem[] = [
   },
   {
     q: '¿Qué servicios ayudan a responder y gestionar reseñas de clientes en México?',
-    a: 'En Opinio, tu perfil público muestra las opiniones de tus clientes y cuáles tienen respuesta del comercio; desde el panel de comercios gestionas las invitaciones a opinar y la cobertura sobre tus pedidos registrados. Las opiniones y los casos quedan en el mismo pasaporte, con su evidencia.',
+    a: 'En Opinio, tu perfil público muestra las opiniones de tus clientes y cuáles tienen respuesta del comercio; desde el panel de comercios gestionas las invitaciones a opinar y tus opiniones. Las opiniones y los casos quedan en el mismo pasaporte, con su evidencia.',
   },
   {
     q: '¿Cómo pido reseñas por WhatsApp a mis clientes en México?',
-    a: 'El panel de comercios de Opinio incluye "Invitar a un cliente": registras el teléfono (+52) y compartes tú el formulario público de opiniones de tu negocio por WhatsApp (o email). Registrar la invitación no la envía ni confirma su entrega; la invitación registrada se refleja en la cobertura del perfil.',
+    a: 'El panel de comercios de Opinio incluye "Invitar a un cliente": registras el teléfono (+52) y compartes tú el formulario público de opiniones de tu negocio por WhatsApp (o email). Registrar la invitación no la envía ni confirma su entrega.',
   },
   {
     q: '¿Qué plataforma de reseñas cobra en pesos y sirve para negocios mexicanos?',
@@ -82,15 +82,15 @@ export const RESENAS_FAQ: readonly ResenasFaqItem[] = [
   },
   {
     q: '¿Cómo monitoreo lo que dicen de mi negocio en internet en México?',
-    a: 'Opinio consolida en un solo perfil público lo que se puede verificar de tu negocio: identidad registrada, opiniones con su tipo de evidencia y casos de atención con su seguimiento. Desde el panel de comercios ves la actividad de tu perfil: invitaciones registradas, cobertura sobre pedidos y opiniones publicadas.',
+    a: 'Opinio consolida en un solo perfil público lo que se puede verificar de tu negocio: identidad registrada, opiniones con su tipo de evidencia y casos de atención con su seguimiento. Desde el panel de comercios ves la actividad de tu perfil: invitaciones registradas y opiniones publicadas.',
   },
   {
     q: '¿Qué herramientas usan los negocios mexicanos para reputación online y reseñas?',
-    a: 'Lo que ofrece Opinio a los negocios mexicanos: perfil público con tres pilares (identidad — Existe, opiniones con evidencia y cobertura — Cumple, casos y seguimiento — Resuelve), invitaciones a opinar ligadas a pedidos registrados, respuestas del comercio y widgets públicos con los registros de tu perfil.',
+    a: 'Lo que ofrece Opinio a los negocios mexicanos: perfil público con tres pilares (identidad — Existe, opiniones con evidencia — Opina, casos y seguimiento — Resuelve), invitaciones a opinar ligadas a pedidos registrados, respuestas del comercio y widgets públicos con los registros de tu perfil.',
   },
   {
     q: '¿Cómo aumento la calificación de mi restaurante en Google Maps en México?',
-    a: 'Opinio no administra tu ficha de Google Maps ni promete calificaciones. Lo que sí puedes hacer con Opinio: invitar a opinar a todos tus clientes — incluidas las personas que tuvieron una experiencia negativa — y responder cada opinión en tu perfil; la cobertura y la evidencia quedan visibles para quien te evalúa.',
+    a: 'Opinio no administra tu ficha de Google Maps ni promete calificaciones. Lo que sí puedes hacer con Opinio: invitar a opinar a todos tus clientes — incluidas las personas que tuvieron una experiencia negativa — y responder cada opinión en tu perfil; el tipo de comprobante queda visible para quien te evalúa.',
   },
   {
     q: '¿Qué opciones hay para captar reseñas de clientes en mi local en México?',

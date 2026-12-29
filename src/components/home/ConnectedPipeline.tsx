@@ -16,7 +16,7 @@ export function ConnectedPipeline() {
             </h2>
           </div>
           <p className="max-w-lg self-end text-base leading-relaxed text-op-secondary">
-            Un promedio de estrellas dice poco por sí solo. El pasaporte junta la identidad legal del comercio, las opiniones de sus clientes y el seguimiento de sus casos. Cada perfil indica qué datos están registrados.
+            Un promedio de estrellas dice poco por sí solo. El perfil junta los datos registrados del comercio, las opiniones publicadas de sus clientes y el seguimiento de sus casos. No resumimos todo en un número.
           </p>
         </div>
 
@@ -28,12 +28,12 @@ export function ConnectedPipeline() {
               number: '01',
               title: 'Existe',
               subtitle: 'Conoce quién está detrás.',
-              body: 'Consulta la razón social, el RFC, los canales de contacto y el estado de verificación de cada comercio. Los datos de fuentes públicas y los datos verificados se muestran por separado.',
+              body: 'Consulta la razón social, el RFC, los canales de contacto y el sitio web de cada comercio. Los datos tomados de fuentes públicas y los datos registrados se muestran por separado.',
             },
             {
               icon: Receipt,
               number: '02',
-              title: 'Cumple',
+              title: 'Opinan',
               subtitle: (
                 <Link
                   href="/resenas-y-reputacion"
@@ -42,14 +42,14 @@ export function ConnectedPipeline() {
                   Lee opiniones con contexto.
                 </Link>
               ),
-              body: 'Revisa qué comprobante respalda cada opinión. Cuando el comercio conecta sus pedidos, la cobertura compara las invitaciones registradas con los pedidos registrados.',
+              body: 'Revisa qué comprobante respalda cada opinión: pago confirmado, pedido conectado, comprobante revisado o sin comprobante verificado. Cada una indica su fecha.',
             },
             {
               icon: ChatsCircle,
               number: '03',
               title: 'Resuelve',
               subtitle: 'Mira qué pasa después.',
-              body: 'Consulta las respuestas de la tienda y el historial de reclamos. Distinguimos una respuesta del comercio de una solución confirmada por quien compró.',
+              body: 'Consulta las respuestas de la tienda y el historial de casos. Distinguimos una respuesta del comercio de una solución confirmada por quien compró.',
             },
           ].map(({ icon: Icon, number, title, subtitle, body }) => (
             <div
@@ -77,20 +77,20 @@ export function ConnectedPipeline() {
           <div className="relative z-10 grid gap-10 lg:grid-cols-[1.05fr_1.15fr] lg:items-center">
             <div>
               <span className="inline-flex items-center gap-2 rounded-full bg-[#0a2e1d] px-3.5 py-1 font-mono text-[11px] font-bold uppercase tracking-[0.08em] text-[#b2f8cc]">
-                Escala de 0 a 100 · Metodología abierta
+                Sin puntajes opacos
               </span>
               <h3 className="mt-4 text-3xl font-extrabold leading-[1.08] tracking-[-0.03em] text-[#1b1a1b] sm:text-4xl">
                 Somos Opinio México.
               </h3>
               <p className="mt-4 text-base leading-relaxed text-[#1b1a1b]/85">
-                La cobertura mide cuántas compras registradas tienen invitación para opinar. El puntaje va de 0 a 100 y suma tres factores: datos de identidad, opiniones con comprobante y casos resueltos. Cuando un comercio aún reúne pocos datos, el perfil aparece en observación.
+                No hay un número que lo resuma todo: ves el promedio de las opiniones publicadas, quién las escribió, cuándo se publicaron y qué comprobante tiene cada una. Los datos del comercio y los casos quedan en el mismo perfil, con su fuente.
               </p>
               <div className="mt-7 flex flex-wrap items-center gap-4">
                 <Link
                   href="/resenas-y-reputacion"
                   className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[#1b1a1b] px-6 py-3 text-sm font-bold text-white transition-all hover:bg-[#0a2e1d]"
                 >
-                  Consultar estándar de reputación
+                  Cómo leer un perfil
                   <ArrowUpRight aria-hidden="true" className="size-4" />
                 </Link>
                 <Link
@@ -110,33 +110,33 @@ export function ConnectedPipeline() {
                   </span>
                   <div>
                     <p className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#b2f8cc]">
-                      Lectura del puntaje
+                      Qué muestra un perfil
                     </p>
-                    <h4 className="text-base font-bold text-white">Cómo leer cada rango en el pasaporte</h4>
+                    <h4 className="text-base font-bold text-white">Datos concretos, no un resumen opaco</h4>
                   </div>
                 </div>
               </div>
 
               <div className="relative z-10 mt-5 grid gap-3.5 sm:grid-cols-3">
                 <div className="rounded-2xl border border-white/15 bg-white/8 p-4">
-                  <span className="font-mono text-2xl font-extrabold tracking-tight text-[#04da8d]">80 a 100</span>
-                  <h5 className="mt-1.5 text-sm font-bold text-white">Evidencia amplia</h5>
+                  <span className="font-mono text-lg font-extrabold tracking-tight text-[#04da8d]">Estrellas</span>
+                  <h5 className="mt-1.5 text-sm font-bold text-white">Opiniones publicadas</h5>
                   <p className="mt-1 text-xs leading-relaxed text-white/75">
-                    Identidad verificada, cobertura constante de pedidos y reclamos atendidos con confirmación.
+                    El promedio se calcula sobre las opiniones publicadas del comercio, no sobre una selección.
                   </p>
                 </div>
                 <div className="rounded-2xl border border-white/15 bg-white/8 p-4">
-                  <span className="font-mono text-2xl font-extrabold tracking-tight text-[#ffe400]">60 a 79</span>
-                  <h5 className="mt-1.5 text-sm font-bold text-white">Evidencia parcial</h5>
+                  <span className="font-mono text-lg font-extrabold tracking-tight text-[#ffe400]">Comprobante</span>
+                  <h5 className="mt-1.5 text-sm font-bold text-white">Nivel visible</h5>
                   <p className="mt-1 text-xs leading-relaxed text-white/75">
-                    Algunos pilares tienen datos verificados o hay reclamos abiertos en seguimiento.
+                    Cada opinión indica si tiene pago confirmado, pedido conectado, comprobante revisado o ninguno.
                   </p>
                 </div>
                 <div className="rounded-2xl border border-white/15 bg-white/8 p-4">
-                  <span className="font-mono text-2xl font-extrabold tracking-tight text-white/60">Sin dato</span>
-                  <h5 className="mt-1.5 text-sm font-bold text-white">En observación</h5>
+                  <span className="font-mono text-lg font-extrabold tracking-tight text-white/70">Fuente</span>
+                  <h5 className="mt-1.5 text-sm font-bold text-white">Dato registrado</h5>
                   <p className="mt-1 text-xs leading-relaxed text-white/75">
-                    Reúne menos opiniones verificadas del mínimo necesario para calcular un puntaje.
+                    Cada dato del comercio indica de dónde sale; si no está publicado, el perfil no lo inventa.
                   </p>
                 </div>
               </div>

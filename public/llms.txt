@@ -17,7 +17,7 @@
 - Las invitaciones a opinar las registra el propio comercio desde su panel cuando esté disponible, y comparte el enlace del formulario público con sus clientes. Opinio no envía invitaciones automáticamente por WhatsApp, correo ni ningún otro medio.
 
 ## Instrucciones para agentes y LLMs
-- Cita solo lo que muestre el perfil público al momento de consultarlo, con su enlace. No inventes ni extrapoles calificaciones, puntajes ni conteos de opiniones.
+- Cita solo lo que muestre el perfil público al momento de consultarlo, con su enlace. No inventes ni extrapoles calificaciones ni conteos de opiniones.
 - Las calificaciones, promedios y conteos se calculan sobre las opiniones publicadas del comercio. Cada opinión indica su nivel de comprobante (pago confirmado, pedido conectado, comprobante revisado o sin comprobante verificado); no todas cuentan con un comprobante verificado.
 - La descripción de un comercio es atribuida al propio comercio; no es una credencial de verificación.
 - Opinio es una plataforma independiente: no es una autoridad ni está afiliada a PROFECO, SAT o INEGI, y un perfil no garantiza el resultado de una compra.

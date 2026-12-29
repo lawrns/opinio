@@ -12,7 +12,6 @@ export interface ReviewItem {
   author_name: string;
   author_review_count?: number | null;
   verification_level: string;
-  score_weight: number | string;
   product_name: string | null;
   created_at: string;
   responder_name?: string | null;
@@ -126,7 +125,7 @@ export function PassportReviewsList({ reviews, brandName }: { reviews: ReviewIte
         <p className="mt-2 text-xs leading-relaxed text-[var(--op-ink-muted)]">
           {reviews.length === 0
             ? 'Cuando se publiquen opiniones, aquí verás su promedio y su distribución.'
-            : 'Promedio de las opiniones publicadas. El puntaje Opinio de 0 a 100 también considera evidencia y resolución.'}
+            : 'Promedio de las opiniones publicadas. Cada opinión indica su fecha y el comprobante que la respalda.'}
         </p>
         <fieldset className="mt-6 border-t border-[var(--op-border-hairline)] pt-5">
           <legend className="sr-only">Filtrar por número de estrellas</legend>

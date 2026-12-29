@@ -67,7 +67,7 @@ export function MerchantSidebar({ currentBusiness, allBusinesses, pendingCasesCo
         })}
       </nav>
       <div className="hidden border-t border-op-border p-4 lg:block">
-        <p className="mb-3 text-xs leading-relaxed text-op-muted">{currentBusiness.observed_orders_count.toLocaleString('es-MX')} pedidos registrados · {currentBusiness.coverage_percentage}% de cobertura</p>
+        <p className="mb-3 text-xs leading-relaxed text-op-muted">Gestiona las opiniones y el perfil público de tu comercio.</p>
         <Link href={`/b/${currentBusiness.slug}`} target="_blank" rel="noopener noreferrer" className="flex min-h-11 items-center justify-center gap-2 rounded-xl border border-op-border text-sm font-semibold text-op-green-dark hover:bg-op-green-soft">
           Ver perfil público <ExternalLink className="h-4 w-4" aria-hidden="true" /><span className="sr-only">(nueva pestaña)</span>
         </Link>

@@ -4,7 +4,6 @@ import { WidgetWithBusiness } from '@/lib/merchant-data';
 import { Review } from '@/lib/types';
 import type { PublicReview } from '@/lib/public-reviews';
 import { cn } from '@/lib/utils';
-import { meetsEvidenceThreshold } from '@/lib/evidence-threshold';
 
 export function MerchantWidgetSurface({
   business,
@@ -25,7 +24,7 @@ export function MerchantWidgetSurface({
     const rating = typeof business.calculated_rating === 'number' && Number.isFinite(business.calculated_rating)
       ? business.calculated_rating
       : null;
-    const verifiedCount = Number(business.verified_reviews_count ?? 0);
+    const reviewCount = Number(business.review_count ?? 0);
     const sentiment = rating == null ? null : rating >= 4.5 ? 'Excelente' : rating >= 4.0 ? 'Muy bueno' : 'Bueno';
     const ariaLabel = rating == null
       ? `Perfil de ${business.brand_name} en Opinio México: Sin calificación de clientes`
@@ -81,13 +80,13 @@ export function MerchantWidgetSurface({
             </span>
           )}
 
-          {verifiedCount > 0 && (
+          {reviewCount > 0 && (
             <>
               <span className={cn('opacity-30 font-light', isDark ? 'text-slate-400' : 'text-slate-500')} aria-hidden="true">
                 |
               </span>
               <span className={cn('text-[11px] sm:text-xs', isDark ? 'text-slate-300' : isTransparent ? 'opacity-80' : 'text-slate-600')}>
-                {verifiedCount}+ reseñas verificadas
+                {reviewCount} {reviewCount === 1 ? 'opinión' : 'opiniones'}
               </span>
             </>
           )}
@@ -125,16 +124,18 @@ export function MerchantWidgetSurface({
             </div>
           </div>
           <div className={cn('shrink-0 text-right', accent)}>
-            {meetsEvidenceThreshold(business.verified_reviews_count) ? (
+            {typeof business.calculated_rating === 'number' && Number.isFinite(business.calculated_rating) ? (
               <>
                 <p className="font-data text-lg font-bold">
-                  {business.trust_score}
-                  <span className="text-xs font-normal">/100</span>
+                  {business.calculated_rating.toFixed(1)}
+                  <span className="text-xs font-normal">/5</span>
                 </p>
-                <p className={cn('text-xs', secondary)}>Índice de confianza</p>
+                <p className={cn('text-xs', secondary)}>
+                  {Number(business.review_count ?? 0)} {Number(business.review_count ?? 0) === 1 ? 'opinión' : 'opiniones'}
+                </p>
               </>
             ) : (
-              <p className={cn('text-xs', secondary)}>Sin evidencia suficiente</p>
+              <p className={cn('text-xs', secondary)}>Sin opiniones todavía</p>
             )}
           </div>
         </div>
@@ -145,18 +146,6 @@ export function MerchantWidgetSurface({
               dark ? 'border-op-secondary' : 'border-op-border'
             )}
           >
-            <div>
-              <dt className={secondary}>Cobertura de invitaciones</dt>
-              <dd className="mt-1 font-data text-sm font-semibold">
-                {business.observed_orders_count > 0 ? `${business.coverage_percentage}%` : 'Sin pedidos'}
-              </dd>
-            </div>
-            <div>
-              <dt className={secondary}>Casos resueltos</dt>
-              <dd className="mt-1 font-data text-sm font-semibold">
-                {Number(business.issues_per_thousand) > 0 ? `${business.resolution_rate}%` : 'Sin casos medidos'}
-              </dd>
-            </div>
             <div className="col-span-2">
               <dt className={secondary}>RFC registrado</dt>
               <dd className="mt-1 break-words font-data">{business.rfc || 'Sin registro disponible'}</dd>

@@ -40,7 +40,7 @@ export function MerchantHeader({ currentBusiness, pendingCases = [] }: MerchantH
     <header className="sticky top-0 z-20 flex min-h-16 items-center justify-between gap-3 border-b border-op-border bg-op-sheet/95 px-4 py-2 backdrop-blur-md md:px-8">
       <div className="min-w-0">
         <p className="truncate text-sm font-semibold text-op-ink">{currentBusiness.brand_name}</p>
-        <p className="text-xs text-op-muted">Índice de confianza <strong className="font-data text-op-green-dark">{currentBusiness.trust_score}/100</strong></p>
+        <p className="text-xs text-op-muted">Panel del comercio</p>
       </div>
       <div className="flex shrink-0 items-center gap-2">
         <Link href={`/merchant/requests?${query}`} className="inline-flex min-h-11 items-center gap-1.5 rounded-xl bg-op-green px-3 text-sm font-semibold text-white hover:bg-op-green-dark">

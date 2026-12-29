@@ -20,17 +20,12 @@ interface BusinessItem {
   operating_area: string | null;
   claimed: boolean;
   verified_level: string;
-  trust_score: number | string | null;
-  coverage_percentage: number | string | null;
-  observed_orders_count: number;
-  effective_reviews_count: number;
-  verified_reviews_count?: number;
   review_count: number;
   average_rating: number | string | null;
 }
 
-type SortOrder = 'score' | 'rating' | 'reviews';
-interface DirectoryFilters { query: string; category: string; rating: number; connected: boolean; sort: SortOrder }
+type SortOrder = 'rating' | 'reviews';
+interface DirectoryFilters { query: string; category: string; rating: number; sort: SortOrder }
 const CATEGORIES = [
   'Todos',
   'Restaurantes & Delivery',
@@ -60,15 +55,14 @@ function VerificarContent() {
   const selectedCategory = searchParams.get('categoria') || searchParams.get('cat') || 'Todos';
   const ratingParam = Number(searchParams.get('rating') || 0);
   const minimumRating = Number.isFinite(ratingParam) && ratingParam >= 0 && ratingParam <= 5 ? ratingParam : 0;
-  const connectedOnly = searchParams.get('connected') === '1';
   const sortParam = searchParams.get('sort');
-  const sortOrder: SortOrder = sortParam === 'rating' || sortParam === 'reviews' ? sortParam : 'score';
+  const sortOrder: SortOrder = sortParam === 'rating' || sortParam === 'reviews' ? sortParam : 'reviews';
   const [loading, setLoading] = useState(true);
   const [businesses, setBusinesses] = useState<BusinessItem[]>([]);
   const [totalResults, setTotalResults] = useState(0);
   const [error, setError] = useState(false);
   const [attempt, setAttempt] = useState(0);
-  const hasFilters = !!searchTerm || selectedCategory !== 'Todos' || minimumRating > 0 || connectedOnly || sortOrder !== 'score';
+  const hasFilters = !!searchTerm || selectedCategory !== 'Todos' || minimumRating > 0 || sortOrder !== 'reviews';
 
   useEffect(() => {
     const controller = new AbortController();
@@ -79,7 +73,6 @@ function VerificarContent() {
       if (searchTerm.trim()) params.set('q', searchTerm.trim());
       if (selectedCategory !== 'Todos') params.set('category', selectedCategory);
       if (minimumRating > 0) params.set('rating', String(minimumRating));
-      if (connectedOnly) params.set('connected', '1');
       params.set('sort', sortOrder);
       try {
         const response = await fetch(`/api/v1/search?${params}`, { signal: controller.signal });
@@ -97,16 +90,15 @@ function VerificarContent() {
       }
     }, 250);
     return () => { clearTimeout(timer); controller.abort(); };
-  }, [searchTerm, selectedCategory, minimumRating, connectedOnly, sortOrder, attempt]);
+  }, [searchTerm, selectedCategory, minimumRating, sortOrder, attempt]);
 
   function updateFilters(changes: Partial<DirectoryFilters>) {
-    const next = { query: searchTerm, category: selectedCategory, rating: minimumRating, connected: connectedOnly, sort: sortOrder, ...changes };
+    const next = { query: searchTerm, category: selectedCategory, rating: minimumRating, sort: sortOrder, ...changes };
     const params = new URLSearchParams();
     if (next.query) params.set('q', next.query);
     if (next.category !== 'Todos') params.set('categoria', next.category);
     if (next.rating > 0) params.set('rating', String(next.rating));
-    if (next.connected) params.set('connected', '1');
-    if (next.sort !== 'score') params.set('sort', next.sort);
+    if (next.sort !== 'reviews') params.set('sort', next.sort);
     if (writeReview) params.set('accion', 'opinar');
     const nextUrl = `/verificar${params.size ? `?${params}` : ''}`;
     if (nextUrl === `${window.location.pathname}${window.location.search}`) return;
@@ -114,7 +106,7 @@ function VerificarContent() {
     window.history.replaceState(null, '', nextUrl);
   }
 
-  const clearFilters = () => updateFilters({ query: '', category: 'Todos', rating: 0, connected: false, sort: 'score' });
+  const clearFilters = () => updateFilters({ query: '', category: 'Todos', rating: 0, sort: 'reviews' });
   const selectClass = 'min-h-12 w-full rounded-xl border border-op-strong bg-white px-3 text-base text-op-ink transition-colors focus:border-[#00b67a]';
   const resultSummary = businesses.length < totalResults
     ? `Mostrando ${formatInt(businesses.length)} de ${formatInt(totalResults)} negocios encontrados`
@@ -208,10 +200,10 @@ function VerificarContent() {
             </button>
           ))}
         </div>
-        <div className="mt-5 grid items-end gap-4 border-t border-op-border pt-5 md:grid-cols-3">
+        <div className="mt-5 grid items-end gap-4 border-t border-op-border pt-5 md:grid-cols-2">
           <div>
             <label htmlFor="business-rating" className="mb-2 block text-sm font-semibold text-op-ink">
-              Calificación de clientes
+              Calificación
             </label>
             <select
               id="business-rating"
@@ -238,26 +230,10 @@ function VerificarContent() {
               onChange={(event) => updateFilters({ sort: event.target.value as SortOrder })}
               className={selectClass}
             >
-              <option value="score">Mayor puntaje Opinio</option>
-              <option value="rating">Mejor calificación de clientes</option>
               <option value="reviews">Más opiniones publicadas</option>
+              <option value="rating">Mejor calificación</option>
             </select>
           </div>
-          <label
-            className={`flex min-h-12 cursor-pointer items-center gap-3 rounded-xl border px-4 py-3 text-sm font-medium transition-colors ${
-              connectedOnly
-                ? 'border-op-green-border bg-op-green-soft text-op-green-dark'
-                : 'border-op-border bg-white text-op-secondary hover:bg-op-canvas'
-            }`}
-          >
-            <input
-              type="checkbox"
-              checked={connectedOnly}
-              onChange={(event) => updateFilters({ connected: event.target.checked })}
-              className="size-4 shrink-0 accent-[#00b67a]"
-            />
-            <span>Con pedidos registrados</span>
-          </label>
         </div>
       </section>
 
@@ -393,7 +369,7 @@ function VerificarContent() {
         )}
       </section>
       <p className="mt-8 max-w-3xl text-xs leading-relaxed text-op-muted">
-        Las estrellas muestran el promedio de las opiniones publicadas. El puntaje Opinio sobre 100 es un indicador independiente que suma los datos registrados del negocio. Revisa las fuentes de cada perfil antes de comprar.
+        Las estrellas muestran el promedio de las opiniones publicadas del comercio. Cada opinión indica su fecha y su nivel de comprobante. Revisa las fuentes de cada perfil antes de comprar.
       </p>
       </div>
     </div>

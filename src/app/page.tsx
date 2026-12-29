@@ -37,7 +37,7 @@ const jsonLd = {
       url: baseUrl,
       logo: `${baseUrl}/opinio.svg`,
       description:
-        'Antes de comprar, conoce a quién le compras. Verifica identidad, cumplimiento y resolución de comercios en México.',
+        'Antes de comprar, conoce a quién le compras. Consulta datos registrados y opiniones publicadas de comercios en México.',
     },
     {
       '@type': 'WebSite',

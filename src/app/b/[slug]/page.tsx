@@ -20,7 +20,7 @@ import { getRelatedShops } from '@/lib/featured-shops';
 import { isIndexablePassport } from '@/lib/passport-facts';
 import { passportMetadata } from '@/lib/passport-metadata';
 import { buildBuyerFaq } from '@/lib/passport-buyer-faq';
-import { factStatus, verificationLevelLabel, type IdentityEvidenceRow } from '@/lib/passport-evidence';
+import { factStatus, type IdentityEvidenceRow } from '@/lib/passport-evidence';
 import { publicCaseColumnsSql } from '@/lib/case-access';
 import { toPublicReview } from '@/lib/public-reviews';
 
@@ -179,7 +179,7 @@ export default async function BusinessPassportPage({ params }: PageProps) {
     query<ReviewItem>(
       `SELECT
         r.id, r.rating, r.title, r.body, r.author_name,
-        r.verification_level, r.score_weight, r.product_name, r.created_at,
+        r.verification_level, r.product_name, r.created_at,
         COALESCE(ac.author_review_count, 1)::int AS author_review_count,
         rr.responder_name, rr.response_text, rr.created_at as response_created_at
        FROM reviews r
@@ -239,7 +239,6 @@ export default async function BusinessPassportPage({ params }: PageProps) {
     rfc: business.rfc,
     rfcLabel: rfcEvidence.label,
     domain: business.domain,
-    verificationLabel: verificationLevelLabel(business.verified_level),
     reviewsCount: reviews.length,
     averageRating,
     casesCount: cases.length,
@@ -519,7 +518,6 @@ export default async function BusinessPassportPage({ params }: PageProps) {
               category={business.category}
               facts={business}
               rfcLabel={rfcEvidence.label}
-              verificationLabel={verificationLevelLabel(business.verified_level)}
               relatedShops={relatedShops}
             />
           )}

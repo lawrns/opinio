@@ -1,12 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { query } from '@/lib/db';
-import { countVerifiedReviews, displayableScore, redactWithheldScoreComponents } from '@/lib/evidence-threshold';
-import {
-  calculateOpinioScore,
-  ReviewCalculationItem,
-  ResolutionMetricsInput,
-  CalculatedTrustPassport,
-} from '@/lib/scoring';
 import { publicCaseColumnsSql, toPublicCase, toPublicMessages } from '@/lib/case-access';
 import {
   PUBLIC_REVIEW_STATUS,
@@ -199,8 +192,6 @@ export async function GET(
 
     const reviewsWithResponses = publishedReviews.map((rev) => ({
       ...toPublicReview(rev),
-      score_weight: Number(rev.score_weight) || 0.9,
-      integrity_factor: Number(rev.integrity_factor) || 1.0,
       responses: responsesByReviewId.get(rev.id) || [],
     }));
 
@@ -219,79 +210,28 @@ export async function GET(
       messages: toPublicMessages(messagesByCaseId.get(c.id) || []),
     }));
 
-    // 3. Live Scoring Engine Calculation
-    const nowMs = Date.now();
-    const reviewCalculationItems: ReviewCalculationItem[] = publishedReviews.map((r) => {
-      const reviewDateMs = new Date(r.created_at).getTime();
-      const ageDays = Math.max(0, Math.floor((nowMs - reviewDateMs) / (1000 * 60 * 60 * 24)));
-      return {
-        rating: r.rating,
-        verificationLevel: r.verification_level,
-        ageDays,
-        integrityFactor: Number(r.integrity_factor) || 1.0,
-      };
-    });
-
-    const casesCount = casesRes.rows.length;
-    const consumerConfirmedCount = casesRes.rows.filter((c) => c.is_consumer_confirmed).length;
-    const merchantRespondedCount = casesRes.rows.filter((c) => c.status !== 'opened').length;
-    const reopenedCount = casesRes.rows.filter((c) => c.status === 'reopened').length;
-
-    // Calculate median response hours from actual cases if available
-    let computedMedianResponseHours = Number(business.median_response_hours) || 4.5;
-    if (casesRes.rows.length > 0) {
-      const responseHoursList = casesRes.rows
-        .filter((c) => c.total_resolution_hours !== null)
-        .map((c) => Number(c.total_resolution_hours))
-        .sort((a, b) => a - b);
-      if (responseHoursList.length > 0) {
-        const mid = Math.floor(responseHoursList.length / 2);
-        computedMedianResponseHours =
-          responseHoursList.length % 2 !== 0
-            ? responseHoursList[mid]
-            : (responseHoursList[mid - 1] + responseHoursList[mid]) / 2;
-      }
-    }
-
-    const resolutionInput: ResolutionMetricsInput = {
-      casesCount,
-      consumerConfirmedCount,
-      merchantRespondedCount,
-      medianResponseHours: computedMedianResponseHours,
-      targetResponseHours: 24,
-      reopenedCount,
-    };
-
-    const calculatedPassport: CalculatedTrustPassport = calculateOpinioScore(
-      reviewCalculationItems,
-      resolutionInput,
-      business.observed_orders_count || 0,
-      business.invited_orders_count || 0
-    );
-
-    // Scores below the verified-evidence threshold are withheld (null), not edited.
-    const verifiedReviewsCount = countVerifiedReviews(publishedReviews);
-    const publicScore = displayableScore(calculatedPassport.opinioScore, verifiedReviewsCount);
+    const {
+      trust_score: _trustScore,
+      confidence_level: _confidenceLevel,
+      coverage_percentage: _coveragePercentage,
+      observed_orders_count: _observedOrdersCount,
+      invited_orders_count: _invitedOrdersCount,
+      issues_per_thousand: _issuesPerThousand,
+      resolution_rate: _resolutionRate,
+      median_response_hours: _medianResponseHours,
+      reopen_rate: _reopenRate,
+      effective_reviews_count: _effectiveReviewsCount,
+      verified_level: _verifiedLevel,
+      ...publicBusiness
+    } = business;
 
     return NextResponse.json({
       success: true,
-      business: {
-        ...business,
-        trust_score: publicScore,
-        verified_reviews_count: verifiedReviewsCount,
-        confidence_level: calculatedPassport.confidenceLevel,
-        coverage_percentage: calculatedPassport.coveragePercentage,
-        issues_per_thousand: calculatedPassport.issuesPerThousand,
-        resolution_rate: calculatedPassport.resolutionRate,
-        median_response_hours: computedMedianResponseHours,
-        reopen_rate: casesCount > 0 ? Math.round((reopenedCount / casesCount) * 1000) / 10 : 0,
-        effective_reviews_count: Math.round(calculatedPassport.effectiveSampleSize),
-      },
+      business: publicBusiness,
       identities: identitiesRes.rows,
       official_records: recordsRes.rows,
       reviews: reviewsWithResponses,
       cases: casesWithMessages,
-      live_metrics: redactWithheldScoreComponents(calculatedPassport, publicScore),
     });
   } catch (error) {
     console.error('[api/v1/businesses/[slug]] Error:', error);

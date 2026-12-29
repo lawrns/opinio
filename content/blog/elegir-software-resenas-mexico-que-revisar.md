@@ -16,9 +16,8 @@ internal_links:
 - https://opinio.mx/blog/demostrar-confiabilidad-negocio-mas-alla-estrellas
 - https://opinio.mx/blog/responder-resena-negativa-mostrar-resolucion
 sources:
-- claim: Opinio publica perfiles con identidad registrada y fuente cuando existe, evidencia por opinión, cobertura
-    sobre pedidos registrados, respuestas y seguimiento de casos. Puntaje de 0 a 100; cobertura no es satisfacción.
-    No administra la ficha de Google.
+- claim: Opinio publica perfiles con identidad registrada y fuente cuando existe, evidencia por opinión,
+    respuestas y seguimiento de casos. No administra la ficha de Google.
   url: https://opinio.mx/resenas-y-reputacion
 - claim: El panel advierte que registrar una invitación no confirma entrega por WhatsApp o correo y que el
     formulario público no acredita compra ni identifica invitación.
@@ -54,11 +53,11 @@ Por eso, un contador de invitaciones no debe presentarse como prueba de mensajes
 
 Incluye a clientes con experiencias diversas. La invitación debe pedir una opinión libre, sin seleccionar únicamente a quienes quedaron satisfechos.
 
-## 3. Revisa el significado de la cobertura y del puntaje
+## 3. Revisa qué evidencia respalda cada opinión
 
-La página de reseñas y reputación describe la cobertura como una relación entre invitaciones y pedidos registrados, y aclara que no mide satisfacción. El puntaje Opinio va de 0 a 100 y no es un promedio de estrellas.
+La página de reseñas y reputación describe que cada opinión indica su fecha, su autor y el tipo de comprobante disponible: pago confirmado, pedido conectado, comprobante revisado o sin comprobante verificado.
 
-Pide que te expliquen ambos conceptos con un registro de demostración, identificado como tal. Comprueba que tu equipo pueda describirlos sin confundir cobertura con clientes contentos ni con entrega confirmada de mensajes.
+Pide que te expliquen esas etiquetas con un registro de demostración, identificado como tal. Comprueba que tu equipo pueda describirlas sin confundir un comprobante con una entrega confirmada de mensajes.
 
 Si necesitas preparar la información pública del negocio, consulta [cómo demostrar confiabilidad además de estrellas](https://opinio.mx/blog/demostrar-confiabilidad-negocio-mas-alla-estrellas).
 
@@ -90,9 +89,9 @@ En Opinio, cada opinión indica el tipo de evidencia disponible. Conviene leer e
 
 No. La página para comercios de Opinio advierte que registrar una invitación no confirma su entrega por WhatsApp o correo. El registro no debe describirse como entrega confirmada.
 
-### ¿La cobertura indica cuántos clientes están satisfechos?
+### ¿Qué indica el tipo de evidencia de una opinión?
 
-No. Opinio describe la cobertura a partir de invitaciones sobre pedidos registrados y aclara que no representa satisfacción. Tampoco sustituye la comprobación de entrega de un mensaje.
+El tipo de comprobante que respalda esa experiencia: pago confirmado, pedido conectado, comprobante revisado o sin comprobante verificado. No sustituye la comprobación de entrega de un mensaje.
 
 ### ¿Opinio administra las reseñas de Google Maps?
 

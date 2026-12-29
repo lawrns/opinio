@@ -8,12 +8,11 @@ interface RegisteredFactsProps {
   category: string;
   facts: PassportFactsInput;
   rfcLabel: string;
-  verificationLabel: string;
   relatedShops: FeaturedShop[];
 }
 
 /** What Opinio has on record for a shop without reviews, and where to look next. */
-export function RegisteredFacts({ brandName, category, facts, rfcLabel, verificationLabel, relatedShops }: RegisteredFactsProps) {
+export function RegisteredFacts({ brandName, category, facts, rfcLabel, relatedShops }: RegisteredFactsProps) {
   const rfc = recordedValue(facts.rfc);
   const rows: Array<[string, string | null]> = [
     ['Razón social', recordedValue(facts.legal_name)],
@@ -22,7 +21,6 @@ export function RegisteredFacts({ brandName, category, facts, rfcLabel, verifica
     ['Domicilio o zona', specificArea(facts.operating_area)],
     ['Sitio web', recordedValue(facts.domain)],
     ['Categoría', category],
-    ['Nivel de verificación', verificationLabel],
   ];
   const missing = rows.filter(([, value]) => !value).map(([label]) => (label === 'RFC' ? label : label.toLowerCase()));
 

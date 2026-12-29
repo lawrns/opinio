@@ -25,9 +25,8 @@ function anchors(html: string): { href: string; text: string }[] {
 describe('SEO-SITEWIDE-002 contextual links', () => {
   it.each([
     { source: '/', sentence: 'Lee opiniones con contexto.', href: '/resenas-y-reputacion' },
-    { source: '/', sentence: 'Más que una calificación.', href: '/blog' },
     { source: '/resenas-y-reputacion', sentence: 'Las dudas más comunes sobre reseñas y reputación en México, respondidas con cómo funciona Opinio.', href: '/blog' },
-    { source: '/blog/como-pedir-resenas-por-whatsapp-mexico', sentence: 'La cobertura mide invitaciones, no felicidad.', href: 'https://opinio.mx/resenas-y-reputacion' },
+    { source: '/blog/como-pedir-resenas-por-whatsapp-mexico', sentence: 'directorio público de Opinio', href: 'https://opinio.mx/directorio' },
   ])('links the unchanged sentence on $source: $sentence', async ({ source, sentence, href }) => {
     const page = source === '/' ? HomePage() : source === '/resenas-y-reputacion' ? ResenasPage()
       : await BlogPostPage({ params: Promise.resolve({ slug: source.split('/').at(-1)! }) });

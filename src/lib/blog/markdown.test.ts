@@ -54,7 +54,7 @@ describe('splitFaqSection', () => {
 
   it('separates the body from the FAQ section', () => {
     const { body: articleBody, faqs } = splitFaqSection(stripLeadingTitle(body, 'título'));
-    expect(faqs).toHaveLength(6);
+    expect(faqs).toHaveLength(4);
     expect(articleBody).toContain('## Buenas prácticas al pedir reseñas por WhatsApp');
     expect(articleBody).not.toContain('Preguntas frecuentes');
     expect(articleBody).not.toContain('¿La invitación se manda sola por WhatsApp?');
@@ -70,7 +70,7 @@ describe('splitFaqSection', () => {
     const { faqs } = splitFaqSection(stripLeadingTitle(body, 'título'));
     expect(faqs[0].q).toBe('¿La invitación se manda sola por WhatsApp?');
     expect(faqs[0].a).toBe(
-      'No. En el panel de comercios registras el teléfono (+52) del cliente y compartes tú el formulario público de opiniones de tu negocio por WhatsApp (o email). Opinio registra la invitación, pero no envía el mensaje ni confirma su entrega. La invitación registrada cuenta en la cobertura de tu perfil.',
+      'No. En el panel de comercios registras el teléfono (+52) del cliente y compartes tú el formulario público de opiniones de tu negocio por WhatsApp (o email). Opinio registra la invitación, pero no envía el mensaje ni confirma su entrega.',
     );
   });
 
@@ -81,7 +81,7 @@ describe('splitFaqSection', () => {
       // inline-rendered HTML; its text content must equal the JSON-LD text.
       expect(faq.a).toBe(stripTags(faq.aHtml));
     }
-    const last = faqs[5];
+    const last = faqs[3];
     expect(last.aHtml).toContain('<a href="https://opinio.mx/directorio"');
     expect(last.a).toContain('directorio público de Opinio');
   });

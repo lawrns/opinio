@@ -106,10 +106,12 @@ describe('search aggregates sum every published review', () => {
     const bySlug = Object.fromEntries(body.results.map((row: { slug: string }) => [row.slug, row]));
 
     expect(body.results.map((row: { slug: string }) => row.slug)).toEqual(['solo', 'inflada', 'volumen', 'alta']);
-    expect(bySlug.alta).toEqual(expect.objectContaining({ review_count: 2, average_rating: 3, verified_reviews_count: 1 }));
-    expect(bySlug.inflada).toEqual(expect.objectContaining({ review_count: 3, average_rating: 4, verified_reviews_count: 1 }));
-    expect(bySlug.volumen).toEqual(expect.objectContaining({ review_count: 3, average_rating: 4, verified_reviews_count: 0 }));
-    expect(bySlug.solo).toEqual(expect.objectContaining({ review_count: 1, average_rating: 5, verified_reviews_count: 0 }));
+    expect(bySlug.alta).toEqual(expect.objectContaining({ review_count: 2, average_rating: 3 }));
+    expect(bySlug.inflada).toEqual(expect.objectContaining({ review_count: 3, average_rating: 4 }));
+    expect(bySlug.volumen).toEqual(expect.objectContaining({ review_count: 3, average_rating: 4 }));
+    expect(bySlug.solo).toEqual(expect.objectContaining({ review_count: 1, average_rating: 5 }));
+    expect(bySlug.alta).not.toHaveProperty('trust_score');
+    expect(bySlug.alta).not.toHaveProperty('verified_reviews_count');
     expect(captured[0]).not.toMatch(/content_origin/);
     expect(captured[0]).toMatch(/ORDER BY stats\.average_rating DESC NULLS LAST, stats\.review_count DESC/);
   });

@@ -14,8 +14,6 @@ export interface BuyerFaqInput {
   /** Evidence label for the registered RFC (factStatus(...).label). */
   rfcLabel: string;
   domain: string | null;
-  /** verificationLevelLabel(business.verified_level). */
-  verificationLabel: string;
   reviewsCount: number;
   averageRating: number | null;
   casesCount: number;
@@ -36,7 +34,6 @@ export function buildBuyerFaq(input: BuyerFaqInput): BuyerFaqItem[] {
     rfc,
     rfcLabel,
     domain,
-    verificationLabel,
     reviewsCount,
     averageRating,
     casesCount,
@@ -49,7 +46,7 @@ export function buildBuyerFaq(input: BuyerFaqInput): BuyerFaqItem[] {
   return [
     {
       question: `¿Es confiable comprar en ${brandName} en México?`,
-      answer: `${brandName} cuenta con un perfil público en Opinio México. Estado del RFC: ${rfc ? `${rfc} (${rfcLabel})` : 'sin RFC publicado'}. Nivel de verificación registrado: ${verificationLabel}. ${reviewSummary} ${casesCount > 0 ? `Opinio tiene registrados ${casesCount} ${plural(casesCount, 'caso', 'casos')} de atención de compradores.` : 'Opinio no tiene casos de atención registrados.'}`,
+      answer: `${brandName} cuenta con un perfil público en Opinio México. Estado del RFC: ${rfc ? `${rfc} (${rfcLabel})` : 'sin RFC publicado'}. ${reviewSummary} ${casesCount > 0 ? `Opinio tiene registrados ${casesCount} ${plural(casesCount, 'caso', 'casos')} de atención de compradores.` : 'Opinio no tiene casos de atención registrados.'}`,
     },
     {
       question: `¿Tiene quejas ${brandName} ante la PROFECO?`,

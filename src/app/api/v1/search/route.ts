@@ -1,21 +1,19 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { query } from '@/lib/db';
-import type { Business } from '@/lib/types';
-import { MIN_EVIDENCE_SAMPLE, VERIFIED_REVIEW_SQL, displayableScore } from '@/lib/evidence-threshold';
 
-export type MatchState = 'strong_evidence' | 'moderate_evidence' | 'claimed_unconnected' | 'public_info' | 'no_match';
-interface BusinessSearchRow extends Business {
+interface BusinessSearchRow {
+  id: number;
+  slug: string;
+  brand_name: string;
+  legal_name: string | null;
+  category: string;
+  domain: string | null;
+  logo_url: string | null;
+  operating_area: string | null;
+  claimed: boolean;
   total_count: number;
   review_count: number;
-  verified_count: number;
   average_rating: string | number | null;
-}
-
-function determineMatchState(business: Business): MatchState {
-  if (business.claimed && business.verified_level === 'transparent_coverage' && business.observed_orders_count > 0) return 'strong_evidence';
-  if (business.claimed && (business.verified_level === 'connected_orders' || business.observed_orders_count > 0)) return 'moderate_evidence';
-  if (business.claimed) return 'claimed_unconnected';
-  return 'public_info';
 }
 
 // Mexican RFC: 3-4 letters (incl. Ñ and &), 6-digit date, 3-char homoclave.
@@ -35,10 +33,9 @@ export async function GET(request: NextRequest) {
     const minRating = Number.isFinite(minimum) && minimum >= 0 && minimum <= 5 ? minimum : 0;
     const connected = params.get('connected') === '1';
     const sort = params.get('sort');
-    const order = sort === 'rating' ? 'stats.average_rating DESC NULLS LAST, stats.review_count DESC'
-      : sort === 'reviews' ? 'stats.review_count DESC, stats.average_rating DESC NULLS LAST'
-      // Sub-threshold businesses have no public score, so they rank after every scored one.
-      : `CASE WHEN stats.verified_count >= ${MIN_EVIDENCE_SAMPLE} THEN b.trust_score END DESC NULLS LAST, stats.review_count DESC`;
+    const order = sort === 'rating'
+      ? 'stats.average_rating DESC NULLS LAST, stats.review_count DESC'
+      : 'stats.review_count DESC, stats.average_rating DESC NULLS LAST';
     const cleanDomain = q.replace(/^https?:\/\//i, '').replace(/^www\./i, '').replace(/\/.*$/, '').toLowerCase();
     const phoneDigits = q.replace(/\D/g, '');
     const cleanPhone = phoneDigits.length >= 7 ? phoneDigits.replace(/^52(?=\d{10}$)/, '') : '';
@@ -55,11 +52,13 @@ export async function GET(request: NextRequest) {
         OR EXISTS (SELECT 1 FROM identities i WHERE i.business_id = b.id AND i.identifier ILIKE $2))
         AND $9::text IS NULL`;
     const result = await query<BusinessSearchRow>(`
-      SELECT b.*, stats.review_count, stats.verified_count, ROUND(stats.average_rating, 1) AS average_rating, COUNT(*) OVER()::int AS total_count
+      SELECT b.id, b.slug, b.brand_name, b.legal_name, b.category, b.domain, b.logo_url,
+             b.operating_area, b.claimed,
+             stats.review_count, ROUND(stats.average_rating, 1) AS average_rating,
+             COUNT(*) OVER()::int AS total_count
       FROM businesses b
       LEFT JOIN LATERAL (
-        SELECT COUNT(*)::int AS review_count, AVG(r.rating) AS average_rating,
-               COUNT(*) FILTER (WHERE r.${VERIFIED_REVIEW_SQL})::int AS verified_count
+        SELECT COUNT(*)::int AS review_count, AVG(r.rating) AS average_rating
         FROM reviews r
         WHERE r.business_id = b.id AND r.status = 'published'
       ) stats ON true
@@ -69,19 +68,25 @@ export async function GET(request: NextRequest) {
       AND ($8::boolean = false OR b.observed_orders_count > 0)
       ORDER BY ${order}, b.id ASC
       LIMIT 50`, [q, `%${q}%`, `%${cleanDomain}%`, cleanPhone, `%${cleanPhone}%`, category && category !== 'Todos' ? `%${category}%` : null, minRating, connected, exactRfc]);
-    const results = result.rows.map(({ verified_count, ...business }) => ({
-      ...business,
-      verified_reviews_count: Number(verified_count) || 0,
-      // Null below the verified-evidence threshold; the stored score is untouched.
-      trust_score: displayableScore(business.trust_score, verified_count),
-      coverage_percentage: Number(business.coverage_percentage),
-      average_rating: business.average_rating === null ? null : Number(business.average_rating),
-      issues_per_thousand: Number(business.issues_per_thousand),
-      resolution_rate: Number(business.resolution_rate),
-      median_response_hours: Number(business.median_response_hours),
-      match_state: determineMatchState(business),
+    const results = result.rows.map((row) => ({
+      id: row.id,
+      slug: row.slug,
+      brand_name: row.brand_name,
+      legal_name: row.legal_name,
+      category: row.category,
+      domain: row.domain,
+      logo_url: row.logo_url,
+      operating_area: row.operating_area,
+      claimed: row.claimed,
+      review_count: row.review_count,
+      average_rating: row.average_rating === null ? null : Number(row.average_rating),
     }));
-    return NextResponse.json({ success: true, query: q, match_state: results[0]?.match_state || 'no_match', total_results: result.rows[0]?.total_count || 0, results });
+    return NextResponse.json({
+      success: true,
+      query: q,
+      total_results: result.rows[0]?.total_count || 0,
+      results,
+    });
   } catch (error) {
     console.error('[api/v1/search] Error:', error);
     return NextResponse.json({ success: false, error: 'No pudimos cargar los comercios. Intenta de nuevo.', results: [] }, { status: 500 });

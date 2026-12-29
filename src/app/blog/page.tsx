@@ -14,7 +14,7 @@ const SITE_URL = (envSiteUrl && !envSiteUrl.includes('fertilitylistings') ? envS
 const CANONICAL = `${SITE_URL}/blog`;
 
 const DESCRIPTION =
-  'Guías de Opinio para negocios en México: cómo pedir opiniones a clientes reales, qué mide la cobertura y cómo funciona el perfil público con evidencia.';
+  'Guías de Opinio para negocios en México: cómo pedir opiniones a clientes reales y cómo funciona el perfil público con evidencia.';
 
 export const metadata: Metadata = {
   title: 'Blog de Opinio.mx — guías para negocios en México',
@@ -68,7 +68,7 @@ export default function BlogIndexPage() {
               Guías de confianza para negocios en México.
             </h1>
             <p className="mt-4 max-w-2xl text-base leading-relaxed text-op-secondary">
-              Cómo funciona Opinio y prácticas útiles para comercios que venden en México: identidad verificable, cobertura sobre pedidos y atención a reclamos.
+              Cómo funciona Opinio y prácticas útiles para comercios que venden en México: datos registrados, opiniones con su nivel de comprobante y respuestas a reclamos.
             </p>
           </div>
         </section>

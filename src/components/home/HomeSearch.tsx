@@ -13,8 +13,6 @@ interface SearchResult {
   brand_name: string;
   category: string;
   domain: string | null;
-  trust_score: number | string;
-  effective_reviews_count: number;
   review_count: number;
   average_rating: number | null;
 }

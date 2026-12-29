@@ -130,18 +130,18 @@ describe('public review reads show only published reviews, without reviewer cont
     expect(select.text).not.toContain('content_origin');
   });
 
-  it('GET /api/v1/businesses/[slug] scores from published reviews only', async () => {
+  it('GET /api/v1/businesses/[slug] returns no Opinio score or trust indices', async () => {
     const res = await getBusiness(new NextRequest('http://localhost/api/v1/businesses/comercio-demo'), {
       params: Promise.resolve({ slug: 'comercio-demo' }),
     });
     const body = await res.json();
-    const ageDays = Math.floor((Date.now() - Date.UTC(2026, 0, 2) + 4 * 60_000) / 86_400_000);
-    const item = { rating: 4, verificationLevel: 'confirmed_store_order' as const, ageDays, integrityFactor: 1 };
-    const resolution = { casesCount: 0, consumerConfirmedCount: 0, merchantRespondedCount: 0, medianResponseHours: 4.5, targetResponseHours: 24, reopenedCount: 0 };
-    const publishedOnly = calculateOpinioScore([item], resolution, 0, 0);
-    const allStatuses = calculateOpinioScore([item, item, item, item], resolution, 0, 0);
-    expect(publishedOnly.effectiveSampleSize).not.toBe(allStatuses.effectiveSampleSize);
-    expect(body.live_metrics.effectiveSampleSize).toBe(publishedOnly.effectiveSampleSize);
+    expect(body.business).toMatchObject({ slug: 'comercio-demo', brand_name: 'Comercio Demo' });
+    for (const field of ['trust_score', 'verified_reviews_count', 'confidence_level', 'coverage_percentage', 'issues_per_thousand', 'resolution_rate', 'median_response_hours', 'effective_reviews_count', 'verified_level']) {
+      expect(body.business).not.toHaveProperty(field);
+    }
+    expect(body).not.toHaveProperty('live_metrics');
+    expect(body.reviews[0]).not.toHaveProperty('content_origin');
+    expect(body.reviews[0]).not.toHaveProperty('score_weight');
   });
 
   it('the /widget/card embed shows the newest published review', async () => {
