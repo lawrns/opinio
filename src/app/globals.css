@@ -184,19 +184,21 @@ input, textarea, select { scroll-margin-top: 7rem; }
 .animate-op-float-delayed { animation: op-float 6.5s ease-in-out 1.4s infinite; }
 .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 .no-scrollbar::-webkit-scrollbar { display: none; }
-.op-container { width: 100%; max-width: 1280px; margin-inline: auto; padding-inline: clamp(1rem, 4vw, 2rem); }
-.op-section { padding-block: clamp(2.5rem, 6vw, 5rem); }
-.op-eyebrow { font-size: var(--op-text-xs); font-weight: var(--op-weight-semibold); letter-spacing: 0.08em; text-transform: uppercase; color: var(--op-verified-ink); }
-.op-button { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 44px; padding: 0.625rem 1.25rem; border-radius: 9999px; background: var(--op-verified-ink); color: var(--op-sheet); font-size: var(--op-text-sm); font-weight: var(--op-weight-semibold); transition: background 160ms, transform 160ms; }
-.op-button:hover { background: #005236; }
-.op-button:active { transform: translateY(1px); }
-.op-button-secondary { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 44px; padding: 0.625rem 1.25rem; border-radius: 9999px; border: 1px solid var(--op-border-strong); background: var(--op-sheet); color: var(--op-ink-primary); font-size: var(--op-text-sm); font-weight: var(--op-weight-semibold); transition: background 160ms, border-color 160ms, transform 160ms; }
-.op-button-secondary:hover { background: var(--op-shaded); border-color: var(--op-ink-muted); }
-.op-button-secondary:active { transform: translateY(1px); }
-.op-link { display: inline-flex; align-items: center; gap: 0.4rem; min-height: 44px; color: var(--op-link); font-weight: var(--op-weight-semibold); font-size: var(--op-text-sm); text-underline-offset: 4px; }
-.op-link:hover { text-decoration: underline; }
-.skip-link { position: fixed; top: 0.75rem; left: 1rem; z-index: 100; transform: translateY(-200%); padding: 0.75rem 1rem; background: var(--op-sheet); color: var(--op-ink-primary); border-radius: var(--op-radius-control); }
-.skip-link:focus { transform: translateY(0); }
+@layer components {
+  .op-container { width: 100%; max-width: 1280px; margin-inline: auto; padding-inline: clamp(1rem, 4vw, 2rem); }
+  .op-section { padding-block: clamp(2.5rem, 6vw, 5rem); }
+  .op-eyebrow { font-size: var(--op-text-xs); font-weight: var(--op-weight-semibold); letter-spacing: 0.08em; text-transform: uppercase; color: var(--op-verified-ink); }
+  .op-button { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 44px; padding: 0.625rem 1.25rem; border-radius: 9999px; background: var(--op-verified-ink); color: var(--op-sheet); font-size: var(--op-text-sm); font-weight: var(--op-weight-semibold); transition: background 160ms, transform 160ms; }
+  .op-button:hover { background: #005236; }
+  .op-button:active { transform: translateY(1px); }
+  .op-button-secondary { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 44px; padding: 0.625rem 1.25rem; border-radius: 9999px; border: 1px solid var(--op-border-strong); background: var(--op-sheet); color: var(--op-ink-primary); font-size: var(--op-text-sm); font-weight: var(--op-weight-semibold); transition: background 160ms, border-color 160ms, transform 160ms; }
+  .op-button-secondary:hover { background: var(--op-shaded); border-color: var(--op-ink-muted); }
+  .op-button-secondary:active { transform: translateY(1px); }
+  .op-link { display: inline-flex; align-items: center; gap: 0.4rem; min-height: 44px; color: var(--op-link); font-weight: var(--op-weight-semibold); font-size: var(--op-text-sm); text-underline-offset: 4px; }
+  .op-link:hover { text-decoration: underline; }
+  .skip-link { position: fixed; top: 0.75rem; left: 1rem; z-index: 100; transform: translateY(-200%); padding: 0.75rem 1rem; background: var(--op-sheet); color: var(--op-ink-primary); border-radius: var(--op-radius-control); }
+  .skip-link:focus { transform: translateY(0); }
+}
 
 /* Blog editorial article typography (consolidated here so Next.js never preloads an unused blog.css chunk) */
 .op-article {
