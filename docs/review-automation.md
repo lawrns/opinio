@@ -2,7 +2,7 @@
 
 ## Architecture
 
-- Machine 38 runs one bounded Hermes generation job per day. It checks capacity before generating, verifies current official brand pages, applies Humanizer, and submits structured JSON through a forced SSH command.
+- Today the active feeder is the reservoir cron on machine 82 (`ops/enqueue-from-reservoir.mjs`), which validates candidates from `ops/review-reservoir.json` against the official brand pages and enqueues one at a time. A bounded Hermes generation job on machine 38 (`opinio-review-generation`) can also check capacity, verify current official brand pages, apply Humanizer, and submit structured JSON through the forced SSH command when enabled.
 - The SSH account `opinio-review` on machine 82 can only run `ops/opinio-review-gateway`, which accepts capacity or validated enqueue over stdin. It has no interactive session, forwarding, PTY, root access, or direct credential access.
 - Machine 82 stores at most 24 active queue rows and four queued/claimed rows per brand. Enqueue assigns persistent brand-local due times with an 18-hour per-brand cooldown and 6–24-hour cross-brand spacing.
 - Machine 82 runs the publisher every minute with `flock` and a 55-second timeout. Each transaction rechecks the global and brand cooldowns. At most one row publishes per run, so overdue rows cannot burst.
