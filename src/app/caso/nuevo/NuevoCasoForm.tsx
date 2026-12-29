@@ -22,6 +22,7 @@ interface BusinessOption {
   slug: string;
   brand_name: string;
   legal_name: string | null;
+  domain: string | null;
 }
 
 type CaseField = 'business' | 'customerName' | 'accessEmail' | 'customerContact' | 'issueCategory' | 'requestedRemedy' | 'initialMessage';
@@ -38,6 +39,10 @@ function NuevoCasoContent({ buyerProof }: { buyerProof: boolean }) {
   const [businessError, setBusinessError] = useState(false);
   const [loadAttempt, setLoadAttempt] = useState(0);
   const [businesses, setBusinesses] = useState<BusinessOption[]>([]);
+  const [totalResults, setTotalResults] = useState(0);
+  const [nextOffset, setNextOffset] = useState(0);
+  const [loadingMore, setLoadingMore] = useState(false);
+  const [moreError, setMoreError] = useState(false);
   const [selectedBusiness, setSelectedBusiness] = useState<BusinessOption | null>(null);
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(-1);
@@ -61,21 +66,37 @@ function NuevoCasoContent({ buyerProof }: { buyerProof: boolean }) {
   const expanded = open && trimmedQuery.length >= 2 && !selectedBusiness;
 
   useEffect(() => {
-    if (trimmedQuery.length < 2) return;
+    if (trimmedQuery.length < 2 || selectedBusiness) return;
+    const isPrefillQuery = Boolean(prefilledSlug && trimmedQuery === prefilledSlug);
+    const limit = isPrefillQuery ? 50 : 20;
     const controller = new AbortController();
     const timer = setTimeout(async () => {
       setLoadingBusinesses(true);
       setBusinessError(false);
       try {
-        const res = await fetch(`/api/v1/search?q=${encodeURIComponent(trimmedQuery)}`, { signal: controller.signal });
+        const res = await fetch(
+          `/api/v1/search?q=${encodeURIComponent(trimmedQuery)}&limit=${limit}&offset=0`,
+          { signal: controller.signal }
+        );
         if (!res.ok) throw new Error('Search failed');
         const data = await res.json();
         if (!data.success) throw new Error('Search failed');
         if (controller.signal.aborted) return;
-        const list: BusinessOption[] = (data.results || []).slice(0, 5);
+
+        const list: BusinessOption[] = data.results || [];
         setBusinesses(list);
-        if (prefilledSlug && trimmedQuery === prefilledSlug) {
-          const matched = list.find((business) => business.slug === prefilledSlug);
+        setTotalResults(data.total_results || list.length);
+        setNextOffset(list.length);
+        setMoreError(false);
+
+        if (isPrefillQuery) {
+          const normalizedPrefill = prefilledSlug.trim().replace(/^https?:\/\//i, '').replace(/^www\./i, '').replace(/\/$/, '').toLowerCase();
+          const matched = list.find((business) => {
+            const normalizedSlug = business.slug.trim().toLowerCase();
+            const normalizedBrand = business.brand_name.trim().toLowerCase();
+            const normalizedDomain = (business.domain || '').trim().replace(/^https?:\/\//i, '').replace(/^www\./i, '').replace(/\/$/, '').toLowerCase();
+            return [normalizedSlug, normalizedBrand, normalizedDomain].includes(normalizedPrefill);
+          });
           if (matched) {
             setSelectedBusiness(matched);
             setBusinessQuery(matched.brand_name);
@@ -92,11 +113,33 @@ function NuevoCasoContent({ buyerProof }: { buyerProof: boolean }) {
       clearTimeout(timer);
       controller.abort();
     };
-  }, [prefilledSlug, trimmedQuery, loadAttempt]);
+  }, [prefilledSlug, trimmedQuery, loadAttempt, selectedBusiness]);
 
   useEffect(() => {
     if (expanded && active >= 0) document.getElementById(`${comboboxId}-option-${active}`)?.scrollIntoView({ block: 'nearest' });
   }, [active, expanded, comboboxId]);
+
+  const loadMoreBusinesses = async () => {
+    if (loadingMore || nextOffset >= totalResults) return;
+    setLoadingMore(true);
+    setMoreError(false);
+    try {
+      const res = await fetch(
+        `/api/v1/search?q=${encodeURIComponent(trimmedQuery)}&limit=20&offset=${nextOffset}`
+      );
+      if (!res.ok) throw new Error('Search failed');
+      const data = await res.json();
+      if (!data.success) throw new Error('Search failed');
+      const list: BusinessOption[] = data.results || [];
+      setBusinesses((current) => [...current, ...list]);
+      setTotalResults(data.total_results || totalResults);
+      setNextOffset((current) => current + list.length);
+    } catch {
+      setMoreError(true);
+    } finally {
+      setLoadingMore(false);
+    }
+  };
 
   const clearFieldError = (field: CaseField) => setFieldErrors((current) => ({ ...current, [field]: undefined }));
   const focusFirstError = (errors: CaseErrors) => {
@@ -250,6 +293,9 @@ function NuevoCasoContent({ buyerProof }: { buyerProof: boolean }) {
                   setBusinessQuery(nextQuery);
                   setSelectedBusiness(null);
                   setBusinesses([]);
+                  setTotalResults(0);
+                  setNextOffset(0);
+                  setMoreError(false);
                   setBusinessError(false);
                   setOpen(true);
                   setActive(-1);
@@ -267,17 +313,28 @@ function NuevoCasoContent({ buyerProof }: { buyerProof: boolean }) {
                 className="min-h-12 w-full rounded-[var(--op-radius-control)] border border-op-strong bg-op-canvas px-4 text-base text-op-ink placeholder:text-op-muted"
               />
               {expanded && (
-                <ul id={`${comboboxId}-results`} role="listbox" aria-label="Comercios encontrados" className="absolute left-0 right-0 top-full z-30 mt-1 max-h-72 overflow-y-auto rounded-op-card border border-op-border bg-op-sheet shadow-elevated">
-                  {loadingBusinesses ? (
-                    <li role="option" aria-selected="false" className="flex min-h-11 items-center gap-2 px-4 text-sm text-op-secondary"><Loader2 className="size-4 animate-spin" aria-hidden="true" />Buscando comercios…</li>
-                  ) : businessError ? (
-                    <li className="flex min-h-11 items-center justify-between gap-3 px-4 text-sm text-op-danger">No pudimos cargar los comercios.<button type="button" onClick={() => setLoadAttempt((value) => value + 1)} className="op-link shrink-0">Reintentar</button></li>
-                  ) : businesses.length ? businesses.map((business, index) => (
-                    <li key={business.id} id={`${comboboxId}-option-${index}`} role="option" aria-selected={active === index} onPointerDown={(event) => event.preventDefault()} onMouseMove={() => setActive(index)} onClick={() => selectBusiness(business)} className={`flex min-h-12 cursor-pointer items-center px-4 py-3 text-sm font-semibold text-op-ink ${active === index ? 'bg-op-green-soft' : 'hover:bg-op-shaded'}`}>
-                      <span>{business.brand_name}{business.legal_name ? ` (${business.legal_name})` : ''}</span>
-                    </li>
-                  )) : <li role="option" aria-selected="false" className="min-h-11 px-4 py-3 text-sm text-op-secondary">Sin coincidencias. Prueba otro nombre o dominio.</li>}
-                </ul>
+                <div className="absolute left-0 right-0 top-full z-30 mt-1 overflow-hidden rounded-op-card border border-op-border bg-op-sheet shadow-elevated">
+                  <ul id={`${comboboxId}-results`} role="listbox" aria-label="Comercios encontrados" className="max-h-72 overflow-y-auto">
+                    {loadingBusinesses ? (
+                      <li role="status" className="flex min-h-11 items-center gap-2 px-4 text-sm text-op-secondary"><Loader2 className="size-4 animate-spin" aria-hidden="true" />Buscando comercios…</li>
+                    ) : businessError ? (
+                      <li role="status" className="flex min-h-11 items-center justify-between gap-3 px-4 text-sm text-op-danger">No pudimos cargar los comercios.<button type="button" onClick={() => setLoadAttempt((value) => value + 1)} className="op-link shrink-0">Reintentar</button></li>
+                    ) : businesses.length ? businesses.map((business, index) => (
+                      <li key={business.id} id={`${comboboxId}-option-${index}`} role="option" aria-selected={active === index} onPointerDown={(event) => event.preventDefault()} onMouseMove={() => setActive(index)} onClick={() => selectBusiness(business)} className={`flex min-h-12 cursor-pointer items-center px-4 py-3 text-sm font-semibold text-op-ink ${active === index ? 'bg-op-green-soft' : 'hover:bg-op-shaded'}`}>
+                        <span>{business.brand_name}{business.legal_name ? ` (${business.legal_name})` : ''}</span>
+                      </li>
+                    )) : <li role="status" className="min-h-11 px-4 py-3 text-sm text-op-secondary">Sin coincidencias. Prueba otro nombre o dominio.</li>}
+                  </ul>
+                  {businesses.length > 0 && businesses.length < totalResults && !loadingBusinesses && !businessError && (
+                    <div className="border-t border-op-border p-2">
+                      {moreError && <p role="alert" className="px-2 pb-1 text-xs text-op-danger">No pudimos cargar más comercios.</p>}
+                      <button type="button" disabled={loadingMore} onClick={loadMoreBusinesses} className="op-button-secondary w-full">
+                        {loadingMore ? <Loader2 className="size-4 animate-spin" aria-hidden="true" /> : null}
+                        {moreError ? 'Reintentar' : loadingMore ? 'Cargando más…' : 'Ver más resultados'}
+                      </button>
+                    </div>
+                  )}
+                </div>
               )}
               <div className="sr-only" role="status">{expanded ? loadingBusinesses ? 'Buscando comercios' : businessError ? 'Búsqueda no disponible' : `${businesses.length} sugerencias disponibles` : ''}</div>
             </div>
@@ -301,8 +358,8 @@ function NuevoCasoContent({ buyerProof }: { buyerProof: boolean }) {
               {fieldErrors.issueCategory && <p id="case-issue-error" role="alert" className="text-xs font-medium text-op-danger">{fieldErrors.issueCategory}</p>}
             </div>
             <div className="space-y-1.5">
-              <label htmlFor="case-description" className="text-sm font-bold text-op-ink">Describe el problema y el número de pedido *</label>
-              <textarea ref={(element) => { fieldRefs.current.initialMessage = element; }} rows={4} id="case-description" maxLength={5000} aria-required="true" aria-invalid={Boolean(fieldErrors.initialMessage)} aria-describedby={fieldErrors.initialMessage ? 'case-description-error case-description-help' : 'case-description-help'} value={initialMessage} onChange={(e) => { setInitialMessage(e.target.value); clearFieldError('initialMessage'); }} placeholder="Describe qué compraste, cuándo ocurrió y qué respuesta has recibido del negocio." className="w-full rounded-[var(--op-radius-control)] border border-op-strong bg-op-canvas p-4 text-base leading-relaxed text-op-ink placeholder:text-op-muted" />
+              <label htmlFor="case-description" className="text-sm font-bold text-op-ink">Describe el problema *</label>
+              <textarea ref={(element) => { fieldRefs.current.initialMessage = element; }} rows={4} id="case-description" maxLength={5000} aria-required="true" aria-invalid={Boolean(fieldErrors.initialMessage)} aria-describedby={fieldErrors.initialMessage ? 'case-description-error case-description-help' : 'case-description-help'} value={initialMessage} onChange={(e) => { setInitialMessage(e.target.value); clearFieldError('initialMessage'); }} placeholder="Describe qué compraste, cuándo ocurrió y qué respuesta has recibido del negocio. No incluyas datos privados." className="w-full rounded-[var(--op-radius-control)] border border-op-strong bg-op-canvas p-4 text-base leading-relaxed text-op-ink placeholder:text-op-muted" />
               {fieldErrors.initialMessage && <p id="case-description-error" role="alert" className="text-xs font-medium text-op-danger">{fieldErrors.initialMessage}</p>}
               <p id="case-description-help" className="text-xs leading-relaxed text-op-muted">Mínimo 15 caracteres. No compartas contraseñas, datos bancarios ni documentos de identidad.</p>
             </div>
@@ -345,7 +402,7 @@ function NuevoCasoContent({ buyerProof }: { buyerProof: boolean }) {
           </div>
           <div className="rounded-op-card border border-op-border bg-op-canvas p-4 text-sm leading-relaxed text-op-secondary">
             <p className="font-bold text-op-ink">Qué se publicará</p>
-            <p className="mt-1">El nombre del negocio, la categoría de la incidencia, la solución solicitada y el estado del caso serán públicos. Tu correo y teléfono de contacto no se publican.</p>
+            <p className="mt-1">El nombre del negocio, la categoría de la incidencia, la descripción del problema, la solución solicitada y el estado del caso serán públicos. No incluyas números de pedido, teléfonos, correos electrónicos ni otros datos privados en la descripción. Tu correo y teléfono de contacto se guardan por separado y no se publican.</p>
           </div>
 
               <button type="submit" disabled={submitting} className="op-button w-full disabled:opacity-50">

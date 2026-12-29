@@ -114,7 +114,7 @@ export default function ResenasYReputacionPage() {
             {steps.map(({ Icon, number, title, body }) => (
               <div
                 key={title}
-                className="rounded-2xl border border-op-border bg-white p-6 shadow-flat sm:p-7"
+                className="rounded-op-card border border-op-border bg-op-sheet p-6 shadow-flat sm:p-7"
               >
                 <div className="flex items-center justify-between">
                   <span className="font-mono text-xs font-bold uppercase tracking-wider text-op-muted">
@@ -132,8 +132,8 @@ export default function ResenasYReputacionPage() {
         </section>
 
         <section className="mx-auto max-w-4xl px-4 pb-8 sm:px-6 lg:px-8">
-          <div className="rounded-[24px] border border-op-border bg-white p-6 shadow-elevated sm:p-10">
-            <span className="inline-flex items-center gap-2 rounded-full border border-op-border bg-[#fcfbf3] px-3.5 py-1 font-mono text-xs font-bold uppercase tracking-wider text-op-ink">
+          <div className="rounded-op-card border border-op-border bg-op-sheet p-6 shadow-elevated sm:p-10">
+            <span className="inline-flex items-center gap-2 rounded-full border border-op-border bg-op-canvas px-3.5 py-1 text-xs font-bold text-op-ink">
               12 preguntas frecuentes · Guía práctica
             </span>
             <h2 className="mt-3 text-2xl font-extrabold tracking-[-0.025em] text-op-ink sm:text-3xl">
@@ -152,7 +152,7 @@ export default function ResenasYReputacionPage() {
                 <details key={item.q} className="group">
                   <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-5 text-sm font-bold text-op-ink transition-colors hover:text-op-green-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-op-green [&::-webkit-details-marker]:hidden">
                     <span>{item.q}</span>
-                    <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-[#fcfbf3] text-op-ink transition-colors group-open:bg-[#00b67a] group-open:text-[#1b1a1b]">
+                    <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-op-canvas text-op-ink transition-colors group-open:bg-op-green group-open:text-op-ink">
                       <ChevronDown
                         aria-hidden="true"
                         className="size-4 shrink-0 transition-transform duration-200 group-open:rotate-180 motion-reduce:transition-none"
