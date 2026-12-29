@@ -49,3 +49,32 @@ describe('GET /api/v1/search RFC matching', () => {
     expect(queryMock.mock.calls[0][1][8]).toBeNull();
   });
 });
+
+describe('GET /api/v1/search pagination and category groups', () => {
+  it('defaults limit to 50 and offset to 0 when omitted or invalid', async () => {
+    await GET(new NextRequest('http://localhost/api/v1/search'));
+    expect(queryMock.mock.calls[0][1][9]).toBe(50);
+    expect(queryMock.mock.calls[0][1][10]).toBe(0);
+
+    await GET(new NextRequest('http://localhost/api/v1/search?limit=abc&offset=-10'));
+    expect(queryMock.mock.calls[1][1][9]).toBe(50);
+    expect(queryMock.mock.calls[1][1][10]).toBe(0);
+  });
+
+  it('clamps limit to 1..50 and passes non-negative integer offset', async () => {
+    await GET(new NextRequest('http://localhost/api/v1/search?limit=20&offset=40'));
+    expect(queryMock.mock.calls[0][1][9]).toBe(20);
+    expect(queryMock.mock.calls[0][1][10]).toBe(40);
+
+    await GET(new NextRequest('http://localhost/api/v1/search?limit=200&offset=15'));
+    expect(queryMock.mock.calls[1][1][9]).toBe(50);
+    expect(queryMock.mock.calls[1][1][10]).toBe(15);
+  });
+
+  it('expands canonical category group names to ILIKE patterns', async () => {
+    await GET(new NextRequest('http://localhost/api/v1/search?category=Hogar%20y%20muebles'));
+    const categoryParam = queryMock.mock.calls[0][1][5] as string;
+    expect(categoryParam).toContain('%hogar%');
+    expect(categoryParam).toContain('%mueble%');
+  });
+});

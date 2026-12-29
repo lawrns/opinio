@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { query } from '@/lib/db';
+import { categorySearchPatterns } from '@/lib/category-groups';
 
 interface BusinessSearchRow {
   id: number;
@@ -36,6 +37,13 @@ export async function GET(request: NextRequest) {
     const order = sort === 'rating'
       ? 'stats.average_rating DESC NULLS LAST, stats.review_count DESC'
       : 'stats.review_count DESC, stats.average_rating DESC NULLS LAST';
+    const rawLimit = params.get('limit');
+    const parsedLimit = rawLimit === null ? 50 : Number.parseInt(rawLimit, 10);
+    const limit = Number.isFinite(parsedLimit) && parsedLimit >= 1 ? Math.min(50, parsedLimit) : 50;
+    const rawOffset = params.get('offset');
+    const parsedOffset = rawOffset === null ? 0 : Number.parseInt(rawOffset, 10);
+    const offset = Number.isFinite(parsedOffset) && parsedOffset >= 0 ? parsedOffset : 0;
+    const categoryPattern = category && category !== 'Todos' ? categorySearchPatterns(category).join('|') : null;
     const cleanDomain = q.replace(/^https?:\/\//i, '').replace(/^www\./i, '').replace(/\/.*$/, '').toLowerCase();
     const phoneDigits = q.replace(/\D/g, '');
     const cleanPhone = phoneDigits.length >= 7 ? phoneDigits.replace(/^52(?=\d{10}$)/, '') : '';
@@ -63,11 +71,11 @@ export async function GET(request: NextRequest) {
         WHERE r.business_id = b.id AND r.status = 'published'
       ) stats ON true
       WHERE ${textFilter}
-      AND ($6::text IS NULL OR b.category ILIKE $6)
+      AND ($6::text IS NULL OR b.category ILIKE ANY(string_to_array($6, '|')))
       AND ($7::numeric = 0 OR stats.average_rating >= $7)
       AND ($8::boolean = false OR b.observed_orders_count > 0)
       ORDER BY ${order}, b.id ASC
-      LIMIT 50`, [q, `%${q}%`, `%${cleanDomain}%`, cleanPhone, `%${cleanPhone}%`, category && category !== 'Todos' ? `%${category}%` : null, minRating, connected, exactRfc]);
+      LIMIT $10 OFFSET $11`, [q, `%${q}%`, `%${cleanDomain}%`, cleanPhone, `%${cleanPhone}%`, categoryPattern, minRating, connected, exactRfc, limit, offset]);
     const results = result.rows.map((row) => ({
       id: row.id,
       slug: row.slug,
