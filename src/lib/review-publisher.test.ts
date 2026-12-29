@@ -16,7 +16,7 @@ import { createPublicationHarness, type PublicationHarness, type Row } from '../
  *   publication_failed error and publish_after at least 1h later. The third attempt is failed.
  *   A sibling due row still publishes. Errors contain no review content.
  * - evidence older than 45 days is not published and is failed as stale_evidence.
- * - inserted reviews use author_name Contenido automatizado, null order/invitation/contact,
+ * - inserted reviews copy the queue row's author_name and author_masked_contact, null order/invitation,
  *   verification_level unverified_experience, content_origin automated, score_weight 0.35,
  *   the queue publication_key, status published, and the injected now for both timestamps.
  * - a unique publication_key links the existing review instead of inserting another; its timestamps stay.
@@ -41,6 +41,8 @@ async function seedQueue(harness: PublicationHarness, fields: Record<string, unk
     humanized_at: new Date('2020-01-02T00:00:00.000Z'),
     verification_level: 'unverified_experience',
     content_origin: 'automated',
+    author_name: 'Autor Previo',
+    author_masked_contact: null,
     ...fields,
   };
   if (row.status === 'failed' && row.last_error == null) row.last_error = 'publication_failed';
@@ -51,7 +53,7 @@ async function seedQueue(harness: PublicationHarness, fields: Record<string, unk
       `INSERT INTO reviews (
         business_id, rating, title, body, author_name, verification_level, content_origin,
         publication_key, status, created_at, updated_at
-      ) VALUES ($1, $2, $3, $4, 'Contenido automatizado', 'unverified_experience', 'automated', $5, 'published', $6, $6)
+      ) VALUES ($1, $2, $3, $4, 'Autor Previo', 'unverified_experience', 'automated', $5, 'published', $6, $6)
       RETURNING id`,
       [row.business_id, row.rating ?? 4, row.title ?? TITLE, row.body ?? BODY, row.publication_key, created],
     );
@@ -79,6 +81,8 @@ function queueInput(businessId: number, index: number, overrides: Record<string,
     title: `${TITLE} ${index}`,
     body: `${BODY} ${index}`,
     product_name: `PRODUCT_TOKEN_9f3a ${index}`,
+    author_name: 'Mariana Rdz',
+    author_masked_contact: 'm***z@gmail.com',
     verification_level: 'unverified_experience',
     content_origin: 'automated',
     source_facts: [{ url: 'https://barri.mx/hecho', claim: 'entrega', source_excerpt: EXCERPT, checked_at: '2020-01-01T00:00:00.000Z' }],
@@ -110,8 +114,8 @@ describe('publishDueReviews', () => {
       business_id: businessId,
       order_id: null,
       invitation_id: null,
-      author_masked_contact: null,
-      author_name: 'Contenido automatizado',
+      author_masked_contact: 'm***z@gmail.com',
+      author_name: 'Mariana Rdz',
       verification_level: 'unverified_experience',
       content_origin: 'automated',
       publication_key: queued.publication_key,
@@ -237,7 +241,7 @@ describe('publishDueReviews', () => {
       `INSERT INTO reviews (
         business_id, rating, title, body, author_name, verification_level, score_weight,
         content_origin, publication_key, status, created_at, updated_at
-      ) VALUES ($1, 4, $2, $3, 'Contenido automatizado', 'unverified_experience', 0.35, 'automated', $4, 'published', $5, $6)
+      ) VALUES ($1, 4, $2, $3, 'Ana Previa', 'unverified_experience', 0.35, 'automated', $4, 'published', $5, $6)
       RETURNING id`,
       [businessId, TITLE, BODY, 'retry-key', created, updated],
     );
@@ -245,6 +249,7 @@ describe('publishDueReviews', () => {
     const result = await publishDueReviews({ pool: harness.pool, now: NOW, batchLimit: 5 });
     const reviews = await table(harness, 'reviews');
     expect(reviews).toHaveLength(1);
+    expect(reviews[0].author_name).toBe('Ana Previa');
     expect(new Date(reviews[0].created_at as string).toISOString()).toBe(created.toISOString());
     expect(new Date(reviews[0].updated_at as string).toISOString()).toBe(updated.toISOString());
     expect(result.published).toEqual([expect.objectContaining({

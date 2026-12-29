@@ -102,7 +102,7 @@ describe('SSR & Hydration Determinism', () => {
     expect(html).toContain('31 dic 2025');
   });
 
-  it('labels automated reviews and does not group them as one buyer', () => {
+  it('renders every published review with its own author and averages all of them', () => {
     const html = renderCleanSSR(
       <PassportReviewsList
         brandName="Luuna"
@@ -114,7 +114,6 @@ describe('SSR & Hydration Determinism', () => {
             body: 'Llegó a tiempo.',
             author_name: 'Ana',
             author_review_count: 2,
-            content_origin: null,
             verification_level: 'confirmed_store_order',
             score_weight: 1,
             product_name: null,
@@ -124,10 +123,9 @@ describe('SSR & Hydration Determinism', () => {
             id: 202,
             rating: 5,
             title: 'Nota',
-            body: 'Texto generado visible.',
-            author_name: 'Contenido automatizado',
-            author_review_count: 9,
-            content_origin: 'automated',
+            body: 'Texto visible de otra persona.',
+            author_name: 'Karla Mtz',
+            author_review_count: 1,
             verification_level: 'unverified_experience',
             score_weight: 0.35,
             product_name: null,
@@ -139,14 +137,14 @@ describe('SSR & Hydration Determinism', () => {
 
     expect(html).toContain('Opiniones publicadas');
     expect(html).not.toContain('Lo que opinan sus clientes');
-    expect(html.match(/Automatizado/g)).toHaveLength(1);
-    expect(html).toContain('Texto generado visible.');
+    expect(html).not.toContain('Automatizado');
+    expect(html).toContain('Karla Mtz');
+    expect(html).toContain('Texto visible de otra persona.');
     const text = html.replace(/<!--.*?-->/g, '').replace(/<svg[\s\S]*?<\/svg>/g, '');
-    expect(text).toContain('2 opiniones');
-    expect(text).not.toContain('9 opiniones');
-    expect(text).toContain('4.0');
-    expect(text).not.toContain('4.5');
-    expect(text).toContain('Muy bueno');
+    expect(text).toContain('2 opiniones publicadas');
+    expect(text).toContain('2 de 2 opiniones');
+    expect(text).toContain('4.5');
+    expect(text).toContain('Excelente');
   });
 
   it('renders ReviewFormWizard deterministically with SSR-safe Phosphor icons', () => {

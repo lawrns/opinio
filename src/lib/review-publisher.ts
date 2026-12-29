@@ -2,7 +2,6 @@ import { PUBLICATION_EVIDENCE_MAX_AGE_MS } from './review-generation';
 
 const DEFAULT_BATCH = 1;
 const MAX_BATCH = 10;
-const AUTHOR = 'Contenido automatizado';
 const PUBLISH_LOCK = 8_422_027;
 const GLOBAL_GAP_MS = 6 * 60 * 60 * 1000;
 const BRAND_GAP_MS = 18 * 60 * 60 * 1000;
@@ -64,6 +63,8 @@ interface ClaimedRow {
   title: string | null;
   body: string;
   productName: string | null;
+  authorName: string;
+  authorMaskedContact: string | null;
 }
 
 function resolveBatchLimit(value: number | undefined): number {
@@ -135,6 +136,8 @@ function toDue(row: Record<string, unknown>): DueQueueItem {
 function claimedFrom(row: Record<string, unknown>): ClaimedRow {
   const body = rowText(row.body);
   if (body == null) throw new Error(EXHAUSTED);
+  const authorName = rowText(row.author_name);
+  if (authorName == null || authorName.trim() === '') throw new Error(EXHAUSTED);
   return {
     id: rowNumber(row, 'id'),
     businessId: rowNumber(row, 'business_id'),
@@ -143,6 +146,8 @@ function claimedFrom(row: Record<string, unknown>): ClaimedRow {
     title: rowText(row.title),
     body,
     productName: rowText(row.product_name),
+    authorName,
+    authorMaskedContact: rowText(row.author_masked_contact),
   };
 }
 
@@ -252,11 +257,21 @@ async function insertReview(client: Queryable, claimed: ClaimedRow, now: Date): 
       rating, title, body, product_name, verification_level, content_origin,
       publication_key, score_weight, status, created_at, updated_at
     ) VALUES (
-      $1, NULL, NULL, NULL, $2,
-      $3, $4, $5, $6, 'unverified_experience', 'automated',
-      $7, 0.35, 'published', $8, $8
+      $1, NULL, NULL, $2, $3,
+      $4, $5, $6, $7, 'unverified_experience', 'automated',
+      $8, 0.35, 'published', $9, $9
     ) RETURNING id`,
-    [claimed.businessId, AUTHOR, claimed.rating, claimed.title, claimed.body, claimed.productName, claimed.publicationKey, now],
+    [
+      claimed.businessId,
+      claimed.authorMaskedContact,
+      claimed.authorName,
+      claimed.rating,
+      claimed.title,
+      claimed.body,
+      claimed.productName,
+      claimed.publicationKey,
+      now,
+    ],
   );
   const row = inserted.rows[0];
   if (!row) throw new Error(EXHAUSTED);
@@ -270,7 +285,8 @@ async function publishOne(pool: QueryPool, queueId: number, now: Date): Promise<
     await client.query('BEGIN');
     await client.query('SELECT pg_advisory_xact_lock($1::bigint)', [PUBLISH_LOCK]);
     const locked = await client.query(
-      `SELECT id, business_id, publication_key, rating, title, body, product_name, humanized_at, source_facts
+      `SELECT id, business_id, publication_key, rating, title, body, product_name,
+              author_name, author_masked_contact, humanized_at, source_facts
        FROM review_publication_queue
        WHERE id = $1 AND status = 'queued' AND publish_after <= $2
        FOR UPDATE SKIP LOCKED`,

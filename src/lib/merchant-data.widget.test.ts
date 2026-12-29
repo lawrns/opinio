@@ -24,10 +24,10 @@ const widgetRow = {
   median_response_hours: 0,
 };
 
-describe('widget aggregates exclude automated reviews', () => {
+describe('widget aggregates sum every published review', () => {
   beforeEach(() => queryMock.mockReset());
 
-  it('counts, averages, and verified counts from non-automated published rows only', async () => {
+  it('counts, averages, and verified counts from all published rows', async () => {
     queryMock.mockResolvedValue({ rows: [] });
     await getWidgetDataByToken('wgt');
     const sql = String(queryMock.mock.calls[0][0]);
@@ -36,7 +36,7 @@ describe('widget aggregates exclude automated reviews', () => {
     expect(aggregate).toMatch(/AVG\(rating\) as avg_rat/);
     expect(aggregate).toMatch(/COUNT\(\*\) FILTER \(WHERE verification_level <> 'unverified_experience'\) as verified_cnt/);
     expect(aggregate).toMatch(/WHERE status = 'published'/);
-    expect(aggregate).toMatch(/AND content_origin IS DISTINCT FROM 'automated'/);
+    expect(aggregate).not.toMatch(/content_origin/);
     expect(sql).not.toMatch(/COALESCE\(r\.avg_rat, 5\.0\)/);
   });
 
@@ -50,7 +50,7 @@ describe('widget aggregates exclude automated reviews', () => {
     expect(data?.verified_reviews_count).toBe(0);
   });
 
-  it('keeps the customer average and verified count the query already excluded', async () => {
+  it('keeps the average and verified count the query returned', async () => {
     queryMock.mockResolvedValue({
       rows: [{ ...widgetRow, rev_count: 2, verified_cnt: 1, avg_rating: '4.25' }],
     });

@@ -17,7 +17,6 @@ export interface BuyerFaqInput {
   /** verificationLevelLabel(business.verified_level). */
   verificationLabel: string;
   reviewsCount: number;
-  automatedReviewsCount?: number;
   averageRating: number | null;
   casesCount: number;
 }
@@ -39,18 +38,13 @@ export function buildBuyerFaq(input: BuyerFaqInput): BuyerFaqItem[] {
     domain,
     verificationLabel,
     reviewsCount,
-    automatedReviewsCount = 0,
     averageRating,
     casesCount,
   } = input;
 
-  const reviewSummary = automatedReviewsCount > 0
-    ? reviewsCount > 0
-      ? `Tiene ${reviewsCount} opiniones de clientes con promedio de ${averageRating?.toFixed(1)}/5. El contenido automatizado publicado está marcado y no entra en esta cuenta.`
-      : 'Todavía no tiene opiniones de clientes. El contenido automatizado publicado está marcado y no entra en esta cuenta.'
-    : reviewsCount > 0
-      ? `Tiene ${reviewsCount} opiniones publicadas con promedio de ${averageRating?.toFixed(1)}/5.`
-      : 'Todavía no tiene opiniones publicadas.';
+  const reviewSummary = reviewsCount > 0
+    ? `Tiene ${reviewsCount} opiniones publicadas con promedio de ${averageRating?.toFixed(1)}/5.`
+    : 'Todavía no tiene opiniones publicadas.';
 
   return [
     {

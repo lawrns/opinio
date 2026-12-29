@@ -82,7 +82,7 @@ import BusinessPassportPage from '@/app/b/[slug]/page';
 import { PassportReviewsList } from '@/components/passport/PassportReviewsList';
 import { MerchantWidgetSurface } from '@/components/MerchantWidgetSurface';
 import { calculateOpinioScore } from '@/lib/scoring';
-import { isCustomerReview, PUBLIC_REVIEW_COLUMNS } from '@/lib/public-reviews';
+import { PUBLIC_REVIEW_COLUMNS } from '@/lib/public-reviews';
 
 function findElement(node: unknown, type: unknown): React.ReactElement | null {
   if (!node || typeof node !== 'object') return null;
@@ -127,7 +127,7 @@ describe('public review reads show only published reviews, without reviewer cont
     expect(select.text).not.toMatch(/SELECT \*/);
     expect(select.text).toMatch(/status = \$2/);
     expect(select.params).toEqual([1, 'published']);
-    expect(select.text).toContain('content_origin');
+    expect(select.text).not.toContain('content_origin');
   });
 
   it('GET /api/v1/businesses/[slug] scores from published reviews only', async () => {
@@ -166,9 +166,7 @@ describe('public review reads show only published reviews, without reviewer cont
 
     const select = db.state.calls.find((c) => /FROM reviews r\s+LEFT JOIN LATERAL/.test(c.text))!;
     expect(select.text).toMatch(/WHERE r\.business_id = \$1 AND r\.status = 'published'/);
-    expect(select.text).toMatch(/r\.content_origin/);
-    expect(select.text).toMatch(/content_origin IS DISTINCT FROM 'automated'/);
-    expect(select.text).toMatch(/CASE WHEN r\.content_origin = 'automated' THEN NULL/);
+    expect(select.text).not.toMatch(/content_origin/);
     expect(select.text.split('FROM reviews r')[0]).not.toMatch(/author_masked_contact/);
   });
 
@@ -239,39 +237,19 @@ function jsonLdFromTree(node: unknown): { '@graph': Array<Record<string, unknown
   return jsonLdFromTree(node.props.children);
 }
 
-describe('automated reviews stay visible and out of buyer aggregates', () => {
-  it('treats null origin as customer and only automated as generated', () => {
-    expect(PUBLIC_REVIEW_COLUMNS).toContain('content_origin');
-    expect(isCustomerReview({ content_origin: null })).toBe(true);
-    expect(isCustomerReview({})).toBe(true);
-    expect(isCustomerReview({ content_origin: 'customer_submitted' })).toBe(true);
-    expect(isCustomerReview({ content_origin: 'imported' })).toBe(true);
-    expect(isCustomerReview({ content_origin: 'automated' })).toBe(false);
+describe('published reviews are public regardless of origin', () => {
+  it('keeps content_origin out of the public review columns', () => {
+    expect(PUBLIC_REVIEW_COLUMNS).not.toContain('content_origin');
+    expect(PUBLIC_REVIEW_COLUMNS).toContain('author_name');
   });
 
-  it('excludes automated rows from JSON-LD, FAQ and customer rating, and badges them in the list', async () => {
+  it('counts every published row in JSON-LD, FAQ, rating and the list with no automated label', async () => {
     db.state.reviews = [
       publishedReview({ id: 1, rating: 5, author_name: 'Ana', content_origin: null, body: 'Histórica', author_review_count: 1 }),
       publishedReview({ id: 2, rating: 4, author_name: 'Bea', content_origin: 'customer_submitted', body: 'Enviada', author_review_count: 1 }),
       publishedReview({ id: 3, rating: 3, author_name: 'Ciro', content_origin: 'imported', body: 'Importada', author_review_count: 1 }),
-      publishedReview({
-        id: 4,
-        rating: 1,
-        author_name: 'Contenido automatizado',
-        content_origin: 'automated',
-        body: 'GENERATED_ONE',
-        author_review_count: 4,
-        verification_level: 'unverified_experience',
-      }),
-      publishedReview({
-        id: 5,
-        rating: 1,
-        author_name: 'Contenido automatizado',
-        content_origin: 'automated',
-        body: 'GENERATED_TWO',
-        author_review_count: 4,
-        verification_level: 'unverified_experience',
-      }),
+      publishedReview({ id: 4, rating: 1, author_name: 'Dora', content_origin: 'automated', body: 'GENERATED_ONE', author_review_count: 1, verification_level: 'unverified_experience' }),
+      publishedReview({ id: 5, rating: 1, author_name: 'Eva', content_origin: 'automated', body: 'GENERATED_TWO', author_review_count: 1, verification_level: 'unverified_experience' }),
     ];
 
     const tree = await BusinessPassportPage({ params: Promise.resolve({ slug: 'comercio-demo' }) });
@@ -280,41 +258,38 @@ describe('automated reviews stay visible and out of buyer aggregates', () => {
       aggregateRating: { ratingValue: string; reviewCount: number };
       review: Array<{ author?: { '@type': string; name: string }; reviewBody: string }>;
     };
-    const list = findElement(tree, PassportReviewsList) as React.ReactElement<{ reviews: Array<{ content_origin?: string | null; body: string }> }>;
+    const list = findElement(tree, PassportReviewsList) as React.ReactElement<{ reviews: Array<{ body: string }> }>;
     const listHtml = renderToStaticMarkup(list);
 
-    expect(org.aggregateRating).toEqual(expect.objectContaining({ ratingValue: '4.0', reviewCount: 3 }));
-    expect(org.review.map((item) => item.author?.name).sort()).toEqual(['Ana', 'Bea', 'Ciro']);
+    expect(org.aggregateRating).toEqual(expect.objectContaining({ ratingValue: '2.8', reviewCount: 5 }));
+    expect(org.review.map((item) => item.author?.name).sort()).toEqual(['Ana', 'Bea', 'Ciro', 'Dora', 'Eva']);
     expect(org.review.every((item) => item.author?.['@type'] === 'Person')).toBe(true);
-    expect(JSON.stringify(org.review)).not.toContain('Contenido automatizado');
-    expect(JSON.stringify(org.review)).not.toContain('GENERATED_ONE');
-    expect(pageText).toContain('Tiene 3 opiniones de clientes con promedio de 4.0/5.');
-    expect(pageText).not.toContain('promedio de 2.8');
+    expect(JSON.stringify(org.review)).toContain('GENERATED_ONE');
+    expect(pageText).toContain('Tiene 5 opiniones publicadas con promedio de 2.8/5.');
     expect(pageText).not.toContain('Opiniones de compradores');
     expect(pageText).not.toContain('Experiencias reales');
     expect(pageText).toContain('Opiniones publicadas (5)');
-    expect(pageText).toContain('Calificación de clientes');
+    expect(pageText).toContain('Calificación general');
+    expect(pageText).not.toContain('Calificación de clientes');
     expect(list.props.reviews.map((review) => review.body)).toEqual(expect.arrayContaining(['GENERATED_ONE', 'GENERATED_TWO', 'Histórica']));
     expect(listHtml).toContain('GENERATED_ONE');
     expect(listHtml).toContain('GENERATED_TWO');
+    expect(listHtml).not.toContain('Automatizado');
     expect(listHtml).not.toContain('Lo que opinan sus clientes');
-    expect(listHtml.match(/Automatizado/g)).toHaveLength(2);
-    expect(listHtml).toContain('4.0');
-    expect(listHtml).not.toContain('2.8');
-    expect(listHtml).toContain('Muy bueno');
-    expect(listHtml).toContain('5 estrellas: 1 opinión, 33%');
-    expect(listHtml).toContain('1 estrella: 0 opiniones, 0%');
-    expect(listHtml).not.toContain('1 estrella: 2 opiniones');
-    expect(listHtml).not.toContain('4 opiniones');
-    expect(listHtml).toContain('1 opinión');
+    expect(listHtml).toContain('2.8');
+    expect(listHtml).not.toContain('4.0');
+    expect(listHtml).toContain('Promedio');
+    expect(listHtml).toContain('5 estrellas: 1 opinión, 20%');
+    expect(listHtml).toContain('1 estrella: 2 opiniones, 40%');
+    expect(listHtml).toContain('5 opiniones publicadas');
   });
 
-  it('does not invent a customer rating or a person author when only automated rows exist', async () => {
+  it('rates a brand whose only published row came from the generated lane', async () => {
     db.state.reviews = [
       publishedReview({
         id: 8,
         rating: 5,
-        author_name: 'Contenido automatizado',
+        author_name: 'Dora',
         content_origin: 'automated',
         body: 'SOLO_AUTOMATIZADO',
         author_review_count: 2,
@@ -325,24 +300,23 @@ describe('automated reviews stay visible and out of buyer aggregates', () => {
     const tree = await BusinessPassportPage({ params: Promise.resolve({ slug: 'comercio-demo' }) });
     const pageText = serverText(tree);
     const jsonLd = jsonLdFromTree(tree);
-    const org = jsonLd['@graph'].find((node) => node['@type'] === 'Organization') as Record<string, unknown>;
+    const org = jsonLd['@graph'].find((node) => node['@type'] === 'Organization') as {
+      aggregateRating: { ratingValue: string; reviewCount: number };
+      review: Array<{ author?: { '@type': string; name: string } }>;
+    };
     const list = findElement(tree, PassportReviewsList) as React.ReactElement;
     const listHtml = renderToStaticMarkup(list);
 
-    expect(org.aggregateRating).toBeUndefined();
-    expect(org.review).toBeUndefined();
-    expect(JSON.stringify(org)).not.toContain('Contenido automatizado');
-    expect(JSON.stringify(jsonLd)).not.toContain('"@type":"Person"');
-    expect(pageText).toContain('Sin calificación de clientes');
-    expect(pageText).not.toContain('Este negocio todavía no tiene opiniones');
-    expect(pageText).toContain('Todavía no tiene opiniones de clientes.');
+    expect(org.aggregateRating).toEqual(expect.objectContaining({ ratingValue: '5.0', reviewCount: 1 }));
+    expect(org.review).toHaveLength(1);
+    expect(org.review[0].author?.name).toBe('Dora');
+    expect(JSON.stringify(jsonLd)).toContain('"@type":"Person"');
+    expect(pageText).toContain('Tiene 1 opiniones publicadas con promedio de 5.0/5.');
+    expect(pageText).toContain('Opiniones publicadas (1)');
     expect(listHtml).toContain('SOLO_AUTOMATIZADO');
-    expect(listHtml.match(/Automatizado/g)).toHaveLength(1);
-    expect(listHtml).toContain('Sin calificación de clientes');
-    expect(listHtml).not.toContain('5.0');
-    expect(listHtml).toContain('5 estrellas: 0 opiniones, 0%');
-    expect(listHtml).not.toContain('5 estrellas: 1 opinión, 100%');
-    expect(listHtml).not.toContain('2 opiniones');
-    expect(listHtml).not.toContain('Este negocio todavía no tiene opiniones');
+    expect(listHtml).not.toContain('Automatizado');
+    expect(listHtml).toContain('5.0');
+    expect(listHtml).toContain('Excelente');
+    expect(listHtml).toContain('5 estrellas: 1 opinión, 100%');
   });
 });

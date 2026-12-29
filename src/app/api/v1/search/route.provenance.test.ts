@@ -98,32 +98,32 @@ import { GET } from './route';
 const call = (qs: string) => GET(new NextRequest(`http://localhost/api/v1/search${qs}`));
 const slugs = async (qs: string) => ((await (await call(qs)).json()).results as Array<{ slug: string }>).map((row) => row.slug);
 
-describe('search customer aggregates exclude automated reviews', () => {
+describe('search aggregates sum every published review', () => {
   beforeEach(() => { captured.length = 0; });
 
-  it('keeps automated rows out of counts, averages, verified counts, rating filters, and rating sorts', async () => {
+  it('includes every published row in counts, averages, verified counts, rating filters, and rating sorts', async () => {
     const body = await (await call('?sort=rating')).json();
     const bySlug = Object.fromEntries(body.results.map((row: { slug: string }) => [row.slug, row]));
 
-    expect(body.results.map((row: { slug: string }) => row.slug)).toEqual(['alta', 'volumen', 'inflada', 'solo']);
-    expect(bySlug.alta).toEqual(expect.objectContaining({ review_count: 1, average_rating: 5, verified_reviews_count: 1 }));
-    expect(bySlug.inflada).toEqual(expect.objectContaining({ review_count: 1, average_rating: 2, verified_reviews_count: 0 }));
+    expect(body.results.map((row: { slug: string }) => row.slug)).toEqual(['solo', 'inflada', 'volumen', 'alta']);
+    expect(bySlug.alta).toEqual(expect.objectContaining({ review_count: 2, average_rating: 3, verified_reviews_count: 1 }));
+    expect(bySlug.inflada).toEqual(expect.objectContaining({ review_count: 3, average_rating: 4, verified_reviews_count: 1 }));
     expect(bySlug.volumen).toEqual(expect.objectContaining({ review_count: 3, average_rating: 4, verified_reviews_count: 0 }));
-    expect(bySlug.solo).toEqual(expect.objectContaining({ review_count: 0, average_rating: null, verified_reviews_count: 0 }));
-    expect(captured[0]).toMatch(/AND r\.content_origin IS DISTINCT FROM 'automated'/);
+    expect(bySlug.solo).toEqual(expect.objectContaining({ review_count: 1, average_rating: 5, verified_reviews_count: 0 }));
+    expect(captured[0]).not.toMatch(/content_origin/);
     expect(captured[0]).toMatch(/ORDER BY stats\.average_rating DESC NULLS LAST, stats\.review_count DESC/);
   });
 
-  it('ranks by customer review count, not automated volume', async () => {
-    expect(await slugs('?sort=reviews')).toEqual(['volumen', 'alta', 'inflada', 'solo']);
+  it('ranks by published review count across every origin', async () => {
+    expect(await slugs('?sort=reviews')).toEqual(['inflada', 'volumen', 'alta', 'solo']);
     expect(captured[0]).toMatch(/ORDER BY stats\.review_count DESC, stats\.average_rating DESC NULLS LAST/);
-    expect(captured[0].split(') stats ON true')[0]).toMatch(/AND r\.content_origin IS DISTINCT FROM 'automated'/);
+    expect(captured[0].split(') stats ON true')[0]).not.toMatch(/content_origin/);
   });
 
-  it('applies the rating filter to the customer average', async () => {
-    expect(await slugs('?rating=4')).toEqual(['volumen', 'alta']);
+  it('applies the rating filter to the published average', async () => {
+    expect(await slugs('?rating=4')).toEqual(['inflada', 'volumen', 'solo']);
     expect(captured[0]).toMatch(/\$7::numeric = 0 OR stats\.average_rating >= \$7/);
     expect(captured[0].split(') stats ON true')[0]).toMatch(/AVG\(r\.rating\) AS average_rating/);
-    expect(captured[0].split(') stats ON true')[0]).toMatch(/AND r\.content_origin IS DISTINCT FROM 'automated'/);
+    expect(captured[0].split(') stats ON true')[0]).not.toMatch(/content_origin/);
   });
 });

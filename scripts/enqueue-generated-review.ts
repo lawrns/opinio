@@ -9,7 +9,7 @@ function safeReason(error: unknown): string {
     return error.code;
   }
   if (error instanceof Error) {
-    const named = error.message.match(/verification_level|content_origin|humanized_at|facts|url|claim|source_excerpt|checked_at|rating|title|body|product_name|order_id|invitation_id|author_masked_contact|contact|business|brand|publish_after|validation/i);
+    const named = error.message.match(/verification_level|content_origin|humanized_at|facts|url|claim|source_excerpt|checked_at|rating|title|body|product_name|author_name|author_masked_contact|order_id|invitation_id|contact|business|brand|publish_after|validation/i);
     if (named) return named[0].toLowerCase();
   }
   return 'rejected';
@@ -76,10 +76,11 @@ async function main(): Promise<void> {
     title: payload.title,
     body: payload.body,
     product_name: 'product_name' in payload ? payload.product_name : null,
+    author_name: payload.author_name,
+    author_masked_contact: payload.author_masked_contact,
     facts: payload.facts,
     order_id: payload.order_id,
     invitation_id: payload.invitation_id,
-    author_masked_contact: payload.author_masked_contact,
     contact: payload.contact,
   }, brand);
   const runId = payload.generation_run_id;
@@ -107,6 +108,8 @@ async function main(): Promise<void> {
         title: accepted.title,
         body: accepted.body,
         product_name: accepted.product_name,
+        author_name: accepted.author_name,
+        author_masked_contact: accepted.author_masked_contact,
         verification_level: accepted.verification_level,
         content_origin: accepted.content_origin,
         source_facts: accepted.facts,

@@ -325,7 +325,6 @@ export async function getWidgetDataByToken(token: string): Promise<WidgetWithBus
               COUNT(*) FILTER (WHERE ${VERIFIED_REVIEW_SQL}) as verified_cnt
        FROM reviews
        WHERE status = 'published'
-         AND content_origin IS DISTINCT FROM 'automated'
        GROUP BY business_id
      ) r ON r.business_id = b.id
      WHERE w.token = $1 AND w.is_active = true

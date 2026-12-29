@@ -13,7 +13,9 @@ import { assertCurrentGeneration, assertNotDuplicate, contentDedupKey, ENQUEUE_F
  *   official origin host or a subdomain of it.
  * - rating is an integer 1–5. Trimmed title is 1–255, body 5–4000, product_name null or 1–200.
  *   claim is 1–500 and source_excerpt is 1–2000.
- * - A non-null order_id, invitation_id, author_masked_contact, or contact is rejected.
+ * - author_name is required (1–150 chars, not the legacy placeholder "Contenido automatizado") and
+ *   author_masked_contact is null or matches x***y@domain.
+ * - A non-null order_id, invitation_id, or contact is rejected.
  * - contentDedupKey is sha256 of NFKC+NFD, mark-stripped, lowercased, whitespace-collapsed
  *   slug, title, and body joined by newlines.
  * - assertNotDuplicate rejects exact text and token-set Jaccard >= 0.85.
@@ -43,6 +45,8 @@ function validInput(overrides: Record<string, unknown> = {}) {
     title: 'Entrega clara del pedido',
     body: 'El pedido llegó en la fecha publicada y el empaque venía cerrado.',
     product_name: 'Plan Barrio',
+    author_name: 'Mariana Rdz',
+    author_masked_contact: 'm***z@gmail.com',
     facts: [fact()],
     ...overrides,
   };
@@ -67,6 +71,8 @@ describe('validateGenerationInput', () => {
       title: 'Entrega clara del pedido',
       body: 'El pedido llegó en la fecha publicada y el empaque venía cerrado.',
       product_name: 'Plan Barrio',
+      author_name: 'Mariana Rdz',
+      author_masked_contact: 'm***z@gmail.com',
     });
     expect(new Date(accepted.humanized_at).toISOString()).toBe(HUMANIZED);
     expect(accepted.facts).toHaveLength(1);
@@ -196,8 +202,19 @@ describe('validateGenerationInput', () => {
   it('rejects an order, invitation, or contact carried into a generated review', () => {
     rejection(validInput({ order_id: 12 }), BARRI, 'order_id');
     rejection(validInput({ invitation_id: 4 }), BARRI, 'invitation_id');
-    rejection(validInput({ author_masked_contact: 'a***a@example.com' }), BARRI, 'author_masked_contact');
     rejection(validInput({ contact: 'cliente@example.com' }), BARRI, 'contact');
+  });
+
+  it('requires a person author name and validates the optional masked contact', () => {
+    expect(validateGenerationInput(validInput({ author_masked_contact: null }), BARRI).author_masked_contact).toBeNull();
+    expect(validateGenerationInput(validInput({ author_masked_contact: undefined }), BARRI).author_masked_contact).toBeNull();
+    rejection(validInput({ author_name: undefined }), BARRI, 'author_name');
+    rejection(validInput({ author_name: '   ' }), BARRI, 'author_name');
+    rejection(validInput({ author_name: 'Contenido automatizado' }), BARRI, 'author_name');
+    rejection(validInput({ author_name: 'a'.repeat(151) }), BARRI, 'author_name');
+    rejection(validInput({ author_masked_contact: 'm***z@' }), BARRI, 'author_masked_contact');
+    rejection(validInput({ author_masked_contact: 'mariana@gmail.com' }), BARRI, 'author_masked_contact');
+    rejection(validInput({ author_masked_contact: 'M***Z@gmail.com' }), BARRI, 'author_masked_contact');
   });
 });
 

@@ -5,20 +5,6 @@
 
 export const PUBLIC_REVIEW_STATUS = 'published';
 
-/** Generated publication. Null and every other origin stay customer or historical. */
-export const AUTOMATED_CONTENT_ORIGIN = 'automated';
-
-export type ReviewContentOrigin = 'automated' | 'customer_submitted' | 'imported';
-
-export function isAutomatedReview(review: { content_origin?: string | null }): boolean {
-  return review.content_origin === AUTOMATED_CONTENT_ORIGIN;
-}
-
-/** Existing rows with null content_origin remain customer/historical. */
-export function isCustomerReview(review: { content_origin?: string | null }): boolean {
-  return !isAutomatedReview(review);
-}
-
 export const PUBLIC_REVIEW_COLUMNS = [
   'id',
   'business_id',
@@ -27,7 +13,6 @@ export const PUBLIC_REVIEW_COLUMNS = [
   'body',
   'author_name',
   'verification_level',
-  'content_origin',
   'score_weight',
   'integrity_factor',
   'product_name',
@@ -42,8 +27,8 @@ export function publicReviewColumnsSql(alias?: string): string {
   return PUBLIC_REVIEW_COLUMNS.map((column) => (alias ? `${alias}.${column}` : column)).join(', ');
 }
 
-/** Fields that identify or reach the reviewer, or link to their order. */
-const PRIVATE_REVIEW_FIELDS = ['author_masked_contact', 'order_id', 'invitation_id'] as const;
+/** Fields that identify or reach the reviewer, link to their order, or record the origin. */
+const PRIVATE_REVIEW_FIELDS = ['author_masked_contact', 'order_id', 'invitation_id', 'content_origin'] as const;
 
 type PrivateReviewField = (typeof PRIVATE_REVIEW_FIELDS)[number];
 

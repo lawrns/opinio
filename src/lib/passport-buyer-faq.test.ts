@@ -87,11 +87,10 @@ describe('buildBuyerFaq', () => {
     expect(two[1].answer).toContain('Opinio registra 2 casos');
   });
 
-  it('keeps automated content out of buyer counts and explains its label', () => {
-    const faq = buildBuyerFaq({ ...RICH, automatedReviewsCount: 3 });
+  it('summarizes every published review without automation labels', () => {
+    const faq = buildBuyerFaq({ ...RICH, reviewsCount: 5 });
 
-    expect(faq[0].answer).toContain('2 opiniones de clientes con promedio de 4.5/5');
-    expect(faq[0].answer).toContain('contenido automatizado publicado está marcado y no entra en esta cuenta');
-    expect(faq[0].answer).not.toContain('5 opiniones');
+    expect(faq[0].answer).toContain('5 opiniones publicadas con promedio de 4.5/5');
+    expect(faq[0].answer).not.toMatch(/automatiz/i);
   });
 });
